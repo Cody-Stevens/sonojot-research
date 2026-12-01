@@ -1,0 +1,3005 @@
+<!doctype html>
+<html lang="en" data-theme="fog">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SonoJot Open ASR Research</title>
+  <meta name="description" content="Open speech recognition models from SonoJot, scored on public benchmarks (Fast-5, OpenASR-7, EDACC, FormatBench-v1, VoiceCodeBench), with an open lab notebook that includes negative results." />
+  <meta name="theme-color" content="#f9f7ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151815" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="./favicon.ico" sizes="48x48" />
+  <link rel="icon" href="./brand/sonojot-favicon-tile.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preload" href="./fonts/SourceSerif4Var-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <script>
+    // Runs before first paint so the stock is never the wrong colour.
+    (function () {
+      document.documentElement.classList.add("has-js");
+      try {
+        var saved = localStorage.getItem("sonojot-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? "basalt" : "fog");
+      } catch (e) {
+        /* keep the default Fog stock */
+      }
+    })();
+  </script>
+
+  <style>
+    /*
+     * SonoJot material system, restated from web/src/styles/paper.css.
+     * Material before texture: thickness, contact shadow and one soft
+     * upper-left light do the work. The grain is a quiet tile at a fixed
+     * physical scale. It never rescales, centres or stretches.
+     */
+    @font-face {
+      font-family: Stationery;
+      src: url("./fonts/SourceSerif4Var-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+    }
+
+    :root {
+      --paper-tile: 620px 620px;
+      --paper-image: url("./material/paper-tile-1x.webp");
+
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-5: 3rem;
+      --space-6: 4.5rem;
+
+      --ink-edge-light: #f7f4dc40;
+      --material-light-x: 1;
+      --material-light-y: 1;
+
+      --motion-control: 140ms;
+      --motion-paper: 200ms;
+      --motion-lay: 620ms;
+      --motion-ink: 1100ms;
+      --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --measure: 34ch;
+      --column: 68rem;
+
+      font-family: Stationery, "Iowan Old Style", Georgia, serif;
+      font-synthesis: none;
+      font-optical-sizing: auto;
+      text-rendering: optimizeLegibility;
+      font-size: clamp(17px, 0.72vw + 13.2px, 20px);
+    }
+
+    @supports (background-image: image-set(url("x.webp") 1x)) {
+      :root {
+        --paper-image: image-set(
+          url("./material/paper-tile-1x.webp") 1x,
+          url("./material/paper-tile.webp") 2x
+        );
+      }
+    }
+
+    /* ---- Fog: the light stock ---------------------------------------- */
+    :root,
+    [data-theme="fog"] {
+      --ink: #28352c;
+      --soft-ink: #5b6052;
+      --desk: #e7e0cd;
+      --sheet: #f9f7ef;
+      --card: #fffdf7;
+      --raised: #fffdf7;
+      --dye: #34432e;
+      --dye-ink: #f6efdc;
+      --edge: #b3aa90;
+      --well: #bcbba755;
+      --light: rgba(255, 255, 241, 0.77);
+      --surface-highlight-color: var(--light);
+      --surface-highlight-blur: 0px;
+      --surface-highlight-spread: 0px;
+      --surface-border-color: #8c887256;
+      --contact: rgba(48, 43, 23, 0.29);
+      --line: #9387693a;
+      --rule: #8f846a80;
+      --row-lit: #bcbba730;
+      --margin-rule: #a0583a45;
+      /* The card as it actually reads once the grain is blended in. */
+      --halo: #f1e9d7;
+      --focus: #386d99;
+      --relief-light: rgb(255 248 228 / 0.55);
+      --relief-shadow: rgb(20 28 18 / 0.2);
+      color-scheme: light;
+
+      --stock-layers:
+        radial-gradient(ellipse at 43% 26%, var(--light), transparent 66%),
+        linear-gradient(104deg, #6c583816, transparent 28%, #47361413),
+        var(--paper-image);
+      --stock-size: auto, auto, var(--paper-tile);
+      --stock-repeat: no-repeat, no-repeat, repeat;
+      --stock-position: 0 0, 0 0, var(--grain-x, 0) var(--grain-y, 0);
+      --stock-blend: soft-light, multiply, multiply;
+      --desk-attach: fixed, fixed, scroll;
+
+      --dye-layers: linear-gradient(110deg, #fff3, #18201030), var(--paper-image);
+      --dye-size: auto, 570px 570px;
+      --dye-blend: soft-light, multiply;
+      --piece-blend: multiply;
+    }
+
+    /* ---- Basalt: the charcoal stock ------------------------------------ */
+    [data-theme="basalt"] {
+      --ink: #f3eedf;
+      /* Lifted a step from #c6cbbe so small ledger type holds 4.5:1 on the
+         charcoal card once the soft-light grain has brightened it. */
+      --soft-ink: #d3d7ca;
+      --desk: #0b0d0d;
+      --sheet: #141a18;
+      --card: #1a211e;
+      --raised: #232c27;
+      --dye: #c7d1b7;
+      --dye-ink: #253024;
+      --edge: #1d251d;
+      --well: #10161042;
+      --light: rgba(243, 238, 223, 0.12);
+      --surface-highlight-color: rgba(243, 238, 223, 0.07);
+      --surface-highlight-blur: 1.5px;
+      --surface-highlight-spread: -0.5px;
+      --surface-border-color: #e8eedc14;
+      --contact: rgba(7, 12, 8, 0.65);
+      --line: #e8eedc26;
+      --rule: #e8eedc4d;
+      --row-lit: #e8eedc0d;
+      --margin-rule: #d59a7a40;
+      --halo: #4f584b;
+      --focus: #b4d0ea;
+      --relief-light: rgb(243 238 223 / 0.07);
+      --relief-shadow: rgb(0 0 0 / 0.6);
+      color-scheme: dark;
+
+      --stock-layers: var(--paper-image);
+      --stock-size: var(--paper-tile);
+      --stock-repeat: repeat;
+      --stock-position: var(--grain-x, 0) var(--grain-y, 0);
+      --stock-blend: soft-light;
+      --desk-attach: scroll;
+
+      --dye-layers: var(--paper-image);
+      --dye-size: 570px 570px;
+      --dye-blend: multiply;
+      --piece-blend: soft-light;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--desk);
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* The desk is printed with the page: a fleck of grain stays under the
+       same word as you scroll. Only the studio light keeps to the viewport. */
+    .desk-plane {
+      position: absolute;
+      inset: 0;
+      min-height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--desk);
+      background-image: var(--stock-layers);
+      background-size: var(--stock-size);
+      background-repeat: var(--stock-repeat);
+      background-attachment: var(--desk-attach, scroll);
+      background-blend-mode: var(--stock-blend);
+    }
+
+    /* ---- Stock --------------------------------------------------------- */
+    .stock {
+      color: var(--ink);
+      position: relative;
+      background-color: var(--sheet);
+      background-image: var(--stock-layers);
+      background-size: var(--stock-size);
+      background-repeat: var(--stock-repeat);
+      background-position: var(--stock-position);
+      background-blend-mode: var(--stock-blend);
+    }
+
+    .stock--card { background-color: var(--card); }
+
+    /* WebKit clips each background layer of a rounded box on its own; a
+       transparent hairline makes it paint the stock once and clip once. */
+    .stock,
+    .dyed,
+    .action {
+      border: 0.5px solid transparent;
+      background-origin: border-box;
+    }
+
+    .sheet {
+      border-radius: 28px 30px 27px 29px;
+      box-shadow:
+        inset calc(1px * var(--material-light-x)) calc(1.6px * var(--material-light-y))
+          calc(1.2px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        inset calc(-1px * var(--material-light-x)) calc(-1px * var(--material-light-y)) 1px #5d4d332b,
+        0 2px 0 var(--edge),
+        0 6px 4px -3px var(--contact),
+        4px 16px 26px -12px #3e321f66;
+    }
+
+    .card {
+      border-radius: 25px 23px 24px 26px;
+      box-shadow:
+        inset calc(1px * var(--material-light-x)) calc(1.4px * var(--material-light-y))
+          calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        inset calc(-1px * var(--material-light-x)) calc(-0.6px * var(--material-light-y)) 0.7px #7b6a4826,
+        0 2px 0 var(--edge),
+        0 4px 2px -1px var(--contact),
+        3px 9px 12px -5px #3e321f59;
+    }
+
+    .impression {
+      background-color: var(--well);
+      border-radius: 14px 12px 13px 15px;
+      box-shadow:
+        inset 0 1.5px 2px var(--contact),
+        inset 0 -1px var(--surface-highlight-blur) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 1px var(--surface-highlight-blur) var(--surface-highlight-spread) var(--surface-highlight-color);
+    }
+
+    /* A small pressed ticket: status, platform, kind. */
+    .ticket {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.18em 0.62em 0.24em;
+      border-radius: 7px 6px 7px 6px;
+      background-color: var(--well);
+      box-shadow:
+        inset 0 1px 1.5px var(--contact),
+        0 1px var(--surface-highlight-blur) var(--surface-highlight-spread) var(--surface-highlight-color);
+      font-size: 0.78em;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* ---- Type ---------------------------------------------------------- */
+    h1, h2, h3, h4 {
+      font-weight: 650;
+      margin: 0;
+      letter-spacing: -0.028em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    /* Titles are raised from the stock; small type stays flat and crisp. */
+    h1, h2, h3, .raised {
+      text-shadow:
+        -0.4px -0.5px 0 var(--relief-light),
+        0.5px 0.7px 0 var(--relief-shadow);
+    }
+
+    p { margin: 0; text-wrap: pretty; }
+
+    .display,
+    .section-title {
+      padding-bottom: 0.16em;
+      margin-bottom: -0.13em;
+    }
+
+    .display {
+      font-size: clamp(2.9rem, 7.4vw, 5.4rem);
+      line-height: 0.97;
+      letter-spacing: -0.038em;
+    }
+
+    .section-title { font-size: clamp(1.9rem, 3.2vw, 2.9rem); }
+
+    .lede {
+      font-size: clamp(1.06rem, 0.5vw + 0.95rem, 1.32rem);
+      line-height: 1.42;
+      max-width: var(--measure);
+      color: var(--ink);
+    }
+
+    .quiet { color: var(--soft-ink); }
+
+    .small { font-size: 0.82rem; line-height: 1.45; }
+
+    .num { font-variant-numeric: tabular-nums lining-nums; }
+
+    .nowrap { white-space: nowrap; }
+
+    a { color: inherit; }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    button:focus:not(:focus-visible) { outline: none; }
+
+    ::selection { background: #98ad8470; }
+    [data-theme="basalt"] ::selection { background: #8ea07a55; }
+
+    svg { display: block; flex: none; }
+    img { max-width: 100%; height: auto; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Anything that leaves the site is underlined and carries the outward mark. */
+    .out {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .out svg {
+      display: inline-block;
+      margin-left: 0.3em;
+      vertical-align: -1px;
+      opacity: 0.8;
+    }
+
+    .inline-link {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      padding: 0.05em 0.35em;
+      border-radius: 5px;
+      background-color: var(--well);
+      overflow-wrap: anywhere;
+    }
+
+    /* ---- Actions: dyed or card stock you push into the sheet ---------- */
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5em;
+      padding: calc(0.7em - 0.5px) calc(1.2em - 0.5px) calc(0.76em - 0.5px);
+      border-radius: 15px 13px 14px 16px;
+      font-size: 0.92rem;
+      font-weight: 550;
+      text-decoration: none;
+      transition:
+        transform var(--motion-control) var(--ease-settle),
+        box-shadow var(--motion-control) var(--ease-settle);
+    }
+
+    .action svg { opacity: 0.85; }
+
+    .action--ink {
+      border-color: var(--ink-edge-light) transparent transparent var(--ink-edge-light);
+      background-color: var(--dye);
+      background-image: var(--dye-layers);
+      background-size: var(--dye-size);
+      background-blend-mode: var(--dye-blend);
+      color: var(--dye-ink);
+      box-shadow:
+        inset 1px 1px 1px #f7f4dc80,
+        0 2px 0 #1f2a1c,
+        2px 6px 8px -4px #1b211bcc;
+    }
+
+    .action--ink:hover {
+      transform: translateY(1px);
+      box-shadow: inset 1px 1px 1px #f7f4dc80, 0 1px 0 #1f2a1c, 2px 4px 6px -4px #1b211bcc;
+    }
+
+    .action--ink:active {
+      border-color: transparent;
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 3px #0b110a99, 0 0 0 #1f2a1c;
+    }
+
+    .action--stock {
+      background-color: var(--sheet);
+      background-image: var(--paper-image);
+      background-size: var(--paper-tile);
+      background-blend-mode: var(--piece-blend);
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 2px 0 var(--edge),
+        0 4px 4px -3px var(--contact);
+    }
+
+    [data-theme="basalt"] .action--stock { background-color: var(--raised); }
+
+    .action--stock:hover {
+      transform: translateY(1px);
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 1px 0 var(--edge),
+        0 3px 3px -3px var(--contact);
+    }
+
+    .action--stock:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 3px var(--contact), 0 0 0 var(--edge);
+    }
+
+    /* ---- Layout -------------------------------------------------------- */
+    .column {
+      width: min(100% - 2.5rem, var(--column));
+      margin-inline: auto;
+    }
+
+    .band { padding-block: clamp(3rem, 6vw, 5rem); }
+
+    .section-head {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-2);
+      margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+      max-width: 60rem;
+    }
+
+    .section-head .lede { max-width: none; }
+
+    .stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .stack > *,
+    .split > *,
+    .plate > * { min-width: 0; }
+
+    .sheet-pad { padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.15rem, 3vw, 2.4rem); }
+
+    .sheet-title { font-size: 1.32rem; letter-spacing: -0.02em; }
+
+    .sheet-intro {
+      margin-top: 0.55rem;
+      max-width: 54rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--soft-ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 0.6rem 1rem;
+      background-color: var(--card);
+    }
+
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* ---- Navigation strip ---------------------------------------------- */
+    .nav-holder {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0.85rem 0 0;
+      width: min(100% - 2.5rem, var(--column));
+      margin-inline: auto;
+    }
+
+    .strip {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.45rem 0.5rem 0.45rem 1.05rem;
+      border-radius: 19px 17px 18px 20px;
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 1px 0 var(--edge);
+      transition: box-shadow 260ms var(--ease-settle);
+    }
+
+    .nav-holder[data-lifted] .strip {
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 2px 0 var(--edge),
+        0 6px 5px -4px var(--contact),
+        2px 14px 22px -12px #3e321f59;
+    }
+
+    .strip-brand { display: flex; align-items: center; flex: none; }
+
+    .sono-mark {
+      display: inline-grid;
+      width: 7.6rem;
+      aspect-ratio: 2400 / 650;
+      flex: none;
+    }
+
+    .sono-mark img {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .sono-mark .white { visibility: hidden; }
+    [data-theme="basalt"] .sono-mark .pine { visibility: hidden; }
+    [data-theme="basalt"] .sono-mark .white { visibility: visible; }
+
+    .strip-section {
+      flex: none;
+      padding: 0.15rem 0 0.2rem 0.85rem;
+      border-left: 1px solid var(--rule);
+      color: var(--soft-ink);
+      font-size: 0.88rem;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: color var(--motion-control) var(--ease-settle);
+    }
+
+    .strip-section:hover { color: var(--ink); }
+
+    .strip-links {
+      display: flex;
+      align-items: center;
+      gap: 0.1rem;
+      margin: 0 auto 0 0.2rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .strip-links a {
+      position: relative;
+      display: block;
+      padding: 0.42rem 0.58rem 0.48rem;
+      border-radius: 11px 9px 10px 12px;
+      font-size: 0.84rem;
+      color: var(--soft-ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition:
+        background-color var(--motion-control) var(--ease-settle),
+        color var(--motion-control) var(--ease-settle);
+    }
+
+    .strip-links a:hover {
+      background-color: var(--well);
+      color: var(--ink);
+    }
+
+    .strip-links a[aria-current] { color: var(--ink); }
+
+    .strip-links a[aria-current]::after {
+      content: "";
+      position: absolute;
+      left: 0.58rem;
+      right: 0.58rem;
+      bottom: 0.16rem;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--dye);
+      opacity: 0.55;
+    }
+
+    .strip-end {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex: none;
+    }
+
+    .strip-icon {
+      display: grid;
+      place-items: center;
+      width: 2.15rem;
+      height: 2.15rem;
+      padding: 0;
+      border: 0;
+      border-radius: 10px 9px 10px 9px;
+      color: var(--soft-ink);
+      background-color: transparent;
+      transition:
+        background-color var(--motion-control) var(--ease-settle),
+        color var(--motion-control) var(--ease-settle);
+    }
+
+    .strip-icon:hover {
+      background-color: var(--well);
+      color: var(--ink);
+    }
+
+    .stock-switch > span { grid-area: 1 / 1; }
+    .swatch-moon { display: none; }
+    [data-theme="basalt"] .swatch-moon { display: block; }
+    [data-theme="basalt"] .swatch-sun { display: none; }
+
+    @media (max-width: 64rem) {
+      html { scroll-padding-top: 7.5rem; }
+
+      .strip {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+        padding-bottom: 0.3rem;
+      }
+
+      .strip-end { order: 2; margin-left: auto; }
+
+      .strip-links {
+        order: 3;
+        flex: 1 0 100%;
+        margin: 0 -0.2rem 0 -0.55rem;
+        padding: 0.25rem 2rem 0 0;
+        border-top: 1px solid var(--line);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        /* The row continues past the strip's edge; the paper fades, it doesn't cut. */
+        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 2rem), transparent);
+        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 2rem), transparent);
+      }
+
+      .strip-links::-webkit-scrollbar { display: none; }
+    }
+
+    @media (max-width: 30rem) {
+      .strip { column-gap: 0.6rem; padding-left: 0.9rem; }
+      .strip .sono-mark { width: 6.7rem; }
+      .strip-section { padding-left: 0.6rem; font-size: 0.84rem; }
+      .strip-icon { width: 2rem; height: 2rem; }
+    }
+
+    @media (max-width: 21rem) {
+      .strip-section { display: none; }
+    }
+
+    /* ---- Opening ------------------------------------------------------- */
+    .hero { padding-top: clamp(2.5rem, 5.5vw, 4.25rem); }
+
+    .masthead {
+      display: grid;
+      gap: 1.6rem 3rem;
+      align-items: end;
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+
+    @media (min-width: 56rem) {
+      .masthead { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6.1vw, 4.9rem);
+      line-height: 1;
+    }
+
+    /* Descender-safe ink reveal: the span is padded to contain the mask and
+       the relief, and the padding is taken back as margin. */
+    .hero-title > span {
+      display: block;
+      width: max-content;
+      white-space: nowrap;
+      padding: 0.08em 0.36em 0.08em 0.26em;
+      margin: -0.08em -0.36em -0.08em -0.26em;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 1.25rem;
+      padding-bottom: 0.35rem;
+    }
+
+    .hero-side .lede { max-width: 31rem; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .hero-foot { max-width: 29rem; }
+
+    /* The lineup sheet. */
+    .lineup { padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1.15rem, 3.2vw, 2.5rem) clamp(1.1rem, 2.6vw, 1.9rem); }
+
+    .ruler {
+      position: relative;
+      height: 76px;
+      margin: 0 0.35rem;
+      font-size: 13px;
+      line-height: 16px;
+    }
+
+    .ruler-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50px;
+      height: 1px;
+      background-color: var(--rule);
+    }
+
+    .ruler-tick {
+      position: absolute;
+      top: 50px;
+      width: 1px;
+      height: 6px;
+      background-color: var(--rule);
+    }
+
+    .ruler-tick-label {
+      position: absolute;
+      top: 59px;
+      font-size: 12px;
+      color: var(--soft-ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .ruler-dot {
+      position: absolute;
+      top: 46px;
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      border-radius: 50%;
+      background-color: var(--dye);
+      box-shadow: 0 0 0 2.5px var(--halo);
+    }
+
+    .ruler-stem {
+      position: absolute;
+      width: 1px;
+      margin-left: -0.5px;
+      background-color: var(--dye);
+      opacity: 0.5;
+    }
+
+    .ruler-name {
+      position: absolute;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tiers {
+      list-style: none;
+      margin: 1.1rem 0 0;
+      padding: 0;
+    }
+
+    .tier {
+      display: grid;
+      grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr) minmax(0, 12rem);
+      gap: 0.75rem 2rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .tier-name { font-size: 1.28rem; letter-spacing: -0.02em; }
+
+    .tier-size {
+      margin-top: 0.35rem;
+      font-size: 1.7rem;
+      font-weight: 560;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .tier-size .unit {
+      margin-left: 0.2em;
+      font-size: 0.52em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--soft-ink);
+    }
+
+    .tier-meta {
+      margin-top: 0.45rem;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--soft-ink);
+    }
+
+    .tier-summary {
+      padding-top: 0.15rem;
+      font-size: 0.9rem;
+      line-height: 1.52;
+    }
+
+    .tier-figs {
+      display: grid;
+      gap: 0.22rem;
+      margin: 0;
+      padding-top: 0.2rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .tier-figs div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .tier-figs dt { color: var(--soft-ink); }
+
+    .tier-figs dd {
+      margin: 0;
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .provenance {
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line);
+      max-width: 60rem;
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .load-note {
+      padding: 1rem 0 0.4rem;
+      font-size: 0.9rem;
+      color: var(--soft-ink);
+    }
+
+    @media (max-width: 60rem) {
+      .tier {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+        grid-template-areas: "head figs" "summary figs";
+        gap: 0.6rem 2rem;
+      }
+
+      .tier-head { grid-area: head; }
+      .tier-summary { grid-area: summary; }
+      .tier-figs { grid-area: figs; }
+    }
+
+    @media (max-width: 40rem) {
+      .tier {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "head" "summary" "figs";
+        gap: 0.7rem;
+        padding: 1.15rem 0;
+      }
+
+      .tier-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        column-gap: 1rem;
+      }
+
+      .tier-size { margin-top: 0; font-size: 1.45rem; }
+      .tier-meta { grid-column: 1 / -1; margin-top: 0.3rem; }
+
+      .tier-figs {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1.25rem;
+        padding-top: 0.55rem;
+        border-top: 1px dashed var(--line);
+      }
+
+      .tier-figs div:last-child { grid-column: 1 / -1; }
+    }
+
+    /* ---- Segmented control: a raised piece sliding in a pressed track -- */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem 1.5rem;
+    }
+
+    .seg {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: auto;
+      gap: 0.15rem;
+      padding: 0.28rem;
+      border-radius: 15px 13px 14px 16px;
+      background-color: var(--well);
+      box-shadow:
+        inset 0 1.5px 2px var(--contact),
+        inset 0 -1px var(--surface-highlight-blur) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 1px var(--surface-highlight-blur) var(--surface-highlight-spread) var(--surface-highlight-color);
+    }
+
+    .seg button {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      gap: 0.02rem;
+      min-height: 2.35rem;
+      padding: 0.42rem 0.95rem 0.48rem;
+      border: 0;
+      border-radius: 11px 10px 11px 10px;
+      background-color: transparent;
+      color: var(--soft-ink);
+      text-align: center;
+      line-height: 1.2;
+      transition:
+        color var(--motion-control) var(--ease-settle),
+        background-color var(--motion-control) var(--ease-settle);
+    }
+
+    .seg button strong {
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-shadow: none;
+    }
+
+    .seg button span {
+      font-size: 0.68rem;
+      color: var(--soft-ink);
+    }
+
+    .seg button:hover:not([aria-pressed="true"]) {
+      background-color: var(--row-lit);
+      color: var(--ink);
+    }
+
+    .seg button[aria-pressed="true"] { color: var(--ink); }
+
+    .seg-thumb,
+    .seg:not(.is-ready) button[aria-pressed="true"] {
+      border: 0.5px solid transparent;
+      background-origin: border-box;
+      background-color: var(--raised);
+      background-image: var(--paper-image);
+      background-size: var(--paper-tile);
+      background-blend-mode: var(--piece-blend);
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 1.5px 0 var(--edge),
+        0 3px 3px -2px var(--contact);
+    }
+
+    .seg-thumb {
+      position: absolute;
+      z-index: 0;
+      top: 0.28rem;
+      bottom: 0.28rem;
+      left: 0;
+      width: 0;
+      border-radius: 11px 10px 11px 10px;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .seg.is-ready .seg-thumb { opacity: 1; }
+
+    .seg.is-sliding .seg-thumb {
+      transition:
+        transform 220ms var(--ease-slide),
+        width 220ms var(--ease-slide);
+    }
+
+    .seg[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .metric-note {
+      margin-top: 0.9rem;
+      max-width: 50rem;
+      min-height: 2.9em;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--soft-ink);
+    }
+
+    .seg button strong,
+    .seg button span { white-space: nowrap; }
+
+    @media (max-width: 40rem) {
+      .controls > .seg { width: 100%; grid-auto-columns: minmax(0, 1fr); }
+      .seg button { padding-inline: 0.2rem; }
+      .seg button strong { font-size: 0.8rem; }
+      .seg button span { font-size: 0.64rem; }
+    }
+
+    /* ---- The plate ------------------------------------------------------ */
+    .plate { display: grid; gap: 0; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      margin: 0.7rem 0 0.4rem;
+      font-size: 0.78rem;
+      color: var(--soft-ink);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .key {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .key--ours { background-color: var(--dye); border: 1.5px solid var(--dye); }
+    .key--other { border: 1.5px solid var(--soft-ink); }
+
+    .key--frontier {
+      width: 22px;
+      height: 0;
+      border-radius: 0;
+      border-top: 1.5px dashed var(--dye);
+    }
+
+    .plot { min-height: 300px; margin-top: 0.4rem; }
+
+    .plot svg {
+      width: 100%;
+      height: auto;
+      color: var(--ink);
+      overflow: visible;
+    }
+
+    /* WebKit paints stray copies of SVG text that inherits a print shadow. */
+    .plot text {
+      fill: currentColor;
+      font-family: Stationery, "Iowan Old Style", Georgia, serif;
+      text-shadow: none;
+    }
+
+    .plot .tick {
+      fill: var(--soft-ink);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .plot .axis-title { fill: var(--soft-ink); }
+    .plot .grid { stroke: var(--line); stroke-width: 1; }
+    .plot .grid--x { stroke-dasharray: 2 4; }
+    .plot .axis { stroke: var(--rule); stroke-width: 1; }
+
+    .plot .frontier {
+      fill: none;
+      stroke: var(--dye);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+
+    .plot .leader {
+      stroke: var(--soft-ink);
+      stroke-width: 0.8;
+      opacity: 0.8;
+    }
+
+    .plot .pt { cursor: default; outline: none; }
+    .plot .pt .hit { fill: transparent; }
+
+    .plot .pt .dot {
+      fill: var(--halo);
+      stroke: var(--soft-ink);
+      stroke-width: 1.5;
+      transition: stroke-width var(--motion-control) var(--ease-settle);
+    }
+
+    .plot .pt.ours .dot { fill: var(--dye); stroke: var(--dye); }
+
+    .plot .pt .ring {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.2;
+      opacity: 0;
+      transition: opacity var(--motion-control) var(--ease-settle);
+    }
+
+    .plot .pt.is-lit .ring { opacity: 0.7; }
+    .plot .pt:focus-visible .ring { opacity: 1; stroke: var(--focus); stroke-width: 2.5; }
+
+    .plot .lbl {
+      paint-order: stroke;
+      stroke: var(--halo);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    .plot .lbl.ours { fill: var(--dye); font-weight: 650; }
+    .plot .lbl.keyed { font-weight: 650; }
+    .plot .lbl.is-lit { text-decoration: underline; }
+
+    .chart-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.1rem;
+      margin: 0.6rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.76rem;
+      color: var(--soft-ink);
+    }
+
+    .chart-key:empty { display: none; }
+
+    .chart-key b {
+      margin-right: 0.35rem;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .readout {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      min-height: 3.4em;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--soft-ink);
+    }
+
+    .readout strong {
+      color: var(--ink);
+      font-weight: 650;
+      text-shadow: none;
+    }
+
+    .ml-note {
+      max-width: 50rem;
+      padding: 0.2rem 0 0.4rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .plate[data-lang="multilingual"] .metric-group,
+    .plate[data-lang="multilingual"] .metric-note,
+    .plate[data-lang="multilingual"] .plot-figure { display: none; }
+
+    .plate[data-lang="english"] .ml-note { display: none; }
+
+    .plate[data-lang="multilingual"] .ml-note { margin-top: 1.1rem; }
+
+    /* ---- Ruled ledgers ------------------------------------------------- */
+    .ledger-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .ledger-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-inline: -0.5rem;
+      padding-inline: 0.5rem;
+    }
+
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .ledger caption {
+      caption-side: top;
+      padding-bottom: 0.7rem;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--soft-ink);
+    }
+
+    .ledger th,
+    .ledger td {
+      padding: 0.6em 0.85em 0.62em 0;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      text-shadow: none;
+    }
+
+    .ledger th:first-child,
+    .ledger td:first-child { padding-left: 0.5em; }
+
+    .ledger th:last-child,
+    .ledger td:last-child { padding-right: 0.5em; }
+
+    .ledger thead th {
+      vertical-align: bottom;
+      font-weight: 600;
+      color: var(--soft-ink);
+      border-bottom-color: var(--rule);
+      white-space: nowrap;
+    }
+
+    .ledger thead th[aria-sort] {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--dye);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+
+    .ledger tbody th { font-weight: 500; }
+    .ledger tbody tr.ours th { font-weight: 650; }
+    .ledger tbody tr:last-child > * { border-bottom: 0; }
+
+    .ledger tbody tr { transition: background-color var(--motion-control) var(--ease-settle); }
+    .ledger tbody tr:hover,
+    .ledger tbody tr.is-lit { background-color: var(--row-lit); }
+
+    .ledger .n {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ledger .best { font-weight: 700; }
+    .ledger .nowrap { white-space: nowrap; }
+
+    .ledger .src {
+      min-width: 7.5rem;
+      font-size: 0.92em;
+      color: var(--soft-ink);
+    }
+
+    .ledger .soft { color: var(--soft-ink); }
+
+    .nm {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5em;
+      min-width: 9.5rem;
+    }
+
+    .nm .ticket { margin-left: 0.15em; font-weight: 500; font-size: 0.86em; }
+
+    .mk {
+      flex: none;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-top: 0.42em;
+      border-radius: 50%;
+      border: 1.5px solid var(--soft-ink);
+    }
+
+    .mk--ours { background-color: var(--dye); border-color: var(--dye); }
+
+    .ledger--bench { min-width: 44rem; font-size: 0.71rem; }
+    .ledger--bench th,
+    .ledger--bench td { padding-right: 0.78em; }
+    .ledger--bench .nm { min-width: 14.6em; }
+    .ledger--bench .speed { min-width: 6.4em; }
+    .ledger--bench .src { min-width: 8.6em; }
+    .ledger--format { min-width: 40rem; }
+    .ledger--format .nm { min-width: 17em; }
+    .ledger--vcb { min-width: 46rem; }
+    .ledger--vcb .nm { min-width: 15em; }
+    .ledger--ml { min-width: 40rem; }
+
+    .swipe-note {
+      display: none;
+      margin: -0.4rem 0 0.8rem;
+      font-size: 0.76rem;
+      color: var(--soft-ink);
+    }
+
+    @media (max-width: 46rem) {
+      .swipe-note { display: block; }
+    }
+
+    .ledger-note {
+      margin-top: 1rem;
+      max-width: 56rem;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--soft-ink);
+    }
+
+    /* ---- Facts, as on sonojot.com --------------------------------------- */
+    .facts {
+      display: grid;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .facts li { display: grid; gap: 0.65rem; }
+
+    .rule {
+      display: block;
+      width: 2.2rem;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--dye);
+      opacity: 0.55;
+    }
+
+    .split {
+      display: grid;
+      gap: clamp(1.75rem, 3.5vw, 3rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: start;
+    }
+
+    .split-copy {
+      display: grid;
+      gap: 1.25rem;
+      align-content: start;
+    }
+
+    .split-copy h3 { font-size: 1.5rem; letter-spacing: -0.022em; }
+
+    .split-copy > p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .split--sponsor { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+
+    @media (max-width: 54rem) {
+      .split,
+      .split--sponsor { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .compare { display: grid; gap: 1rem; }
+
+    .compare .ledger { font-size: 0.82rem; }
+    .compare .ledger td.after { font-weight: 650; }
+
+    @media (max-width: 30rem) {
+      .compare .ledger { font-size: 0.78rem; }
+      .compare .col-head { display: none; }
+    }
+
+    .prose-figure {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-width: 56rem;
+      margin-top: 0.9rem;
+    }
+
+    /* ---- Lab notebook -------------------------------------------------- */
+    .notebook {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .nb-col { padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1.15rem, 3vw, 2.3rem); }
+    .nb-col + .nb-col { border-left: 1px solid var(--line); }
+    .nb-col h3 { font-size: 1.32rem; letter-spacing: -0.02em; }
+
+    .nb-col > p {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--soft-ink);
+    }
+
+    .nb-list {
+      position: relative;
+      list-style: none;
+      margin: 1.1rem 0 0;
+      padding: 0;
+    }
+
+    /* The notebook's margin rule, warm oxide at low opacity. */
+    .nb-list::before {
+      content: "";
+      position: absolute;
+      left: 1.9rem;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--margin-rule);
+    }
+
+    .nb-list li {
+      display: grid;
+      grid-template-columns: 1.9rem minmax(0, 1fr);
+      column-gap: 1rem;
+      padding: 1rem 0 1.05rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .nb-n {
+      padding: 0.12rem 0.55rem 0 0;
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--soft-ink);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .nb-entry h4 {
+      text-wrap: pretty;
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+      line-height: 1.28;
+      letter-spacing: -0.012em;
+    }
+
+    .nb-impact {
+      margin-bottom: 0.35rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    .nb-detail {
+      font-size: 0.82rem;
+      line-height: 1.52;
+      color: var(--soft-ink);
+    }
+
+    @media (max-width: 54rem) {
+      .notebook { grid-template-columns: minmax(0, 1fr); }
+      .nb-col + .nb-col { border-left: 0; border-top: 1px solid var(--line); }
+    }
+
+    /* ---- Roadmap ------------------------------------------------------- */
+    .road {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .road-row {
+      display: grid;
+      grid-template-columns: 4.6rem minmax(0, 1fr) minmax(0, 19rem);
+      gap: 0.8rem 1.75rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .road-row:first-child { padding-top: 0.2rem; border-top: 0; }
+    .road-row:last-child { padding-bottom: 0.2rem; }
+
+    .road-phase {
+      padding-top: 0.18rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--soft-ink);
+      white-space: nowrap;
+    }
+
+    .road-main h3 {
+      text-wrap: pretty;
+      font-size: 1.08rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .road-main .ticket { margin: 0.55rem 0 0.1rem; }
+
+    .road-detail {
+      margin-top: 0.5rem;
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: var(--soft-ink);
+    }
+
+    .road-gates {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.75rem 1.25rem;
+      margin: 0;
+      padding-top: 0.15rem;
+    }
+
+    .road-gates dt {
+      margin-bottom: 0.15rem;
+      font-size: 0.74rem;
+      color: var(--soft-ink);
+    }
+
+    .road-gates dd {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.42;
+    }
+
+    @media (max-width: 54rem) {
+      .road-row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+      .road-gates { padding-top: 0.45rem; }
+    }
+
+    /* ---- Sponsorship --------------------------------------------------- */
+    .sponsor-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sponsor-list li {
+      display: grid;
+      gap: 0.4rem;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .sponsor-list li:first-child { padding-top: 0; border-top: 0; }
+    .sponsor-list li:last-child { padding-bottom: 0; }
+
+    .sp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
+    .sp-head h3 { font-size: 1.08rem; letter-spacing: -0.015em; }
+
+    .sp-amount {
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .sp-perks {
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: var(--soft-ink);
+    }
+
+    .sponsor-actions { margin-top: 0.4rem; }
+
+    /* ---- Footer: Sound in Paper ---------------------------------------- */
+    .site-foot { padding-block: var(--space-2) var(--space-5); }
+
+    .foot-sheet {
+      --foot-inset: clamp(28px, 2.6vw, 40px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 28px 18px;
+      border-radius: 22px 20px 21px 23px;
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 2px 0 var(--edge),
+        0 6px 5px -4px var(--contact);
+    }
+
+    .foot-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 28px;
+      padding-inline: var(--foot-inset);
+      padding-bottom: 36px;
+    }
+
+    .foot-heading .sono-mark { width: 9.5rem; max-width: 100%; }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px clamp(18px, 2.2vw, 32px);
+      margin-left: auto;
+      font-size: 0.92rem;
+    }
+
+    .foot-links a,
+    .foot-note a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      min-height: 44px;
+      max-width: 100%;
+      color: var(--soft-ink);
+      text-decoration: none;
+      transition: color var(--motion-control) var(--ease-settle);
+    }
+
+    .foot-links a:hover,
+    .foot-note a:hover { color: var(--ink); }
+
+    .foot-links span,
+    .foot-note a span {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .foot-links svg { opacity: 0.8; }
+
+    .foot-note { padding: 4px var(--foot-inset) 0; }
+
+    .foot-note a { min-height: 0; }
+
+    @media (max-width: 600px) {
+      .foot-sheet {
+        --foot-inset: 22px;
+        padding-top: 24px;
+        padding-bottom: 14px;
+      }
+
+      .foot-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 24px;
+      }
+
+      .foot-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 18px;
+        margin-left: 0;
+      }
+    }
+
+    .paper-wave {
+      --wave-paper-lit-start: #f6f1e3;
+      --wave-paper-lit-end: #e5deca;
+      --wave-paper-shade-start: #c1b69e;
+      --wave-paper-shade-end: #d5cbb4;
+      --wave-accent-lit-start: #a1aa90;
+      --wave-accent-lit-end: #838f74;
+      --wave-accent-shade-start: #505d46;
+      --wave-accent-shade-end: #68765a;
+      --wave-shadow: #403923;
+      --wave-crease: #5a4c32;
+      --wave-ridge: #fbf5df;
+      --wave-edge: #fff9e9;
+      --wave-edge-opacity: 0.75;
+      --wave-grain-blend: multiply;
+      --wave-grain-opacity: 0.6;
+      position: relative;
+      height: 180px;
+      isolation: isolate;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    [data-theme="basalt"] .paper-wave {
+      --wave-paper-lit-start: #3c423e;
+      --wave-paper-lit-end: #303832;
+      --wave-paper-shade-start: #161d19;
+      --wave-paper-shade-end: #242c26;
+      --wave-accent-lit-start: #747e66;
+      --wave-accent-lit-end: #59664f;
+      --wave-accent-shade-start: #384332;
+      --wave-accent-shade-end: #4e5b43;
+      --wave-shadow: #040805;
+      --wave-crease: #080e09;
+      --wave-ridge: #a9b19b;
+      --wave-edge: #c2c6b1;
+      --wave-edge-opacity: 0.18;
+      --wave-grain-blend: soft-light;
+      --wave-grain-opacity: 0.5;
+    }
+
+    .wave-band,
+    .wave-band svg,
+    .wave-grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .wave-band--mobile { display: none; }
+
+    .wave-grain {
+      background-image: var(--paper-image);
+      background-size: var(--paper-tile);
+      background-position: -137px -281px;
+      background-repeat: repeat;
+      mix-blend-mode: var(--wave-grain-blend);
+      opacity: var(--wave-grain-opacity);
+    }
+
+    .wave-edges { fill: none; }
+    .crease { stroke: var(--wave-crease); stroke-width: 1.8; }
+    .valley { opacity: 0.19; }
+    .valley-falloff { stroke: var(--wave-crease); stroke-width: 4; opacity: 0.065; }
+    .ridge { opacity: 0.25; stroke-width: 1.1; }
+    .ridge-light { stroke: var(--wave-ridge); stroke-width: 0.7; opacity: 0.28; }
+    .cut-edge { stroke: var(--wave-edge); stroke-width: 1.1; opacity: var(--wave-edge-opacity); }
+    .foot-edge { stroke: var(--wave-crease); stroke-width: 0.7; opacity: 0.25; }
+
+    @media (max-width: 600px) {
+      .paper-wave { height: 120px; }
+      .wave-band--desktop { display: none; }
+      .wave-band--mobile { display: block; }
+    }
+
+    /* ---- Reveal: paper is laid down, ink is drawn on -------------------
+       Gated on `.has-js`; without scripting every section is already there. */
+    [data-reveal] { --delay: 0ms; }
+
+    .has-js [data-reveal="lay"] {
+      opacity: 0;
+      transform: translateY(1.15rem) scale(0.9945);
+      transition:
+        opacity var(--motion-lay) var(--ease-settle) var(--delay),
+        transform var(--motion-lay) var(--ease-settle) var(--delay);
+    }
+
+    .has-js [data-reveal="rise"] {
+      opacity: 0;
+      transform: translateY(0.55rem);
+      transition:
+        opacity 460ms var(--ease-settle) var(--delay),
+        transform 460ms var(--ease-settle) var(--delay);
+    }
+
+    .has-js [data-reveal="ink"] {
+      -webkit-mask-image: linear-gradient(92deg, #000 0 38%, #000000b3 49%, #0000 63%);
+      mask-image: linear-gradient(92deg, #000 0 38%, #000000b3 49%, #0000 63%);
+      -webkit-mask-size: 265% 100%;
+      mask-size: 265% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+      transition:
+        -webkit-mask-position var(--motion-ink) var(--ease-settle) var(--delay),
+        mask-position var(--motion-ink) var(--ease-settle) var(--delay);
+    }
+
+    .has-js .is-revealed[data-reveal="lay"],
+    .has-js .is-revealed[data-reveal="rise"] {
+      opacity: 1;
+      transform: none;
+    }
+
+    .has-js .is-revealed[data-reveal="ink"] {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="desk-plane" aria-hidden="true"></div>
+
+  <header class="nav-holder">
+    <nav class="stock strip" aria-label="Main" style="--grain-x:-90px;--grain-y:-40px">
+      <a class="strip-brand" href="https://sonojot.com" data-link="appUrl" aria-label="SonoJot home">
+        <span class="sono-mark" aria-hidden="true">
+          <img class="pine" src="./brand/sonojot-horizontal-pine.svg" alt="" width="2400" height="650" draggable="false" />
+          <img class="white" src="./brand/sonojot-horizontal-white.svg" alt="" width="2400" height="650" draggable="false" />
+        </span>
+      </a>
+      <a class="strip-section" href="#top">Research</a>
+
+      <ul class="strip-links">
+        <li><a href="#models">Models</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#formatting">Formatting</a></li>
+        <li><a href="#notebook">Notebook</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#sponsor">Sponsor</a></li>
+      </ul>
+
+      <div class="strip-end">
+        <a class="strip-icon" href="https://github.com/Cody-Stevens/sonojot-research" data-link="repoUrl" rel="noreferrer noopener" aria-label="Research repository on GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19 5.3a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.8 0C5.8 1.4 4.7 1.7 4.7 1.7a4.9 4.9 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+        </a>
+        <button class="strip-icon stock-switch" type="button" data-theme-toggle aria-label="Use the charcoal stock">
+          <span class="swatch-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17m10-10 1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg></span>
+          <span class="swatch-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Opening and the four English models -->
+    <section id="top" class="band hero">
+      <div class="column">
+        <div class="masthead">
+          <h1 class="display hero-title">
+            <span data-reveal="ink">Open weights</span>
+            <span data-reveal="ink" style="--delay:170ms">Public tests</span>
+            <span data-reveal="ink" style="--delay:340ms">Honest notes</span>
+          </h1>
+
+          <div class="hero-side" data-reveal="rise" style="--delay:260ms">
+            <p class="lede">Four English speech models that run on your own hardware, from a phone to a desktop GPU. The weights, the scores and the dead ends are all published.</p>
+            <div class="hero-actions">
+              <a class="action action--ink" href="https://huggingface.co/SonoJot" data-link="hfOrgUrl" rel="noreferrer noopener">Models on Hugging Face<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+              <a class="action action--stock" href="https://github.com/Cody-Stevens/sonojot-research" data-link="repoUrl" rel="noreferrer noopener">Research repository<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+            </div>
+            <p class="small quiet hero-foot">Every figure on this page is read from <a class="inline-link" href="./research-data.json">research-data.json</a><span id="updatedLine"></span>.</p>
+          </div>
+        </div>
+
+        <div id="models" class="stock stock--card sheet lineup" data-reveal="lay" style="--delay:140ms;--grain-x:-260px;--grain-y:-180px">
+          <h2 class="sr-only">The four English models</h2>
+          <div class="ruler" id="ruler" aria-hidden="true"></div>
+          <ol class="tiers" id="tiers"></ol>
+          <p class="load-note" id="loadNote" hidden>The figures could not be loaded. They are published in <a class="inline-link" href="./research-data.json">research-data.json</a> and in the <a class="inline-link" href="https://github.com/Cody-Stevens/sonojot-research" rel="noreferrer noopener">research repository</a>.</p>
+          <noscript><p class="load-note">This page reads its figures from <a class="inline-link" href="./research-data.json">research-data.json</a>. Turn on JavaScript to see them here, or open the file directly.</p></noscript>
+          <p class="quiet provenance" id="provenance"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Size against accuracy -->
+    <section id="benchmarks" class="band">
+      <div class="column">
+        <header class="section-head">
+          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">Size against accuracy.</h2>
+          <p class="lede" data-reveal="rise" style="--delay:200ms">Every model is plotted by download size and word errors on public English tests. Choose a test to redraw the chart and reorder the ledger.</p>
+        </header>
+
+        <div class="stack" data-reveal="lay" style="--delay:120ms">
+          <div class="stock stock--card sheet sheet-pad plate" id="plate" data-lang="english" style="--grain-x:-140px;--grain-y:-80px">
+            <div class="controls">
+              <div class="seg metric-group" id="metricSeg" role="group" aria-label="Test">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" data-metric="fast5" aria-pressed="true"><strong>Fast-5</strong><span>Same-Harness</span></button>
+                <button type="button" data-metric="oa7" aria-pressed="false"><strong>OpenASR-7</strong><span>Seven test sets</span></button>
+                <button type="button" data-metric="edacc" aria-pressed="false"><strong>EDACC</strong><span>Accented</span></button>
+              </div>
+              <div class="seg" id="langSeg" role="group" aria-label="Language">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" data-lang="english" aria-pressed="true"><strong>English</strong></button>
+                <button type="button" data-lang="multilingual" aria-pressed="false"><strong>Multilingual</strong></button>
+              </div>
+            </div>
+
+            <p class="metric-note" id="metricNote"></p>
+
+            <figure class="plot-figure" style="margin:0">
+              <div class="legend">
+                <span><i class="key key--ours"></i>SonoJot</span>
+                <span><i class="key key--other"></i>Other open models</span>
+                <span><i class="key key--frontier"></i>Best accuracy for its size</span>
+              </div>
+              <div class="plot" id="plot"></div>
+              <ol class="chart-key" id="chartKey"></ol>
+              <figcaption class="readout" id="readout" aria-live="polite"></figcaption>
+            </figure>
+
+            <div class="ml-note" id="mlNote">
+              <p>The English models stay English-only, for the most accuracy per megabyte. Multilingual work is a separate track. A shared-trunk test across Spanish, German, French, Italian and Portuguese has passed its zero-compute gate, which clears the way for swappable language packs of about 12 MB beside a full-vocabulary Ultra pack. No multilingual scores are plotted until they are measured.</p>
+            </div>
+          </div>
+
+          <div class="stock stock--card sheet sheet-pad" style="--grain-x:-380px;--grain-y:-120px">
+            <div class="ledger-head">
+              <h3 class="sheet-title" id="ledgerTitle">Every score</h3>
+              <p class="small quiet" id="ledgerHint"></p>
+            </div>
+            <p class="swipe-note">Swipe the ledger sideways for every column.</p>
+            <div class="ledger-wrap"><table class="ledger ledger--bench" id="benchTable"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formatting and technical speech -->
+    <section id="formatting" class="band">
+      <div class="column">
+        <header class="section-head">
+          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">Sentences and code, written correctly.</h2>
+          <p class="lede" data-reveal="rise" style="--delay:200ms">Word error rate ignores punctuation, capitals and numbers. Two more public tests score what a reader actually sees: finished sentences, and technical terms spelled the way a developer types them.</p>
+        </header>
+
+        <div class="stack" data-reveal="lay" style="--delay:120ms">
+          <div class="split">
+            <div class="split-copy">
+              <h3>A 6 MB format head.</h3>
+              <p>A small model that sits after the recognizer and listens to the acoustics and prosody, not only the text. It places punctuation and capitals and writes spoken numbers, dates and amounts in written form. <span id="fhSummary"></span></p>
+              <ul class="facts">
+                <li><span class="rule" aria-hidden="true"></span>6.12–6.25 MB of INT8 ONNX, one head for each edge tier, under Apache-2.0.</li>
+                <li><span class="rule" aria-hidden="true"></span>0.49–0.50 ms for a 20-word utterance on four threads of a Ryzen 9 9900X.</li>
+                <li><span class="rule" aria-hidden="true"></span>Clean-room inverse text normalization passes all 763 of 763 test cases across 13 types.</li>
+                <li><span class="rule" aria-hidden="true"></span>Trained on 481.5 hours of permissively licensed public speech: no copyleft data, no private audio.</li>
+              </ul>
+            </div>
+
+            <div class="stock stock--card card sheet-pad compare" style="--grain-x:-500px;--grain-y:-300px">
+              <p class="small quiet" id="fhCaption">PC-WER on SonoJot-FormatBench-v1, each model raw and with its format head. Lower is better.</p>
+              <div class="ledger-wrap">
+                <table class="ledger" id="fhTable" aria-describedby="fhCaption"></table>
+              </div>
+              <p class="small quiet" id="fhItn"></p>
+            </div>
+          </div>
+
+          <div class="stock stock--card sheet sheet-pad" style="--grain-x:-60px;--grain-y:-420px">
+            <h3 class="sheet-title">SonoJot-FormatBench-v1</h3>
+            <p class="sheet-intro">5,229 public utterances from FLEURS-EN, the Earnings-22 test set and the VoxPopuli test set, scored with punctuation and capitals left in. PC-WER counts punctuation and case as part of each word, so lower is better; for the F1 scores and Real ITN, higher is better.</p>
+            <p class="swipe-note" style="margin:0.8rem 0 0">Swipe the ledger sideways for every column.</p>
+            <div class="ledger-wrap" style="margin-top:1.1rem"><table class="ledger ledger--format" id="fbTable"></table></div>
+          </div>
+
+          <div class="stock stock--card sheet sheet-pad" style="--grain-x:-310px;--grain-y:-20px">
+            <h3 class="sheet-title">VoiceCodeBench</h3>
+            <p class="sheet-intro">300 clips (5.59 hours) of technical speech containing 1,482 technical entities, from <code>besimple-ai/voice-code-bench</code> at commit <code>8edfa39</code>. Word errors use the benchmark's format-invariant scorer; CTEM is the share of technical entities transcribed correctly.</p>
+            <p class="prose-figure" id="vcbSummary"></p>
+            <p class="swipe-note" style="margin:0.8rem 0 0">Swipe the ledger sideways for every column.</p>
+            <div class="ledger-wrap" style="margin-top:1.1rem"><table class="ledger ledger--vcb" id="vcbTable"></table></div>
+            <p class="ledger-note">Local rows are scored with the benchmark's own <code>compute_format_invariant_wer</code>. Their CTEM comes from a deterministic canonical-value checker that needs no API. It agrees exactly with 96.04% of the 34,086 official judgments and reads 1.82 points below the official GPT-5.5 judge, so local entity scores are, if anything, understated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open lab notebook -->
+    <section id="notebook" class="band">
+      <div class="column">
+        <header class="section-head">
+          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">The lab notebook.</h2>
+          <p class="lede" data-reveal="rise" style="--delay:200ms">What worked, and what didn't. The negative results are published so nobody spends GPU hours repeating them.</p>
+        </header>
+
+        <div class="stock stock--card sheet notebook" data-reveal="lay" style="--delay:120ms;--grain-x:-210px;--grain-y:-340px">
+          <div class="nb-col">
+            <h3>What worked</h3>
+            <ol class="nb-list" id="worked"></ol>
+          </div>
+          <div class="nb-col">
+            <h3>What didn't</h3>
+            <ol class="nb-list" id="deadEnds"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gated roadmap -->
+    <section id="roadmap" class="band">
+      <div class="column">
+        <header class="section-head">
+          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">What comes next.</h2>
+          <p class="lede" data-reveal="rise" style="--delay:200ms">Every phase moves forward on a self-funded schedule, its time gate. Compute grants and sponsorship meet its funding gate and bring it forward.</p>
+        </header>
+
+        <div class="stock stock--card sheet sheet-pad" data-reveal="lay" style="--delay:120ms;--grain-x:-440px;--grain-y:-200px">
+          <ol class="road" id="road"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsorship and compute grants -->
+    <section id="sponsor" class="band">
+      <div class="column">
+        <header class="section-head">
+          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">Sponsor the research.</h2>
+          <p class="lede" data-reveal="rise" style="--delay:200ms">Compute is what sets the pace. Hardware and compute partners are credited on this page, in the research repository and on the Hugging Face model cards.</p>
+        </header>
+
+        <div class="split split--sponsor" data-reveal="lay" style="--delay:120ms">
+          <div class="split-copy">
+            <ul class="facts">
+              <li><span class="rule" aria-hidden="true"></span><span>Every model on this page is released under <span class="nowrap">Apache-2.0</span> or <span class="nowrap">CC-BY-4.0</span>.</span></li>
+              <li><span class="rule" aria-hidden="true"></span>Sponsorship pays for compute, not results. What gets tested, published and licensed stays independent.</li>
+              <li><span class="rule" aria-hidden="true"></span>Compute grants and GPU credits are as welcome as funding.</li>
+            </ul>
+            <div class="hero-actions sponsor-actions">
+              <a class="action action--ink" href="mailto:support@sonojot.com?subject=SonoJot%20Research%20Sponsorship" data-link="sponsorUrl">Write about sponsorship</a>
+              <a class="action action--stock" href="https://github.com/Cody-Stevens/sonojot/discussions" data-link="discussionsUrl" rel="noreferrer noopener">GitHub Discussions<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+            </div>
+            <p class="small quiet">Or write to <a class="inline-link" href="mailto:support@sonojot.com?subject=SonoJot%20Research%20Sponsorship" data-link="sponsorUrl">support@sonojot.com</a>.</p>
+          </div>
+
+          <div class="stock stock--card card sheet-pad" style="--grain-x:-20px;--grain-y:-500px">
+            <ol class="sponsor-list" id="sponsors"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="column stock foot-sheet" style="--grain-x:-420px;--grain-y:-260px">
+      <div class="foot-heading">
+        <span class="sono-mark" role="img" aria-label="SonoJot">
+          <img class="pine" src="./brand/sonojot-horizontal-pine.svg" alt="" width="2400" height="650" draggable="false" />
+          <img class="white" src="./brand/sonojot-horizontal-white.svg" alt="" width="2400" height="650" draggable="false" />
+        </span>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="https://sonojot.com" data-link="appUrl" rel="noreferrer noopener"><span>sonojot.com</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+          <a href="https://github.com/Cody-Stevens/sonojot-research" data-link="repoUrl" rel="noreferrer noopener"><span>Research repository</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+          <a href="https://github.com/Cody-Stevens/sonojot" data-link="sourceRepoUrl" rel="noreferrer noopener"><span>App source</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+          <a href="https://huggingface.co/SonoJot" data-link="hfOrgUrl" rel="noreferrer noopener"><span>Hugging Face</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+        </nav>
+      </div>
+
+      <div class="paper-wave" id="paperWave" aria-hidden="true"></div>
+
+      <p class="small quiet foot-note">© <span id="footYear">2026</span> SonoJot · Figures from <a href="./research-data.json"><span>research-data.json</span></a><span id="footUpdated"></span></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.documentElement;
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+      /* ---- Stock switch: the same mechanism as sonojot.com ------------- */
+      var themeButton = $("[data-theme-toggle]");
+      function themeLabel(theme) {
+        return theme === "basalt" ? "Use the cream stock" : "Use the charcoal stock";
+      }
+      if (themeButton) {
+        themeButton.setAttribute("aria-label", themeLabel(root.dataset.theme || "fog"));
+        themeButton.addEventListener("click", function () {
+          var next = root.dataset.theme === "basalt" ? "fog" : "basalt";
+          root.dataset.theme = next;
+          themeButton.setAttribute("aria-label", themeLabel(next));
+          try {
+            localStorage.setItem("sonojot-theme", next);
+          } catch (e) {
+            /* the choice simply does not persist */
+          }
+        });
+      }
+
+      // The strip only casts a contact shadow once it is lifted off the page.
+      var holder = $(".nav-holder");
+      function markLifted() { holder.toggleAttribute("data-lifted", window.scrollY > 18); }
+      markLifted();
+      window.addEventListener("scroll", markLifted, { passive: true });
+
+      // The section in view is marked in the strip.
+      var navLinks = $$(".strip-links a");
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = entry.target.id;
+            navLinks.forEach(function (a) {
+              if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "location");
+              else a.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-35% 0px -60% 0px" });
+        ["models", "benchmarks", "formatting", "notebook", "roadmap", "sponsor"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
+      }
+
+      /* ---- Reveal: paper is laid down as it comes into view ------------ */
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var targets = $$("[data-reveal]");
+      if (reduced || !("IntersectionObserver" in window)) {
+        targets.forEach(function (el) { el.classList.add("is-revealed"); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.02 });
+        targets.forEach(function (el) {
+          var box = el.getBoundingClientRect();
+          if (box.top < window.innerHeight * 0.94) {
+            requestAnimationFrame(function () { el.classList.add("is-revealed"); });
+          } else {
+            observer.observe(el);
+          }
+        });
+      }
+
+      /* ---- Footer: one strip of accordion-folded cardstock ------------- */
+      (function buildWave(host, id) {
+        if (!host) return;
+        var desktop = [[-20,132,168],[48,137,158],[111,117,173],[176,130,157],[230,140,172],[284,105,156],[351,125,176],[410,129,160],[469,112,177],[523,77,158],[586,82,180],[660,38,159],[725,59,181],[798,28,160],[864,70,180],[930,60,160],[986,119,175],[1040,101,158],[1099,129,172],[1156,122,158],[1220,125,168]];
+        var mobile = [[-20,128,168],[83,132,157],[177,102,175],[280,125,157],[381,82,179],[479,95,157],[584,52,182],[695,24,157],[802,67,180],[900,57,157],[999,120,175],[1103,107,158],[1220,128,169]];
+        var materials = ["paper-lit", "paper-shade", "accent-lit", "accent-shade"];
+        var html = "";
+        [{ name: "desktop", stations: desktop, accents: [3, 8, 14] }, { name: "mobile", stations: mobile, accents: [3, 8] }].forEach(function (band) {
+          var prefix = id + "-" + band.name;
+          var st = band.stations;
+          var top = st.map(function (s) { return [s[0], s[1]]; });
+          var bottom = st.map(function (s) { return [s[0], s[2]]; });
+          var silhouette = top.concat(bottom.slice().reverse());
+          var join = function (pts) { return pts.map(function (p) { return p.join(","); }).join(" "); };
+          var faces = st.slice(1).map(function (right, i) {
+            var left = st[i];
+            var orientation = right[2] > left[2] ? "lit" : "shade";
+            var pigment = band.accents.indexOf(i) >= 0 ? "accent" : "paper";
+            return '<polygon class="wave-face" points="' + left[0] + "," + left[1] + " " + right[0] + "," + right[1] + " " + right[0] + "," + right[2] + " " + left[0] + "," + left[2] + '" fill="url(#' + prefix + "-" + pigment + "-" + orientation + ')"/>';
+          }).join("");
+          var projection = st.map(function (s) { var h = s[2] - s[1]; return [s[0] + h * 0.2, s[2] + h * 0.15 + 3]; });
+          var shadow = join(bottom.concat(projection.slice().reverse()));
+          var clip = "polygon(" + silhouette.map(function (p) { return (p[0] / 12) + "% " + (p[1] / 2.1) + "%"; }).join(",") + ")";
+          var grads = materials.map(function (m) {
+            return '<linearGradient id="' + prefix + "-" + m + '" x1="0" y1="0" x2="1" y2="0.18"><stop offset="0" stop-color="var(--wave-' + m + '-start)"/><stop offset="1" stop-color="var(--wave-' + m + '-end)"/></linearGradient>';
+          }).join("");
+          var edges = st.slice(1, -1).map(function (s, index) {
+            var x = s[0], t = s[1], f = s[2], ridge = (index + 1) % 2 === 0, out = "";
+            if (!ridge) out += '<path d="M' + x + " " + (t + 2) + "V" + (f - 1) + '" class="valley-falloff" vector-effect="non-scaling-stroke"/>';
+            out += '<path d="M' + (x + 0.6) + " " + (t + 1) + "V" + f + '" class="crease ' + (ridge ? "ridge" : "valley") + '" vector-effect="non-scaling-stroke"/>';
+            if (ridge) out += '<path d="M' + (x - 0.5) + " " + (t + 0.5) + "V" + (f - 0.5) + '" class="ridge-light" vector-effect="non-scaling-stroke"/>';
+            return "<g>" + out + "</g>";
+          }).join("");
+          html +=
+            '<div class="wave-band wave-band--' + band.name + '">' +
+              '<svg viewBox="0 0 1200 210" preserveAspectRatio="none" focusable="false" aria-hidden="true"><defs>' + grads +
+                '<filter id="' + prefix + '-cast" x="-15%" y="-100%" width="135%" height="350%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6 4"/></filter>' +
+                '<filter id="' + prefix + '-contact" x="-10%" y="-100%" width="125%" height="350%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5 1.2"/></filter>' +
+              "</defs>" +
+              '<polygon points="' + shadow + '" fill="var(--wave-shadow)" opacity="0.3" filter="url(#' + prefix + '-cast)"/>' +
+              '<polyline points="' + join(bottom) + '" transform="translate(1 1.5)" fill="none" stroke="var(--wave-shadow)" stroke-width="2.6" opacity="0.45" filter="url(#' + prefix + '-contact)"/>' +
+              faces + "</svg>" +
+              '<div class="wave-grain" style="clip-path:' + clip + ";-webkit-clip-path:" + clip + '"></div>' +
+              '<svg class="wave-edges" viewBox="0 0 1200 210" preserveAspectRatio="none" focusable="false" aria-hidden="true">' + edges +
+                '<polyline points="' + join(top) + '" class="cut-edge" vector-effect="non-scaling-stroke"/>' +
+                '<polyline points="' + join(bottom) + '" class="foot-edge" vector-effect="non-scaling-stroke"/>' +
+              "</svg>" +
+            "</div>";
+        });
+        host.innerHTML = html;
+      })($("#paperWave"), "footer-paper-wave");
+
+      /* ---- Data --------------------------------------------------------- */
+      var D = null;
+      var lang = "english";
+      var metric = "fast5";
+
+      var EXT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg>';
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+      function isNum(v) { return v != null && v !== "" && !isNaN(v); }
+      function pct(v, d) { return isNum(v) ? Number(v).toFixed(d == null ? 2 : d) + "%" : "—"; }
+      function f3(v) { return isNum(v) ? Number(v).toFixed(3) : "—"; }
+      function signed(v) {
+        var s = Math.abs(v).toFixed(2);
+        return (v < 0 ? "−" : v > 0 ? "+" : "") + s;
+      }
+      function splitSize(mb) {
+        if (!isNum(mb)) return ["—", ""];
+        mb = Number(mb);
+        if (mb >= 1000) return [(mb / 1000).toFixed(2), "GB"];
+        return [Number.isInteger(mb) ? String(mb) : mb.toFixed(1), "MB"];
+      }
+      function sizeLabel(mb) {
+        var s = splitSize(mb);
+        return s[1] ? s[0] + " " + s[1] : s[0];
+      }
+      function plainName(name) { return String(name || "").replace(/\s*\([^)]*\)\s*$/, ""); }
+      function list(items) {
+        if (items.length < 2) return items.join("");
+        return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+      }
+      function cmpAsc(a, b) {
+        if (!isNum(a) && !isNum(b)) return 0;
+        if (!isNum(a)) return 1;
+        if (!isNum(b)) return -1;
+        return a - b;
+      }
+
+      var METRICS = {
+        fast5: {
+          label: "Fast-5",
+          axis: "Fast-5 word errors (%)",
+          note: "Fast-5 macro word error rate, with every model run through the same harness."
+        },
+        oa7: {
+          label: "OpenASR-7",
+          axis: "OpenASR-7 word errors (%)",
+          note: "Average word error rate on the seven English test sets of the Open ASR Leaderboard. Some scores are the model makers' own published figures; the ledger's Source column says which."
+        },
+        edacc: {
+          label: "EDACC",
+          axis: "EDACC word errors (%)",
+          note: "Word error rate on EDACC, conversational English from speakers with a wide range of accents."
+        }
+      };
+
+      // Chart names only; the ledger and readout keep the full names.
+      var SHORT = {
+        "SonoJot Micro (68.5 MB)": "Micro",
+        "SonoJot Micro (74.8 MB)": "Micro 74.8 MB",
+        "SonoJot Mobile EN v1": "Mobile",
+        "SonoJot Desktop Live EN v1": "Desktop Live",
+        "SonoJot Ultra g2 (Standalone)": "Ultra",
+        "SonoJot Ultra + CTC-Rescore": "Ultra + CTC-Rescore",
+        "FermionResearch Phonon-2": "Phonon-2",
+        "Moonshine-v2 Medium": "Moonshine v2",
+        "NVIDIA Parakeet-TDT-0.6B-v2": "Parakeet v2",
+        "OpenAI Whisper-large-v3-turbo": "Whisper turbo",
+        "IBM Granite-5.0-470M-TurboCTC": "Granite 470M",
+        "Cohere Transcribe 03-2026 (2B)": "Cohere 2B",
+        "Qwen3-ASR-1.7B (Stock BF16)": "Qwen3-ASR 1.7B",
+        "NVIDIA Canary-Qwen-2.5B": "Canary-Qwen 2.5B"
+      };
+      function shortName(name) { return SHORT[name] || plainName(name).replace(/^SonoJot\s+/, ""); }
+
+      function english() { return (D && D.benchmarks && D.benchmarks.english) || []; }
+
+      /* ---- Text measurement for chart labels --------------------------- */
+      var measureCtx = null;
+      function textWidth(text, size, weight) {
+        if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+        measureCtx.font = weight + " " + size + 'px Stationery, "Iowan Old Style", Georgia, serif';
+        return measureCtx.measureText(text).width;
+      }
+
+      /* ---- Meta and links ---------------------------------------------- */
+      function renderMeta() {
+        var m = D.meta || {};
+        $$("[data-link]").forEach(function (a) {
+          var v = m[a.dataset.link];
+          if (v) a.href = v;
+        });
+        if (m.updatedAt) {
+          var date = new Date(m.updatedAt);
+          if (!isNaN(date)) {
+            var nice = date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+            $("#updatedLine").textContent = ", last updated " + nice;
+            $("#footUpdated").textContent = ", updated " + nice + ".";
+            $("#footYear").textContent = String(date.getUTCFullYear());
+          }
+        }
+        $("#provenance").textContent = m.provenanceNote || "";
+      }
+
+      /* ---- The four models ---------------------------------------------- */
+      function tierName(t) {
+        var short = String(t.tier || "").split("·").pop().trim() || plainName(t.name);
+        return t.pairedSizeMb ? short + " + CTC-Rescore" : short;
+      }
+      function tierSize(t) { return t.pairedSizeMb || t.sizeMb; }
+
+      function renderLineup() {
+        var tiers = D.tiers || [];
+        $("#tiers").innerHTML = tiers.map(function (t) {
+          var size = splitSize(tierSize(t));
+          var meta = [t.name, t.license];
+          if (t.ramMb) meta.push(Number(t.ramMb).toLocaleString("en-US") + " MB RAM");
+          if (t.altSize) meta.push("also " + t.altSize);
+          if (t.pairedSizeMb && t.sizeMb) meta.push(sizeLabel(t.sizeMb) + " without rescoring");
+          var figs = [["Fast-5", pct(t.fast5)], ["OpenASR-7", pct(t.oa7)], ["EDACC", pct(t.edacc)], ["Speed", t.cpuRtfx || "—"]];
+          return '<li class="tier">' +
+            '<div class="tier-head">' +
+              '<h3 class="tier-name">' + esc(tierName(t)) + "</h3>" +
+              '<p class="tier-size">' + esc(size[0]) + '<span class="unit">' + esc(size[1]) + "</span></p>" +
+              '<p class="tier-meta">' + meta.map(esc).join(" · ") + "</p>" +
+            "</div>" +
+            '<p class="tier-summary">' + esc(t.summary) + "</p>" +
+            '<dl class="tier-figs">' + figs.map(function (f) {
+              return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
+            }).join("") + "</dl>" +
+          "</li>";
+        }).join("");
+      }
+
+      // A printed scale: where each model sits on a log ruler of download size.
+      function renderRuler() {
+        var host = $("#ruler");
+        if (!host || !D) return;
+        var W = host.clientWidth;
+        if (!W) return;
+        var tiers = (D.tiers || []).filter(function (t) { return isNum(tierSize(t)); });
+        if (!tiers.length) { host.hidden = true; return; }
+        var sizes = tiers.map(tierSize);
+        var lo = Math.min(45, Math.min.apply(null, sizes) * 0.8);
+        var hi = Math.max(2400, Math.max.apply(null, sizes) * 1.3);
+        var fx = function (mb) { return (Math.log(mb) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * W; };
+        var html = '<div class="ruler-track"></div>';
+
+        // Tick labels are thinned until none of them touch.
+        var lastRight = -Infinity;
+        [50, 100, 250, 500, 1000, 2000].filter(function (v) { return v > lo && v < hi; }).forEach(function (v) {
+          var x = fx(v);
+          var label = sizeLabel(v).replace(".00", "");
+          var w = textWidth(label, 12, 400);
+          var left = Math.max(0, Math.min(W - w, x - w / 2));
+          html += '<span class="ruler-tick" style="left:' + x.toFixed(1) + 'px"></span>';
+          if (left < lastRight + 10) return;
+          lastRight = left + w;
+          html += '<span class="ruler-tick-label" style="left:' + left.toFixed(1) + 'px">' + esc(label) + "</span>";
+        });
+
+        // Each name sits on one of two levels, centred on its pin or set to
+        // one side of it. Names on a level never touch, and a pin's stem never
+        // runs through a lower name. Four marks, so every combination is tried.
+        var marks = tiers.map(function (t) {
+          var name = tierName(t);
+          var x = fx(tierSize(t));
+          var w = textWidth(name, 13, 600);
+          var clampLeft = function (l) { return Math.max(0, Math.min(W - w, l)); };
+          return {
+            name: name, x: x,
+            options: [
+              { level: 0, left: clampLeft(x - w / 2), cost: 0 },
+              { level: 0, left: clampLeft(x - 7), cost: 1 },
+              { level: 0, left: clampLeft(x + 7 - w), cost: 1 },
+              { level: 1, left: clampLeft(x - w / 2), cost: 3 },
+              { level: 1, left: clampLeft(x - 7), cost: 4 },
+              { level: 1, left: clampLeft(x + 7 - w), cost: 4 }
+            ].map(function (o) { o.right = o.left + w; return o; })
+          };
+        });
+        var bestPick = null, bestCost = Infinity;
+        (function search(i, pick, cost) {
+          if (cost >= bestCost) return;
+          if (i === marks.length) { bestPick = pick.slice(); bestCost = cost; return; }
+          marks[i].options.forEach(function (o) {
+            var clash = pick.some(function (p, j) {
+              if (p.level === o.level && p.left < o.right + 10 && o.left < p.right + 10) return true;
+              // A raised name's stem crosses the lower level at its pin.
+              if (o.level === 0 && p.level === 1 && marks[j].x > o.left - 5 && marks[j].x < o.right + 5) return true;
+              if (o.level === 1 && p.level === 0 && marks[i].x > p.left - 5 && marks[i].x < p.right + 5) return true;
+              return false;
+            });
+            if (clash) return;
+            pick.push(o);
+            search(i + 1, pick, cost + o.cost);
+            pick.pop();
+          });
+        })(0, [], 0);
+        if (!bestPick) bestPick = marks.map(function (m, i) { return m.options[i % 2 ? 3 : 0]; });
+
+        marks.forEach(function (m, i) {
+          var o = bestPick[i];
+          var top = o.level === 0 ? 22 : 0;
+          var stemTop = top + 17;
+          html += '<span class="ruler-stem" style="left:' + m.x.toFixed(1) + "px;top:" + stemTop + "px;height:" + (48 - stemTop) + 'px"></span>';
+          html += '<span class="ruler-dot" style="left:' + m.x.toFixed(1) + 'px"></span>';
+          html += '<span class="ruler-name" style="left:' + o.left.toFixed(1) + "px;top:" + top + 'px">' + esc(m.name) + "</span>";
+        });
+        host.innerHTML = html;
+      }
+
+      /* ---- Segmented controls ------------------------------------------ */
+      function placeThumb(seg, animate) {
+        var thumb = $(".seg-thumb", seg);
+        var on = $('button[aria-pressed="true"]', seg);
+        if (!thumb || !on || !on.offsetWidth) return;
+        seg.classList.toggle("is-sliding", !!animate);
+        thumb.style.width = on.offsetWidth + "px";
+        thumb.style.transform = "translateX(" + on.offsetLeft + "px)";
+        seg.classList.add("is-ready");
+      }
+      function placeThumbs(animate) { $$(".seg").forEach(function (s) { placeThumb(s, animate); }); }
+      function press(seg, button) {
+        $$("button", seg).forEach(function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+        placeThumb(seg, true);
+      }
+
+      $("#metricSeg").addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b || b.dataset.metric === metric) return;
+        metric = b.dataset.metric;
+        press(this, b);
+        renderBenchmarks();
+      });
+
+      $("#langSeg").addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b || b.dataset.lang === lang) return;
+        lang = b.dataset.lang;
+        press(this, b);
+        renderBenchmarks();
+      });
+
+      /* ---- The Pareto plate ---------------------------------------------- */
+      // Labels keep off points, other labels, leaders and the frontier. A name
+      // sits beside its point when it fits; otherwise it moves to free space at
+      // the end of a leader; failing that it becomes a number keyed below.
+      function placeLabels(pts, bounds, frontierSegs, fs) {
+        var asc = fs * 0.74, desc = fs * 0.24, mid = (asc - desc) / 2;
+
+        function mk(ax, base, anchor, w) {
+          var x0 = anchor === "start" ? ax : anchor === "end" ? ax - w : ax - w / 2;
+          return { x0: x0, x1: x0 + w, y0: base - asc, y1: base + desc };
+        }
+        function hit(a, b, p) { return a.x0 < b.x1 + p && a.x1 + p > b.x0 && a.y0 < b.y1 + p && a.y1 + p > b.y0; }
+        function inside(b) { return b.x0 >= bounds.x0 && b.x1 <= bounds.x1 && b.y0 >= bounds.y0 && b.y1 <= bounds.y1; }
+        function dotBox(q) { var r = q.r + 1.5; return { x0: q.x - r, x1: q.x + r, y0: q.y - r, y1: q.y + r }; }
+        function segBox(x1, y1, x2, y2, b) {
+          var t0 = 0, t1 = 1, dx = x2 - x1, dy = y2 - y1;
+          var p = [-dx, dx, -dy, dy], q = [x1 - b.x0, b.x1 - x1, y1 - b.y0, b.y1 - y1];
+          for (var i = 0; i < 4; i++) {
+            if (p[i] === 0) { if (q[i] < 0) return false; }
+            else {
+              var t = q[i] / p[i];
+              if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+              else { if (t < t0) return false; if (t < t1) t1 = t; }
+            }
+          }
+          return true;
+        }
+        function simple(p, w) {
+          var g = p.r + 3.5, d = (p.r + 2.5) * 0.78;
+          return [
+            [p.x + g, p.y + mid, "start", 0],
+            [p.x - g, p.y + mid, "end", 0.2],
+            [p.x, p.y - g - desc, "middle", 0.35],
+            [p.x, p.y + g + asc, "middle", 0.4],
+            [p.x + d, p.y - d - desc, "start", 0.55],
+            [p.x + d, p.y + d + asc, "start", 0.6],
+            [p.x - d, p.y - d - desc, "end", 0.65],
+            [p.x - d, p.y + d + asc, "end", 0.7]
+          ].map(function (c) { return { ax: c[0], base: c[1], anchor: c[2], cost: c[3], box: mk(c[0], c[1], c[2], w) }; });
+        }
+        function leadered(p, w) {
+          var out = [];
+          [18, 28, 40, 54, 70].forEach(function (dist) {
+            [0, 180, -25, 25, -155, 155, -55, 55, -125, 125, -90, 90].forEach(function (deg) {
+              var t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+              var ex = p.x + (p.r + dist) * c, ey = p.y + (p.r + dist) * s;
+              var anchor, ax = ex, base;
+              if (c > 0.3) { anchor = "start"; ax = ex + 2; base = ey + mid; }
+              else if (c < -0.3) { anchor = "end"; ax = ex - 2; base = ey + mid; }
+              else { anchor = "middle"; base = s < 0 ? ey - desc - 1 : ey + asc + 1; }
+              var box = mk(ax, base, anchor, w);
+              var nx = Math.max(box.x0 - 1.5, Math.min(p.x, box.x1 + 1.5));
+              var ny = Math.max(box.y0 - 1.5, Math.min(p.y, box.y1 + 1.5));
+              var len = Math.hypot(nx - p.x, ny - p.y) || 1;
+              var ux = (nx - p.x) / len, uy = (ny - p.y) / len;
+              out.push({
+                ax: ax, base: base, anchor: anchor, box: box,
+                leader: { x1: p.x + ux * (p.r + 2), y1: p.y + uy * (p.r + 2), x2: nx, y2: ny },
+                cost: 2 + dist / 20
+              });
+            });
+          });
+          return out;
+        }
+
+        function attempt(order) {
+          var boxes = [], leaders = [], res = new Map(), total = 0, nLead = 0, missing = [];
+          function ok(c, p) {
+            if (!inside(c.box)) return false;
+            for (var i = 0; i < pts.length; i++) if (hit(c.box, dotBox(pts[i]), 1.5)) return false;
+            for (var j = 0; j < boxes.length; j++) if (hit(c.box, boxes[j], 2.5)) return false;
+            for (var k = 0; k < leaders.length; k++) {
+              var L = leaders[k];
+              if (segBox(L.x1, L.y1, L.x2, L.y2, c.box)) return false;
+            }
+            if (c.leader) {
+              var M = c.leader;
+              for (var a = 0; a < pts.length; a++) if (pts[a] !== p && segBox(M.x1, M.y1, M.x2, M.y2, dotBox(pts[a]))) return false;
+              for (var b = 0; b < boxes.length; b++) if (segBox(M.x1, M.y1, M.x2, M.y2, boxes[b])) return false;
+            }
+            return true;
+          }
+          function penalty(c) {
+            var k = 0;
+            frontierSegs.forEach(function (s) { if (segBox(s[0], s[1], s[2], s[3], c.box)) k += 1.6; });
+            if (c.leader) frontierSegs.forEach(function (s) {
+              // A leader may cross the frontier, but it costs a little.
+              var L = c.leader;
+              var bb = { x0: Math.min(s[0], s[2]), x1: Math.max(s[0], s[2]), y0: Math.min(s[1], s[3]), y1: Math.max(s[1], s[3]) };
+              if (segBox(L.x1, L.y1, L.x2, L.y2, bb)) k += 0.3;
+            });
+            return k;
+          }
+          order.forEach(function (p) {
+            var best = null, bestCost = Infinity;
+            simple(p, p.w).forEach(function (c) {
+              if (!ok(c, p)) return;
+              var cc = c.cost + penalty(c);
+              if (cc < bestCost) { best = c; bestCost = cc; }
+            });
+            if (!best || bestCost > 1.6) {
+              leadered(p, p.w).forEach(function (c) {
+                if (!ok(c, p)) return;
+                var cc = c.cost + penalty(c);
+                if (cc < bestCost) { best = c; bestCost = cc; }
+              });
+            }
+            if (best) {
+              boxes.push(best.box);
+              if (best.leader) { leaders.push(best.leader); nLead++; }
+              res.set(p, { text: p.text, ax: best.ax, base: best.base, anchor: best.anchor, leader: best.leader || null, keyed: false });
+              total += bestCost;
+            } else {
+              missing.push(p);
+            }
+          });
+          // Anything still unplaced becomes a number keyed to a list below.
+          missing.sort(function (a, b) { return a.x - b.x; }).forEach(function (p, i) {
+            var text = String(i + 1);
+            var w = textWidth(text, fs, 650);
+            var chosen = null;
+            simple(p, w).some(function (c) { if (ok(c, p)) { chosen = c; return true; } return false; });
+            if (!chosen) chosen = simple(p, w)[0];
+            boxes.push(chosen.box);
+            res.set(p, { text: text, ax: chosen.ax, base: chosen.base, anchor: chosen.anchor, leader: null, keyed: true, n: i + 1 });
+          });
+          return { res: res, score: missing.length * 100 + nLead * 4 + total };
+        }
+
+        var crowd = function (p) {
+          return pts.filter(function (q) { return q !== p && Math.hypot(q.x - p.x, q.y - p.y) < 80; }).length;
+        };
+        var byX = pts.slice().sort(function (a, b) { return a.x - b.x; });
+        var orders = [
+          pts.slice().sort(function (a, b) { return (b.ours - a.ours) || (crowd(b) - crowd(a)) || (a.x - b.x); }),
+          pts.slice().sort(function (a, b) { return (crowd(b) - crowd(a)) || (a.x - b.x); }),
+          byX,
+          byX.slice().reverse(),
+          pts.slice().sort(function (a, b) { return (b.ours - a.ours) || (a.x - b.x); }),
+          pts.slice().sort(function (a, b) { return a.y - b.y; }),
+          pts.slice().sort(function (a, b) { return b.y - a.y; })
+        ];
+        var best = null;
+        orders.forEach(function (o) {
+          var r = attempt(o);
+          if (!best || r.score < best.score) best = r;
+        });
+        return best.res;
+      }
+
+      var lastPlotWidth = 0;
+
+      function renderChart() {
+        var host = $("#plot");
+        if (!D || lang !== "english" || !host) return;
+        var W = Math.round(host.clientWidth);
+        if (!W) return;
+        lastPlotWidth = W;
+        var narrow = W < 560;
+        var fs = narrow ? 11 : 12;
+        var H = narrow ? 330 : Math.max(360, Math.min(430, Math.round(W * 0.42)));
+        var pad = { l: narrow ? 34 : 42, r: 6, t: 34, b: 46 };
+        var m = METRICS[metric];
+
+        var rows = english().filter(function (r) { return isNum(r.sizeMb) && isNum(r[metric]); });
+        if (!rows.length) { host.innerHTML = ""; return; }
+        var vals = rows.map(function (r) { return Number(r[metric]); });
+        var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
+        var span = vmax - vmin;
+        var step = span <= 3 ? 0.5 : span <= 8 ? 1 : 2;
+        var y0v = Math.floor((vmin - step * 0.3) / step) * step;
+        var y1v = Math.ceil((vmax + step * 0.3) / step) * step;
+        var sizes = rows.map(function (r) { return Number(r.sizeMb); });
+        var x0v = Math.min.apply(null, sizes) * 0.7;
+        var x1v = Math.max.apply(null, sizes) * 1.3;
+        var plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+        var sx = function (v) { return pad.l + (Math.log(v) - Math.log(x0v)) / (Math.log(x1v) - Math.log(x0v)) * plotW; };
+        // Fewer errors toward the top.
+        var sy = function (v) { return pad.t + (v - y0v) / (y1v - y0v) * plotH; };
+        var r1 = function (n) { return Math.round(n * 10) / 10; };
+
+        var s = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="group" aria-label="' + esc(m.axis + " against download size. Every value is also in the ledger below.") + '">';
+        s += '<text class="axis-title" x="0" y="14" font-size="' + fs + '">' + esc(m.axis) + ", fewer toward the top</text>";
+
+        // Horizontal rules and the error scale.
+        for (var v = y0v; v <= y1v + 1e-9; v += step) {
+          var y = r1(sy(v));
+          s += '<line class="grid" x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '"/>';
+          s += '<text class="tick" x="' + (pad.l - 8) + '" y="' + r1(y + fs * 0.34) + '" text-anchor="end" font-size="' + (fs - 0.5) + '">' + (step < 1 ? v.toFixed(1) : v.toFixed(0)) + "</text>";
+        }
+
+        // The size scale, thinned to whatever fits.
+        var minGap = narrow ? 52 : 64;
+        var accepted = [];
+        [100, 1000, 250, 2500, 50, 500, 5000].forEach(function (t) {
+          if (t < x0v || t > x1v) return;
+          var x = sx(t);
+          if (accepted.every(function (a) { return Math.abs(a.x - x) >= minGap; })) accepted.push({ v: t, x: x });
+        });
+        accepted.sort(function (a, b) { return a.x - b.x; }).forEach(function (t) {
+          var x = r1(t.x);
+          var label = sizeLabel(t.v).replace(".00", "").replace(".50", ".5");
+          s += '<line class="grid grid--x" x1="' + x + '" x2="' + x + '" y1="' + pad.t + '" y2="' + (H - pad.b) + '"/>';
+          s += '<line class="axis" x1="' + x + '" x2="' + x + '" y1="' + (H - pad.b) + '" y2="' + (H - pad.b + 5) + '"/>';
+          s += '<text class="tick" x="' + x + '" y="' + (H - pad.b + 19) + '" text-anchor="middle" font-size="' + (fs - 0.5) + '">' + esc(label) + "</text>";
+        });
+        s += '<line class="axis" x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + (H - pad.b) + '" y2="' + (H - pad.b) + '"/>';
+        s += '<text class="axis-title" x="' + r1(pad.l + plotW / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="' + fs + '">Download size, log scale</text>';
+
+        // Best accuracy for its size.
+        var bySize = rows.slice().sort(function (a, b) { return a.sizeMb - b.sizeMb; });
+        var frontier = [], bestSoFar = Infinity;
+        bySize.forEach(function (r) {
+          if (r[metric] < bestSoFar - 1e-9) { frontier.push(r); bestSoFar = r[metric]; }
+        });
+        var fpts = frontier.map(function (r) { return [sx(r.sizeMb), sy(r[metric])]; });
+        var fsegs = [];
+        for (var i = 1; i < fpts.length; i++) fsegs.push([fpts[i - 1][0], fpts[i - 1][1], fpts[i][0], fpts[i][1]]);
+        if (fpts.length > 1) {
+          s += '<polyline class="frontier" points="' + fpts.map(function (p) { return r1(p[0]) + "," + r1(p[1]); }).join(" ") + '"/>';
+        }
+
+        var pts = rows.map(function (r) {
+          var ours = r.kind === "sonojot";
+          var text = shortName(r.name);
+          return {
+            row: r, ours: ours ? 1 : 0, text: text,
+            x: sx(r.sizeMb), y: sy(r[metric]), r: ours ? 5.5 : 4.5,
+            w: textWidth(text, fs, ours ? 650 : 400)
+          };
+        });
+
+        var labels = placeLabels(pts, { x0: pad.l + 2, x1: W - 1, y0: pad.t - 10, y1: H - pad.b - 2 }, fsegs, fs);
+
+        pts.forEach(function (p) {
+          var L = labels.get(p);
+          if (L && L.leader) {
+            s += '<line class="leader" x1="' + r1(L.leader.x1) + '" y1="' + r1(L.leader.y1) + '" x2="' + r1(L.leader.x2) + '" y2="' + r1(L.leader.y2) + '"/>';
+          }
+        });
+
+        // Points: others first, SonoJot on top.
+        pts.slice().sort(function (a, b) { return a.ours - b.ours; }).forEach(function (p) {
+          var r = p.row;
+          var desc = r.name + ": " + sizeLabel(r.sizeMb) + ", " + METRICS[metric].label + " " + pct(r[metric]);
+          s += '<g class="pt' + (p.ours ? " ours" : "") + '" tabindex="0" role="img" data-name="' + esc(r.name) + '" aria-label="' + esc(desc) + '">' +
+            '<circle class="hit" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="11"/>' +
+            '<circle class="ring" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="' + (p.r + 4) + '"/>' +
+            '<circle class="dot" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="' + p.r + '"/>' +
+            "</g>";
+        });
+
+        var keyed = [];
+        pts.forEach(function (p) {
+          var L = labels.get(p);
+          if (!L) return;
+          if (L.keyed) keyed.push({ n: L.n, name: p.row.name });
+          var cls = "lbl" + (p.ours ? " ours" : "") + (L.keyed ? " keyed" : "");
+          s += '<text class="' + cls + '" data-name="' + esc(p.row.name) + '" x="' + r1(L.ax) + '" y="' + r1(L.base) + '" text-anchor="' + L.anchor + '" font-size="' + fs + '" aria-hidden="true">' + esc(L.text) + "</text>";
+        });
+        s += "</svg>";
+        host.innerHTML = s;
+
+        keyed.sort(function (a, b) { return a.n - b.n; });
+        $("#chartKey").innerHTML = keyed.map(function (k) {
+          return "<li><b>" + k.n + "</b>" + esc(k.name) + "</li>";
+        }).join("");
+        resetReadout();
+      }
+
+      /* ---- Readout and the link between chart and ledger --------------- */
+      var DEFAULT_READOUT = "Up and to the left is better: fewer errors from a smaller download. Point at a model, or tab to it, for its numbers.";
+      function resetReadout() { $("#readout").textContent = DEFAULT_READOUT; }
+
+      function light(name) {
+        $$("#plot .pt, #plot .lbl, #benchTable tbody tr").forEach(function (el) {
+          el.classList.toggle("is-lit", !!name && el.dataset.name === name);
+        });
+        if (!name) { resetReadout(); return; }
+        var r = english().filter(function (x) { return x.name === name; })[0];
+        if (!r) return;
+        var parts = [sizeLabel(r.sizeMb)];
+        [["fast5", "Fast-5"], ["oa7", "OpenASR-7"], ["edacc", "EDACC"], ["amiSdm", "AMI-SDM"], ["fleurs", "FLEURS"]].forEach(function (c) {
+          if (isNum(r[c[0]])) parts.push(c[1] + " " + pct(r[c[0]]));
+        });
+        if (r.speed) parts.push(r.speed);
+        $("#readout").innerHTML = "<strong>" + esc(r.name) + "</strong> · " + parts.map(esc).join(" · ") + (r.src ? ' · <span>' + esc(r.src) + "</span>" : "");
+      }
+
+      var plotHost = $("#plot");
+      plotHost.addEventListener("mouseover", function (e) {
+        var g = e.target.closest(".pt");
+        if (g) light(g.dataset.name);
+      });
+      plotHost.addEventListener("mouseleave", function () { light(null); });
+      plotHost.addEventListener("focusin", function (e) {
+        var g = e.target.closest(".pt");
+        if (g) light(g.dataset.name);
+      });
+      plotHost.addEventListener("focusout", function () { light(null); });
+      plotHost.addEventListener("click", function (e) {
+        var g = e.target.closest(".pt");
+        if (g) { g.focus(); light(g.dataset.name); }
+      });
+
+      var benchTable = $("#benchTable");
+      benchTable.addEventListener("mouseover", function (e) {
+        var tr = e.target.closest("tbody tr");
+        if (tr && tr.dataset.name && lang === "english") light(tr.dataset.name);
+      });
+      benchTable.addEventListener("mouseleave", function () { if (lang === "english") light(null); });
+
+      /* ---- Ledgers ------------------------------------------------------- */
+      function nameCell(name, ours, ticket) {
+        return '<th scope="row"><span class="nm"><span class="mk' + (ours ? " mk--ours" : "") + '" aria-hidden="true"></span><span>' +
+          esc(name) + (ticket ? ' <span class="ticket">' + esc(ticket) + "</span>" : "") + "</span></span></th>";
+      }
+      function bestOf(rows, key, dir) {
+        var vals = rows.map(function (r) { return r[key]; }).filter(isNum).map(Number);
+        if (!vals.length) return null;
+        return dir === "max" ? Math.max.apply(null, vals) : Math.min.apply(null, vals);
+      }
+
+      function renderBenchTable() {
+        var t = benchTable;
+        if (lang === "multilingual") {
+          var ml = (D.benchmarks && D.benchmarks.multilingual) || [];
+          t.className = "ledger ledger--ml";
+          $("#ledgerTitle").textContent = "Multilingual packs and references";
+          $("#ledgerHint").textContent = "Planned packs and the reference models behind them.";
+          t.innerHTML = "<thead><tr>" +
+            '<th scope="col">Model or pack</th><th scope="col">License</th><th scope="col" class="n">Size</th><th scope="col">Languages</th><th scope="col">Status</th><th scope="col">Source</th>' +
+            "</tr></thead><tbody>" + ml.map(function (r) {
+              var ours = r.kind === "sonojot";
+              return '<tr class="' + (ours ? "ours" : "") + '">' + nameCell(r.name, ours) +
+                '<td class="nowrap">' + esc(r.license) + '</td><td class="n">' + sizeLabel(r.sizeMb) + "</td><td>" + esc(r.langs) + "</td><td>" + esc(r.status) + '</td><td class="src">' + esc(r.src) + "</td></tr>";
+            }).join("") + "</tbody>";
+          return;
+        }
+
+        var rows = english().slice().sort(function (a, b) { return cmpAsc(a[metric], b[metric]); });
+        var cols = [["oa7", "OpenASR-7"], ["fast5", "Fast-5"], ["amiSdm", "AMI-SDM"], ["edacc", "EDACC"], ["fleurs", "FLEURS"]];
+        var best = {};
+        cols.forEach(function (c) { best[c[0]] = bestOf(rows, c[0], "min"); });
+        t.className = "ledger ledger--bench";
+        $("#ledgerTitle").textContent = "Every score";
+        $("#ledgerHint").textContent = "Word error rates, sorted by " + METRICS[metric].label + ". The lowest in each column is in bold.";
+        t.innerHTML = "<thead><tr>" +
+          '<th scope="col">Model</th><th scope="col">License</th><th scope="col" class="n">Size</th>' +
+          cols.map(function (c) {
+            return '<th scope="col" class="n"' + (c[0] === metric ? ' aria-sort="ascending"' : "") + ">" + c[1] + "</th>";
+          }).join("") +
+          '<th scope="col">Speed</th><th scope="col">Source</th>' +
+          "</tr></thead><tbody>" + rows.map(function (r) {
+            var ours = r.kind === "sonojot";
+            return '<tr class="' + (ours ? "ours" : "") + '" data-name="' + esc(r.name) + '">' + nameCell(r.name, ours) +
+              '<td class="nowrap">' + esc(r.license) + '</td><td class="n">' + sizeLabel(r.sizeMb) + "</td>" +
+              cols.map(function (c) {
+                var v = r[c[0]];
+                var isBest = isNum(v) && best[c[0]] != null && Number(v) === best[c[0]];
+                return '<td class="n' + (isBest ? " best" : "") + (isNum(v) ? "" : " soft") + '">' + pct(v) + "</td>";
+              }).join("") +
+              '<td class="speed">' + esc(r.speed) + '</td><td class="src">' + esc(r.src) + "</td></tr>";
+          }).join("") + "</tbody>";
+      }
+
+      function renderBenchmarks() {
+        if (!D) return;
+        $("#plate").dataset.lang = lang;
+        $("#metricSeg").setAttribute("aria-disabled", lang === "multilingual" ? "true" : "false");
+        $("#metricNote").textContent = METRICS[metric].note;
+        renderBenchTable();
+        if (lang === "english") {
+          renderChart();
+        } else {
+          light(null);
+        }
+      }
+
+      /* ---- Formatting: the format head and FormatBench-v1 -------------- */
+      function renderFormat() {
+        var fb = (D.benchmarks && D.benchmarks.formatBenchV1) || [];
+        var find = function (re) { return fb.filter(function (r) { return re.test(r.name); })[0]; };
+        var pairs = [
+          ["Desktop Live", find(/Desktop Live EN v1 \(raw\)/i), find(/Desktop Live \+ FormatHead/i)],
+          ["Mobile", find(/Mobile EN v1 \(raw\)/i), find(/Mobile \+ FormatHead/i)],
+          ["Micro", find(/Micro EN v1 \(raw\)/i), find(/Micro \+ FormatHead/i)]
+        ].filter(function (p) { return p[1] && p[2] && isNum(p[1].pcWerFe) && isNum(p[2].pcWerFe); });
+
+        var headSize = function (r) { var m = /\+\s*([\d.]+)\s*MB/i.exec(r.name); return m ? m[1] + " MB" : "—"; };
+        var table = $("#fhTable");
+        table.innerHTML = "<thead><tr>" +
+          '<th scope="col">Model</th><th scope="col" class="n col-head">Head</th><th scope="col" class="n">Raw</th><th scope="col" class="n">With head</th><th scope="col" class="n">Change</th>' +
+          "</tr></thead><tbody>" + pairs.map(function (p) {
+            var d = p[2].pcWerFe - p[1].pcWerFe;
+            return '<tr class="ours"><th scope="row" class="nowrap">' + esc(p[0]) + "</th>" +
+              '<td class="n soft col-head">' + esc(headSize(p[2])) + '</td><td class="n">' + pct(p[1].pcWerFe) + '</td><td class="n after">' + pct(p[2].pcWerFe) + '</td><td class="n">' + signed(d) + " pp</td></tr>";
+          }).join("") + "</tbody>";
+
+        var itn = pairs.filter(function (p) { return isNum(p[1].realItnPct) && isNum(p[2].realItnPct); }).map(function (p) {
+          return pct(p[1].realItnPct, 1) + " to " + pct(p[2].realItnPct, 1) + " on " + p[0];
+        });
+        $("#fhItn").textContent = itn.length ? "Real ITN, the share of spoken numbers, dates and amounts written in their written form, rises from " + list(itn) + "." : "";
+
+        var best = fb.slice().sort(function (a, b) { return cmpAsc(a.pcWerFe, b.pcWerFe); })[0];
+        var improvesAll = pairs.length && pairs.every(function (p) { return p[2].pcWerFe < p[1].pcWerFe; });
+        var sentence = "";
+        if (improvesAll) {
+          sentence = "On FormatBench-v1 it lowers PC-WER on all " + (pairs.length === 3 ? "three" : pairs.length) + " edge tiers";
+          var bestPair = pairs.filter(function (p) { return p[2] === best; })[0];
+          if (bestPair) {
+            sentence += ". With its head, " + bestPair[0] + " scores " + pct(best.pcWerFe) + ", the best of every system tested";
+          }
+          sentence += ".";
+        }
+        $("#fhSummary").textContent = sentence;
+
+        var cols = [["pcWerFe", "PC-WER (FE)", "min", pct], ["sentF1", "Sentence F1", "max", f3], ["commaF1", "Comma F1", "max", f3], ["qF1", "Question F1", "max", f3], ["caseF1", "Case F1", "max", f3], ["realItnPct", "Real ITN", "max", function (v) { return pct(v, 1); }]];
+        var bests = {};
+        cols.forEach(function (c) { bests[c[0]] = bestOf(fb, c[0], c[2]); });
+        $("#fbTable").innerHTML = "<thead><tr>" + '<th scope="col">System</th>' +
+          cols.map(function (c) { return '<th scope="col" class="n">' + c[1] + "</th>"; }).join("") +
+          "</tr></thead><tbody>" + fb.map(function (r) {
+            var ours = /^SonoJot/i.test(r.name);
+            return '<tr class="' + (ours ? "ours" : "") + '">' + nameCell(r.name, ours) + cols.map(function (c) {
+              var v = r[c[0]];
+              var isBest = isNum(v) && Number(v) === bests[c[0]];
+              return '<td class="n' + (isBest ? " best" : "") + '">' + c[3](v) + "</td>";
+            }).join("") + "</tr>";
+          }).join("") + "</tbody>";
+      }
+
+      /* ---- VoiceCodeBench -------------------------------------------------- */
+      function renderVcb() {
+        var v = ((D.benchmarks && D.benchmarks.voiceCodeBenchCloud) || []).slice();
+        var rows = v.slice().sort(function (a, b) { return cmpAsc(a.wer, b.wer); });
+        var bests = { wer: bestOf(v, "wer", "min"), ctem: bestOf(v, "ctem", "max"), detCtem: bestOf(v, "detCtem", "max") };
+        $("#vcbTable").innerHTML = "<thead><tr>" +
+          '<th scope="col">System</th><th scope="col">License</th><th scope="col" class="n">Word errors</th><th scope="col" class="n">CTEM</th><th scope="col" class="n">Det. CTEM</th><th scope="col" class="nowrap">Run</th><th scope="col">Source</th>' +
+          "</tr></thead><tbody>" + rows.map(function (r) {
+            var ours = r.kind === "sonojot";
+            var cell = function (k) {
+              var isBest = isNum(r[k]) && Number(r[k]) === bests[k];
+              return '<td class="n' + (isBest ? " best" : "") + '">' + pct(r[k]) + "</td>";
+            };
+            return '<tr class="' + (ours ? "ours" : "") + '">' + nameCell(r.name, ours, r.kind === "closed" ? "Cloud API" : "") +
+              '<td class="nowrap">' + esc(r.license) + "</td>" + cell("wer") + cell("ctem") + cell("detCtem") +
+              '<td class="nowrap">' + esc(r.runDate) + '</td><td class="src">' + esc(r.src) + "</td></tr>";
+          }).join("") + "</tbody>";
+
+        var u = v.filter(function (r) { return /Ultra \+ CTC/i.test(r.name); })[0];
+        if (!u) { $("#vcbSummary").textContent = ""; return; }
+        var closed = v.filter(function (r) { return r.kind === "closed"; });
+        var local = v.filter(function (r) { return r.kind !== "closed"; });
+        var nm = function (r) { return plainName(r.name); };
+        var out = [];
+        var beaten = closed.filter(function (r) { return r.wer > u.wer; }).sort(function (a, b) { return a.wer - b.wer; });
+        var first = "Running locally, " + nm(u) + " makes " + pct(u.wer) + " word errors";
+        if (beaten.length) first += ", fewer than " + list(beaten.map(function (r) { return nm(r) + " at " + pct(r.wer); }));
+        var topLocal = local.every(function (r) { return r === u || !isNum(r.detCtem) || r.detCtem <= u.detCtem; });
+        if (isNum(u.detCtem)) first += ", and gets " + pct(u.detCtem) + " of technical entities right" + (topLocal ? ", the most of any local model" : "");
+        out.push(first + ".");
+        local.filter(function (r) { return r !== u && r.kind !== "sonojot" && isNum(r.wer) && r.wer < u.wer; }).forEach(function (r) {
+          out.push(nm(r) + " makes slightly fewer word errors (" + pct(r.wer) + ") but gets " + pct(r.detCtem) + " of entities right.");
+        });
+        var fewerWer = closed.filter(function (r) { return r.wer < u.wer; });
+        var moreCtem = closed.filter(function (r) { return r.detCtem > u.detCtem; });
+        var tail = [];
+        if (fewerWer.length) tail.push(list(fewerWer.map(function (r) { return nm(r) + " (" + pct(r.wer) + ")"; })) + (fewerWer.length > 1 ? " make" : " makes") + " fewer word errors");
+        if (moreCtem.length) tail.push((moreCtem.length === closed.length && closed.length > 1 ? "both cloud APIs" : list(moreCtem.map(nm))) + " still get more entities right");
+        if (tail.length) {
+          var t = tail.join(", and ");
+          out.push(t.charAt(0).toUpperCase() + t.slice(1) + ".");
+        }
+        $("#vcbSummary").textContent = out.join(" ");
+      }
+
+      /* ---- Notebook, roadmap, sponsors --------------------------------- */
+      function renderNotebook() {
+        var nb = D.labNotebook || {};
+        $("#worked").innerHTML = (nb.worked || []).map(function (w, i) {
+          return '<li><span class="nb-n">' + (i + 1) + '</span><div class="nb-entry"><h4>' + esc(w.title) + "</h4>" +
+            (w.impact ? '<p class="nb-impact">' + esc(w.impact) + "</p>" : "") +
+            (w.detail ? '<p class="nb-detail">' + esc(w.detail) + "</p>" : "") + "</div></li>";
+        }).join("");
+        $("#deadEnds").innerHTML = (nb.deadEnds || []).map(function (x, i) {
+          return '<li><span class="nb-n">' + (i + 1) + '</span><div class="nb-entry"><h4>' + esc(x.title) + "</h4>" +
+            '<p class="nb-detail">' + esc(x.reason) + "</p></div></li>";
+        }).join("");
+      }
+
+      function renderRoadmap() {
+        $("#road").innerHTML = (D.roadmap || []).map(function (r) {
+          return '<li class="road-row">' +
+            '<p class="road-phase">' + esc(r.phase) + "</p>" +
+            '<div class="road-main"><h3>' + esc(r.title) + "</h3>" +
+              (r.status ? '<span class="ticket">' + esc(r.status) + "</span>" : "") +
+              '<p class="road-detail">' + esc(r.detail) + "</p></div>" +
+            '<dl class="road-gates">' +
+              "<div><dt>Time gate</dt><dd>" + esc(r.timeGate) + "</dd></div>" +
+              "<div><dt>Funding gate</dt><dd>" + esc(r.fundingGate) + "</dd></div>" +
+            "</dl></li>";
+        }).join("");
+      }
+
+      function renderSponsors() {
+        $("#sponsors").innerHTML = (D.sponsors || []).map(function (s) {
+          return '<li><div class="sp-head"><h3>' + esc(s.tier) + '</h3><p class="sp-amount">' + esc(s.amount) + "</p></div>" +
+            '<p class="sp-perks">' + esc(s.perks) + "</p></li>";
+        }).join("");
+      }
+
+      function renderAll() {
+        renderMeta();
+        renderLineup();
+        renderRuler();
+        renderBenchmarks();
+        renderFormat();
+        renderVcb();
+        renderNotebook();
+        renderRoadmap();
+        renderSponsors();
+        placeThumbs(false);
+      }
+
+      placeThumbs(false);
+      $("#metricNote").textContent = METRICS[metric].note;
+      resetReadout();
+
+      fetch("./research-data.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          D = d;
+          renderAll();
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+              renderRuler();
+              if (lang === "english") renderChart();
+              placeThumbs(false);
+            });
+          }
+        })
+        .catch(function () {
+          $("#loadNote").hidden = false;
+          $("#ruler").hidden = true;
+          $("#readout").textContent = "";
+        });
+
+      // Redraw the plate and the ruler at their new width; type stays the same size.
+      var resizeTimer = 0;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          placeThumbs(false);
+          if (!D) return;
+          renderRuler();
+          var host = $("#plot");
+          if (lang === "english" && host && Math.round(host.clientWidth) !== lastPlotWidth) renderChart();
+        }, 120);
+      });
+    })();
+  </script>
+</body>
+</html>

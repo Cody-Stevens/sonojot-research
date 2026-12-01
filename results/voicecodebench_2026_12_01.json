@@ -1,0 +1,1958 @@
+{
+  "benchmark": "VoiceCodeBench",
+  "provenance": {
+    "hf_dataset_repo": "besimple-ai/voice-code-bench",
+    "hf_revision": "8edfa398aa5575816d940793e4e2b8c6430184da",
+    "github_scorer_repo": "openbenchmarks-labs/voice-code-bench",
+    "github_commit": "ee178c2",
+    "n_clips": 300,
+    "total_hours": 5.587,
+    "n_entities": 1482,
+    "wer_scorer": "Exact official voice_code_bench.metrics.compute_format_invariant_wer (acoustic-or-canonical entity lattice)",
+    "ctem_scorer": "Deterministic canonical-value verifier (sprint20b_vcb_ctem.py), validated against 23 official baselines / 34,086 GPT-5.5 judgments (96.04% exact agreement, -1.82 pp conservative mean bias; deepgram_nova3 99.12% agree / -0.74 pp)",
+    "audio_chunking": "Resampled 48kHz -> 16kHz mono PCM16; long 35-123s clips split at lowest-energy 160ms silence valleys in [18s, 30s] windows for <= 7.0 GiB VRAM & Micro pe1250 safety; FormatHead applied on full stitched clip."
+  },
+  "official_leaderboard_references_8edfa39": {
+    "deepgram_nova3": {
+      "wer_pct": 8.16,
+      "ctem_pct": 90.89,
+      "tsr_pct": 68.67
+    },
+    "openai_gpt_transcribe": {
+      "wer_pct": 6.14,
+      "ctem_pct": 89.27,
+      "tsr_pct": 61.0
+    },
+    "assemblyai_universal_3_5_pro": {
+      "wer_pct": 3.82,
+      "ctem_pct": 86.5,
+      "tsr_pct": 51.67
+    },
+    "google_cloud_chirp_3": {
+      "wer_pct": 5.84,
+      "ctem_pct": 88.8,
+      "tsr_pct": 60.33
+    },
+    "elevenlabs_scribe_v2": {
+      "wer_pct": 6.87,
+      "ctem_pct": 91.57,
+      "tsr_pct": 67.67
+    },
+    "whisper_large_v3": {
+      "wer_pct": 5.82,
+      "ctem_pct": 87.58,
+      "tsr_pct": 54.33
+    },
+    "modal_inkling": {
+      "wer_pct": 4.86,
+      "ctem_pct": 84.28,
+      "tsr_pct": 49.67
+    },
+    "modal_nvidia_parakeet_tdt_0_6b_v3": {
+      "wer_pct": 9.32,
+      "ctem_pct": 78.61,
+      "tsr_pct": 37.33
+    }
+  },
+  "deterministic_ctem_verifier_validation": {
+    "n_models": 23,
+    "n_judgments": 34086,
+    "exact_agree_pct": 96.04,
+    "mean_bias_pp": -1.82,
+    "mae_pp": 1.88,
+    "deepgram_nova3": {
+      "official_ctem_pct": 90.89,
+      "det_ctem_pct": 90.15,
+      "diff_pp": -0.74,
+      "agree_pct": 99.12
+    },
+    "elevenlabs_scribe_v2": {
+      "official_ctem_pct": 91.57,
+      "det_ctem_pct": 89.88,
+      "diff_pp": -1.69,
+      "agree_pct": 97.1
+    },
+    "modal_nvidia_parakeet_tdt_0_6b_v3": {
+      "official_ctem_pct": 78.61,
+      "det_ctem_pct": 77.19,
+      "diff_pp": -1.42,
+      "agree_pct": 94.13
+    },
+    "whisper_large_v3": {
+      "official_ctem_pct": 87.58,
+      "det_ctem_pct": 85.16,
+      "diff_pp": -2.43,
+      "agree_pct": 95.68
+    }
+  },
+  "models": {
+    "sonojot-micro-en-v1 (raw)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 13.96,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 40960,
+        "S": 2841,
+        "D": 1660,
+        "I": 1396
+      },
+      "ctem_pct": 58.23,
+      "ctem_hits": 863,
+      "tsr_pct": 11.0,
+      "tsr_hits": 33,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 27,
+          "total": 65,
+          "pct": 41.54
+        },
+        "acronym_or_initialism": {
+          "hits": 76,
+          "total": 85,
+          "pct": 89.41
+        },
+        "cli_flag": {
+          "hits": 34,
+          "total": 44,
+          "pct": 77.27
+        },
+        "code_symbol": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "command": {
+          "hits": 10,
+          "total": 50,
+          "pct": 20.0
+        },
+        "currency_amount": {
+          "hits": 64,
+          "total": 75,
+          "pct": 85.33
+        },
+        "date": {
+          "hits": 80,
+          "total": 89,
+          "pct": 89.89
+        },
+        "domain_term": {
+          "hits": 18,
+          "total": 20,
+          "pct": 90.0
+        },
+        "email_address": {
+          "hits": 6,
+          "total": 65,
+          "pct": 9.23
+        },
+        "environment_variable": {
+          "hits": 24,
+          "total": 35,
+          "pct": 68.57
+        },
+        "file_path": {
+          "hits": 12,
+          "total": 51,
+          "pct": 23.53
+        },
+        "ip_address": {
+          "hits": 9,
+          "total": 25,
+          "pct": 36.0
+        },
+        "measurement": {
+          "hits": 53,
+          "total": 61,
+          "pct": 86.89
+        },
+        "percentage": {
+          "hits": 41,
+          "total": 50,
+          "pct": 82.0
+        },
+        "person_or_team_name": {
+          "hits": 15,
+          "total": 18,
+          "pct": 83.33
+        },
+        "phone_extension": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        },
+        "phone_number": {
+          "hits": 7,
+          "total": 60,
+          "pct": 11.67
+        },
+        "plain_number": {
+          "hits": 63,
+          "total": 65,
+          "pct": 96.92
+        },
+        "port_number": {
+          "hits": 23,
+          "total": 30,
+          "pct": 76.67
+        },
+        "postal_address": {
+          "hits": 13,
+          "total": 40,
+          "pct": 32.5
+        },
+        "product_code": {
+          "hits": 42,
+          "total": 90,
+          "pct": 46.67
+        },
+        "reference_id": {
+          "hits": 56,
+          "total": 150,
+          "pct": 37.33
+        },
+        "spelled_sequence": {
+          "hits": 63,
+          "total": 97,
+          "pct": 64.95
+        },
+        "time": {
+          "hits": 45,
+          "total": 60,
+          "pct": 75.0
+        },
+        "url": {
+          "hits": 5,
+          "total": 62,
+          "pct": 8.06
+        },
+        "version": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        }
+      }
+    },
+    "sonojot-micro-en-v1 (+FormatHead Mode A)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 13.95,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 38296,
+        "S": 2982,
+        "D": 1316,
+        "I": 1594
+      },
+      "ctem_pct": 50.74,
+      "ctem_hits": 752,
+      "tsr_pct": 5.67,
+      "tsr_hits": 17,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 26,
+          "total": 65,
+          "pct": 40.0
+        },
+        "acronym_or_initialism": {
+          "hits": 76,
+          "total": 85,
+          "pct": 89.41
+        },
+        "cli_flag": {
+          "hits": 33,
+          "total": 44,
+          "pct": 75.0
+        },
+        "code_symbol": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "command": {
+          "hits": 6,
+          "total": 50,
+          "pct": 12.0
+        },
+        "currency_amount": {
+          "hits": 66,
+          "total": 75,
+          "pct": 88.0
+        },
+        "date": {
+          "hits": 16,
+          "total": 89,
+          "pct": 17.98
+        },
+        "domain_term": {
+          "hits": 18,
+          "total": 20,
+          "pct": 90.0
+        },
+        "email_address": {
+          "hits": 0,
+          "total": 65,
+          "pct": 0.0
+        },
+        "environment_variable": {
+          "hits": 23,
+          "total": 35,
+          "pct": 65.71
+        },
+        "file_path": {
+          "hits": 8,
+          "total": 51,
+          "pct": 15.69
+        },
+        "ip_address": {
+          "hits": 8,
+          "total": 25,
+          "pct": 32.0
+        },
+        "measurement": {
+          "hits": 47,
+          "total": 61,
+          "pct": 77.05
+        },
+        "percentage": {
+          "hits": 41,
+          "total": 50,
+          "pct": 82.0
+        },
+        "person_or_team_name": {
+          "hits": 15,
+          "total": 18,
+          "pct": 83.33
+        },
+        "phone_extension": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        },
+        "phone_number": {
+          "hits": 7,
+          "total": 60,
+          "pct": 11.67
+        },
+        "plain_number": {
+          "hits": 63,
+          "total": 65,
+          "pct": 96.92
+        },
+        "port_number": {
+          "hits": 23,
+          "total": 30,
+          "pct": 76.67
+        },
+        "postal_address": {
+          "hits": 13,
+          "total": 40,
+          "pct": 32.5
+        },
+        "product_code": {
+          "hits": 41,
+          "total": 90,
+          "pct": 45.56
+        },
+        "reference_id": {
+          "hits": 54,
+          "total": 150,
+          "pct": 36.0
+        },
+        "spelled_sequence": {
+          "hits": 63,
+          "total": 97,
+          "pct": 64.95
+        },
+        "time": {
+          "hits": 44,
+          "total": 60,
+          "pct": 73.33
+        },
+        "url": {
+          "hits": 4,
+          "total": 62,
+          "pct": 6.45
+        },
+        "version": {
+          "hits": 4,
+          "total": 30,
+          "pct": 13.33
+        }
+      }
+    },
+    "sonojot-micro-en-v1 (+FormatHead Mode B)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 13.95,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 38296,
+        "S": 2982,
+        "D": 1316,
+        "I": 1594
+      },
+      "ctem_pct": 51.89,
+      "ctem_hits": 769,
+      "tsr_pct": 6.0,
+      "tsr_hits": 18,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 26,
+          "total": 65,
+          "pct": 40.0
+        },
+        "acronym_or_initialism": {
+          "hits": 76,
+          "total": 85,
+          "pct": 89.41
+        },
+        "cli_flag": {
+          "hits": 34,
+          "total": 44,
+          "pct": 77.27
+        },
+        "code_symbol": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "command": {
+          "hits": 10,
+          "total": 50,
+          "pct": 20.0
+        },
+        "currency_amount": {
+          "hits": 66,
+          "total": 75,
+          "pct": 88.0
+        },
+        "date": {
+          "hits": 16,
+          "total": 89,
+          "pct": 17.98
+        },
+        "domain_term": {
+          "hits": 18,
+          "total": 20,
+          "pct": 90.0
+        },
+        "email_address": {
+          "hits": 6,
+          "total": 65,
+          "pct": 9.23
+        },
+        "environment_variable": {
+          "hits": 24,
+          "total": 35,
+          "pct": 68.57
+        },
+        "file_path": {
+          "hits": 10,
+          "total": 51,
+          "pct": 19.61
+        },
+        "ip_address": {
+          "hits": 9,
+          "total": 25,
+          "pct": 36.0
+        },
+        "measurement": {
+          "hits": 46,
+          "total": 61,
+          "pct": 75.41
+        },
+        "percentage": {
+          "hits": 41,
+          "total": 50,
+          "pct": 82.0
+        },
+        "person_or_team_name": {
+          "hits": 15,
+          "total": 18,
+          "pct": 83.33
+        },
+        "phone_extension": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        },
+        "phone_number": {
+          "hits": 7,
+          "total": 60,
+          "pct": 11.67
+        },
+        "plain_number": {
+          "hits": 63,
+          "total": 65,
+          "pct": 96.92
+        },
+        "port_number": {
+          "hits": 23,
+          "total": 30,
+          "pct": 76.67
+        },
+        "postal_address": {
+          "hits": 13,
+          "total": 40,
+          "pct": 32.5
+        },
+        "product_code": {
+          "hits": 41,
+          "total": 90,
+          "pct": 45.56
+        },
+        "reference_id": {
+          "hits": 54,
+          "total": 150,
+          "pct": 36.0
+        },
+        "spelled_sequence": {
+          "hits": 63,
+          "total": 97,
+          "pct": 64.95
+        },
+        "time": {
+          "hits": 44,
+          "total": 60,
+          "pct": 73.33
+        },
+        "url": {
+          "hits": 5,
+          "total": 62,
+          "pct": 8.06
+        },
+        "version": {
+          "hits": 6,
+          "total": 30,
+          "pct": 20.0
+        }
+      }
+    },
+    "sonojot-mobile-en-v1 (+KenLM v2, raw)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 13.97,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36971,
+        "S": 3439,
+        "D": 1035,
+        "I": 1427
+      },
+      "ctem_pct": 48.18,
+      "ctem_hits": 714,
+      "tsr_pct": 3.67,
+      "tsr_hits": 11,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 35,
+          "total": 65,
+          "pct": 53.85
+        },
+        "acronym_or_initialism": {
+          "hits": 65,
+          "total": 85,
+          "pct": 76.47
+        },
+        "cli_flag": {
+          "hits": 20,
+          "total": 44,
+          "pct": 45.45
+        },
+        "code_symbol": {
+          "hits": 23,
+          "total": 35,
+          "pct": 65.71
+        },
+        "command": {
+          "hits": 4,
+          "total": 50,
+          "pct": 8.0
+        },
+        "currency_amount": {
+          "hits": 13,
+          "total": 75,
+          "pct": 17.33
+        },
+        "date": {
+          "hits": 61,
+          "total": 89,
+          "pct": 68.54
+        },
+        "domain_term": {
+          "hits": 15,
+          "total": 20,
+          "pct": 75.0
+        },
+        "email_address": {
+          "hits": 5,
+          "total": 65,
+          "pct": 7.69
+        },
+        "environment_variable": {
+          "hits": 19,
+          "total": 35,
+          "pct": 54.29
+        },
+        "file_path": {
+          "hits": 6,
+          "total": 51,
+          "pct": 11.76
+        },
+        "ip_address": {
+          "hits": 2,
+          "total": 25,
+          "pct": 8.0
+        },
+        "measurement": {
+          "hits": 47,
+          "total": 61,
+          "pct": 77.05
+        },
+        "percentage": {
+          "hits": 37,
+          "total": 50,
+          "pct": 74.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        },
+        "phone_number": {
+          "hits": 43,
+          "total": 60,
+          "pct": 71.67
+        },
+        "plain_number": {
+          "hits": 60,
+          "total": 65,
+          "pct": 92.31
+        },
+        "port_number": {
+          "hits": 22,
+          "total": 30,
+          "pct": 73.33
+        },
+        "postal_address": {
+          "hits": 6,
+          "total": 40,
+          "pct": 15.0
+        },
+        "product_code": {
+          "hits": 44,
+          "total": 90,
+          "pct": 48.89
+        },
+        "reference_id": {
+          "hits": 61,
+          "total": 150,
+          "pct": 40.67
+        },
+        "spelled_sequence": {
+          "hits": 46,
+          "total": 97,
+          "pct": 47.42
+        },
+        "time": {
+          "hits": 26,
+          "total": 60,
+          "pct": 43.33
+        },
+        "url": {
+          "hits": 0,
+          "total": 62,
+          "pct": 0.0
+        },
+        "version": {
+          "hits": 13,
+          "total": 30,
+          "pct": 43.33
+        }
+      }
+    },
+    "sonojot-mobile-en-v1 (+FormatHead Mode A)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 13.92,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36561,
+        "S": 3463,
+        "D": 907,
+        "I": 1511
+      },
+      "ctem_pct": 48.18,
+      "ctem_hits": 714,
+      "tsr_pct": 4.0,
+      "tsr_hits": 12,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 35,
+          "total": 65,
+          "pct": 53.85
+        },
+        "acronym_or_initialism": {
+          "hits": 65,
+          "total": 85,
+          "pct": 76.47
+        },
+        "cli_flag": {
+          "hits": 20,
+          "total": 44,
+          "pct": 45.45
+        },
+        "code_symbol": {
+          "hits": 22,
+          "total": 35,
+          "pct": 62.86
+        },
+        "command": {
+          "hits": 4,
+          "total": 50,
+          "pct": 8.0
+        },
+        "currency_amount": {
+          "hits": 15,
+          "total": 75,
+          "pct": 20.0
+        },
+        "date": {
+          "hits": 61,
+          "total": 89,
+          "pct": 68.54
+        },
+        "domain_term": {
+          "hits": 15,
+          "total": 20,
+          "pct": 75.0
+        },
+        "email_address": {
+          "hits": 5,
+          "total": 65,
+          "pct": 7.69
+        },
+        "environment_variable": {
+          "hits": 19,
+          "total": 35,
+          "pct": 54.29
+        },
+        "file_path": {
+          "hits": 7,
+          "total": 51,
+          "pct": 13.73
+        },
+        "ip_address": {
+          "hits": 2,
+          "total": 25,
+          "pct": 8.0
+        },
+        "measurement": {
+          "hits": 43,
+          "total": 61,
+          "pct": 70.49
+        },
+        "percentage": {
+          "hits": 32,
+          "total": 50,
+          "pct": 64.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        },
+        "phone_number": {
+          "hits": 43,
+          "total": 60,
+          "pct": 71.67
+        },
+        "plain_number": {
+          "hits": 60,
+          "total": 65,
+          "pct": 92.31
+        },
+        "port_number": {
+          "hits": 22,
+          "total": 30,
+          "pct": 73.33
+        },
+        "postal_address": {
+          "hits": 7,
+          "total": 40,
+          "pct": 17.5
+        },
+        "product_code": {
+          "hits": 44,
+          "total": 90,
+          "pct": 48.89
+        },
+        "reference_id": {
+          "hits": 61,
+          "total": 150,
+          "pct": 40.67
+        },
+        "spelled_sequence": {
+          "hits": 46,
+          "total": 97,
+          "pct": 47.42
+        },
+        "time": {
+          "hits": 29,
+          "total": 60,
+          "pct": 48.33
+        },
+        "url": {
+          "hits": 0,
+          "total": 62,
+          "pct": 0.0
+        },
+        "version": {
+          "hits": 16,
+          "total": 30,
+          "pct": 53.33
+        }
+      }
+    },
+    "sonojot-mobile-en-v1 (+FormatHead Mode B)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 13.92,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36561,
+        "S": 3463,
+        "D": 907,
+        "I": 1511
+      },
+      "ctem_pct": 48.11,
+      "ctem_hits": 713,
+      "tsr_pct": 3.67,
+      "tsr_hits": 11,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 35,
+          "total": 65,
+          "pct": 53.85
+        },
+        "acronym_or_initialism": {
+          "hits": 65,
+          "total": 85,
+          "pct": 76.47
+        },
+        "cli_flag": {
+          "hits": 20,
+          "total": 44,
+          "pct": 45.45
+        },
+        "code_symbol": {
+          "hits": 23,
+          "total": 35,
+          "pct": 65.71
+        },
+        "command": {
+          "hits": 4,
+          "total": 50,
+          "pct": 8.0
+        },
+        "currency_amount": {
+          "hits": 15,
+          "total": 75,
+          "pct": 20.0
+        },
+        "date": {
+          "hits": 61,
+          "total": 89,
+          "pct": 68.54
+        },
+        "domain_term": {
+          "hits": 15,
+          "total": 20,
+          "pct": 75.0
+        },
+        "email_address": {
+          "hits": 5,
+          "total": 65,
+          "pct": 7.69
+        },
+        "environment_variable": {
+          "hits": 19,
+          "total": 35,
+          "pct": 54.29
+        },
+        "file_path": {
+          "hits": 7,
+          "total": 51,
+          "pct": 13.73
+        },
+        "ip_address": {
+          "hits": 3,
+          "total": 25,
+          "pct": 12.0
+        },
+        "measurement": {
+          "hits": 43,
+          "total": 61,
+          "pct": 70.49
+        },
+        "percentage": {
+          "hits": 33,
+          "total": 50,
+          "pct": 66.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        },
+        "phone_number": {
+          "hits": 43,
+          "total": 60,
+          "pct": 71.67
+        },
+        "plain_number": {
+          "hits": 60,
+          "total": 65,
+          "pct": 92.31
+        },
+        "port_number": {
+          "hits": 22,
+          "total": 30,
+          "pct": 73.33
+        },
+        "postal_address": {
+          "hits": 7,
+          "total": 40,
+          "pct": 17.5
+        },
+        "product_code": {
+          "hits": 44,
+          "total": 90,
+          "pct": 48.89
+        },
+        "reference_id": {
+          "hits": 61,
+          "total": 150,
+          "pct": 40.67
+        },
+        "spelled_sequence": {
+          "hits": 46,
+          "total": 97,
+          "pct": 47.42
+        },
+        "time": {
+          "hits": 27,
+          "total": 60,
+          "pct": 45.0
+        },
+        "url": {
+          "hits": 0,
+          "total": 62,
+          "pct": 0.0
+        },
+        "version": {
+          "hits": 14,
+          "total": 30,
+          "pct": 46.67
+        }
+      }
+    },
+    "sonojot-desktop-en-v1 (+KenLM v1, raw)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 9.54,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36845,
+        "S": 2178,
+        "D": 764,
+        "I": 1088
+      },
+      "ctem_pct": 60.19,
+      "ctem_hits": 892,
+      "tsr_pct": 9.33,
+      "tsr_hits": 28,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 28,
+          "total": 65,
+          "pct": 43.08
+        },
+        "acronym_or_initialism": {
+          "hits": 69,
+          "total": 85,
+          "pct": 81.18
+        },
+        "cli_flag": {
+          "hits": 33,
+          "total": 44,
+          "pct": 75.0
+        },
+        "code_symbol": {
+          "hits": 28,
+          "total": 35,
+          "pct": 80.0
+        },
+        "command": {
+          "hits": 8,
+          "total": 50,
+          "pct": 16.0
+        },
+        "currency_amount": {
+          "hits": 35,
+          "total": 75,
+          "pct": 46.67
+        },
+        "date": {
+          "hits": 83,
+          "total": 89,
+          "pct": 93.26
+        },
+        "domain_term": {
+          "hits": 17,
+          "total": 20,
+          "pct": 85.0
+        },
+        "email_address": {
+          "hits": 6,
+          "total": 65,
+          "pct": 9.23
+        },
+        "environment_variable": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "file_path": {
+          "hits": 13,
+          "total": 51,
+          "pct": 25.49
+        },
+        "ip_address": {
+          "hits": 9,
+          "total": 25,
+          "pct": 36.0
+        },
+        "measurement": {
+          "hits": 58,
+          "total": 61,
+          "pct": 95.08
+        },
+        "percentage": {
+          "hits": 43,
+          "total": 50,
+          "pct": 86.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        },
+        "phone_number": {
+          "hits": 51,
+          "total": 60,
+          "pct": 85.0
+        },
+        "plain_number": {
+          "hits": 61,
+          "total": 65,
+          "pct": 93.85
+        },
+        "port_number": {
+          "hits": 25,
+          "total": 30,
+          "pct": 83.33
+        },
+        "postal_address": {
+          "hits": 19,
+          "total": 40,
+          "pct": 47.5
+        },
+        "product_code": {
+          "hits": 38,
+          "total": 90,
+          "pct": 42.22
+        },
+        "reference_id": {
+          "hits": 70,
+          "total": 150,
+          "pct": 46.67
+        },
+        "spelled_sequence": {
+          "hits": 81,
+          "total": 97,
+          "pct": 83.51
+        },
+        "time": {
+          "hits": 25,
+          "total": 60,
+          "pct": 41.67
+        },
+        "url": {
+          "hits": 2,
+          "total": 62,
+          "pct": 3.23
+        },
+        "version": {
+          "hits": 22,
+          "total": 30,
+          "pct": 73.33
+        }
+      }
+    },
+    "sonojot-desktop-en-v1 (+FormatHead Mode A)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 9.56,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36593,
+        "S": 2176,
+        "D": 704,
+        "I": 1159
+      },
+      "ctem_pct": 60.66,
+      "ctem_hits": 899,
+      "tsr_pct": 10.0,
+      "tsr_hits": 30,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 28,
+          "total": 65,
+          "pct": 43.08
+        },
+        "acronym_or_initialism": {
+          "hits": 69,
+          "total": 85,
+          "pct": 81.18
+        },
+        "cli_flag": {
+          "hits": 34,
+          "total": 44,
+          "pct": 77.27
+        },
+        "code_symbol": {
+          "hits": 28,
+          "total": 35,
+          "pct": 80.0
+        },
+        "command": {
+          "hits": 10,
+          "total": 50,
+          "pct": 20.0
+        },
+        "currency_amount": {
+          "hits": 34,
+          "total": 75,
+          "pct": 45.33
+        },
+        "date": {
+          "hits": 82,
+          "total": 89,
+          "pct": 92.13
+        },
+        "domain_term": {
+          "hits": 17,
+          "total": 20,
+          "pct": 85.0
+        },
+        "email_address": {
+          "hits": 6,
+          "total": 65,
+          "pct": 9.23
+        },
+        "environment_variable": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "file_path": {
+          "hits": 17,
+          "total": 51,
+          "pct": 33.33
+        },
+        "ip_address": {
+          "hits": 9,
+          "total": 25,
+          "pct": 36.0
+        },
+        "measurement": {
+          "hits": 53,
+          "total": 61,
+          "pct": 86.89
+        },
+        "percentage": {
+          "hits": 45,
+          "total": 50,
+          "pct": 90.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        },
+        "phone_number": {
+          "hits": 51,
+          "total": 60,
+          "pct": 85.0
+        },
+        "plain_number": {
+          "hits": 63,
+          "total": 65,
+          "pct": 96.92
+        },
+        "port_number": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        },
+        "postal_address": {
+          "hits": 19,
+          "total": 40,
+          "pct": 47.5
+        },
+        "product_code": {
+          "hits": 38,
+          "total": 90,
+          "pct": 42.22
+        },
+        "reference_id": {
+          "hits": 70,
+          "total": 150,
+          "pct": 46.67
+        },
+        "spelled_sequence": {
+          "hits": 81,
+          "total": 97,
+          "pct": 83.51
+        },
+        "time": {
+          "hits": 28,
+          "total": 60,
+          "pct": 46.67
+        },
+        "url": {
+          "hits": 0,
+          "total": 62,
+          "pct": 0.0
+        },
+        "version": {
+          "hits": 23,
+          "total": 30,
+          "pct": 76.67
+        }
+      }
+    },
+    "sonojot-desktop-en-v1 (+FormatHead Mode B)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 9.56,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36593,
+        "S": 2176,
+        "D": 704,
+        "I": 1159
+      },
+      "ctem_pct": 59.92,
+      "ctem_hits": 888,
+      "tsr_pct": 9.0,
+      "tsr_hits": 27,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 28,
+          "total": 65,
+          "pct": 43.08
+        },
+        "acronym_or_initialism": {
+          "hits": 69,
+          "total": 85,
+          "pct": 81.18
+        },
+        "cli_flag": {
+          "hits": 33,
+          "total": 44,
+          "pct": 75.0
+        },
+        "code_symbol": {
+          "hits": 28,
+          "total": 35,
+          "pct": 80.0
+        },
+        "command": {
+          "hits": 8,
+          "total": 50,
+          "pct": 16.0
+        },
+        "currency_amount": {
+          "hits": 33,
+          "total": 75,
+          "pct": 44.0
+        },
+        "date": {
+          "hits": 82,
+          "total": 89,
+          "pct": 92.13
+        },
+        "domain_term": {
+          "hits": 17,
+          "total": 20,
+          "pct": 85.0
+        },
+        "email_address": {
+          "hits": 6,
+          "total": 65,
+          "pct": 9.23
+        },
+        "environment_variable": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "file_path": {
+          "hits": 13,
+          "total": 51,
+          "pct": 25.49
+        },
+        "ip_address": {
+          "hits": 9,
+          "total": 25,
+          "pct": 36.0
+        },
+        "measurement": {
+          "hits": 52,
+          "total": 61,
+          "pct": 85.25
+        },
+        "percentage": {
+          "hits": 45,
+          "total": 50,
+          "pct": 90.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 24,
+          "total": 30,
+          "pct": 80.0
+        },
+        "phone_number": {
+          "hits": 51,
+          "total": 60,
+          "pct": 85.0
+        },
+        "plain_number": {
+          "hits": 63,
+          "total": 65,
+          "pct": 96.92
+        },
+        "port_number": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        },
+        "postal_address": {
+          "hits": 19,
+          "total": 40,
+          "pct": 47.5
+        },
+        "product_code": {
+          "hits": 38,
+          "total": 90,
+          "pct": 42.22
+        },
+        "reference_id": {
+          "hits": 70,
+          "total": 150,
+          "pct": 46.67
+        },
+        "spelled_sequence": {
+          "hits": 81,
+          "total": 97,
+          "pct": 83.51
+        },
+        "time": {
+          "hits": 25,
+          "total": 60,
+          "pct": 41.67
+        },
+        "url": {
+          "hits": 2,
+          "total": 62,
+          "pct": 3.23
+        },
+        "version": {
+          "hits": 22,
+          "total": 30,
+          "pct": 73.33
+        }
+      }
+    },
+    "sonojot-ultra-en-v1 (Qwen3-g2 raw)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 7.61,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 40189,
+        "S": 1523,
+        "D": 705,
+        "I": 987
+      },
+      "ctem_pct": 80.57,
+      "ctem_hits": 1194,
+      "tsr_pct": 40.0,
+      "tsr_hits": 120,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 61,
+          "total": 65,
+          "pct": 93.85
+        },
+        "acronym_or_initialism": {
+          "hits": 81,
+          "total": 85,
+          "pct": 95.29
+        },
+        "cli_flag": {
+          "hits": 35,
+          "total": 44,
+          "pct": 79.55
+        },
+        "code_symbol": {
+          "hits": 30,
+          "total": 35,
+          "pct": 85.71
+        },
+        "command": {
+          "hits": 17,
+          "total": 50,
+          "pct": 34.0
+        },
+        "currency_amount": {
+          "hits": 70,
+          "total": 75,
+          "pct": 93.33
+        },
+        "date": {
+          "hits": 89,
+          "total": 89,
+          "pct": 100.0
+        },
+        "domain_term": {
+          "hits": 19,
+          "total": 20,
+          "pct": 95.0
+        },
+        "email_address": {
+          "hits": 21,
+          "total": 65,
+          "pct": 32.31
+        },
+        "environment_variable": {
+          "hits": 27,
+          "total": 35,
+          "pct": 77.14
+        },
+        "file_path": {
+          "hits": 22,
+          "total": 51,
+          "pct": 43.14
+        },
+        "ip_address": {
+          "hits": 19,
+          "total": 25,
+          "pct": 76.0
+        },
+        "measurement": {
+          "hits": 59,
+          "total": 61,
+          "pct": 96.72
+        },
+        "percentage": {
+          "hits": 48,
+          "total": 50,
+          "pct": 96.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 30,
+          "total": 30,
+          "pct": 100.0
+        },
+        "phone_number": {
+          "hits": 58,
+          "total": 60,
+          "pct": 96.67
+        },
+        "plain_number": {
+          "hits": 64,
+          "total": 65,
+          "pct": 98.46
+        },
+        "port_number": {
+          "hits": 27,
+          "total": 30,
+          "pct": 90.0
+        },
+        "postal_address": {
+          "hits": 20,
+          "total": 40,
+          "pct": 50.0
+        },
+        "product_code": {
+          "hits": 83,
+          "total": 90,
+          "pct": 92.22
+        },
+        "reference_id": {
+          "hits": 141,
+          "total": 150,
+          "pct": 94.0
+        },
+        "spelled_sequence": {
+          "hits": 90,
+          "total": 97,
+          "pct": 92.78
+        },
+        "time": {
+          "hits": 36,
+          "total": 60,
+          "pct": 60.0
+        },
+        "url": {
+          "hits": 3,
+          "total": 62,
+          "pct": 4.84
+        },
+        "version": {
+          "hits": 27,
+          "total": 30,
+          "pct": 90.0
+        }
+      }
+    },
+    "sonojot-ultra-en-v1 + CTC-Rescore (Beam-4)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 7.32,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 40186,
+        "S": 1466,
+        "D": 698,
+        "I": 929
+      },
+      "ctem_pct": 82.19,
+      "ctem_hits": 1218,
+      "tsr_pct": 43.33,
+      "tsr_hits": 130,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 61,
+          "total": 65,
+          "pct": 93.85
+        },
+        "acronym_or_initialism": {
+          "hits": 81,
+          "total": 85,
+          "pct": 95.29
+        },
+        "cli_flag": {
+          "hits": 39,
+          "total": 44,
+          "pct": 88.64
+        },
+        "code_symbol": {
+          "hits": 30,
+          "total": 35,
+          "pct": 85.71
+        },
+        "command": {
+          "hits": 18,
+          "total": 50,
+          "pct": 36.0
+        },
+        "currency_amount": {
+          "hits": 71,
+          "total": 75,
+          "pct": 94.67
+        },
+        "date": {
+          "hits": 89,
+          "total": 89,
+          "pct": 100.0
+        },
+        "domain_term": {
+          "hits": 20,
+          "total": 20,
+          "pct": 100.0
+        },
+        "email_address": {
+          "hits": 19,
+          "total": 65,
+          "pct": 29.23
+        },
+        "environment_variable": {
+          "hits": 32,
+          "total": 35,
+          "pct": 91.43
+        },
+        "file_path": {
+          "hits": 24,
+          "total": 51,
+          "pct": 47.06
+        },
+        "ip_address": {
+          "hits": 20,
+          "total": 25,
+          "pct": 80.0
+        },
+        "measurement": {
+          "hits": 59,
+          "total": 61,
+          "pct": 96.72
+        },
+        "percentage": {
+          "hits": 48,
+          "total": 50,
+          "pct": 96.0
+        },
+        "person_or_team_name": {
+          "hits": 17,
+          "total": 18,
+          "pct": 94.44
+        },
+        "phone_extension": {
+          "hits": 30,
+          "total": 30,
+          "pct": 100.0
+        },
+        "phone_number": {
+          "hits": 58,
+          "total": 60,
+          "pct": 96.67
+        },
+        "plain_number": {
+          "hits": 64,
+          "total": 65,
+          "pct": 98.46
+        },
+        "port_number": {
+          "hits": 27,
+          "total": 30,
+          "pct": 90.0
+        },
+        "postal_address": {
+          "hits": 22,
+          "total": 40,
+          "pct": 55.0
+        },
+        "product_code": {
+          "hits": 84,
+          "total": 90,
+          "pct": 93.33
+        },
+        "reference_id": {
+          "hits": 142,
+          "total": 150,
+          "pct": 94.67
+        },
+        "spelled_sequence": {
+          "hits": 93,
+          "total": 97,
+          "pct": 95.88
+        },
+        "time": {
+          "hits": 32,
+          "total": 60,
+          "pct": 53.33
+        },
+        "url": {
+          "hits": 11,
+          "total": 62,
+          "pct": 17.74
+        },
+        "version": {
+          "hits": 27,
+          "total": 30,
+          "pct": 90.0
+        }
+      }
+    },
+    "CohereLabs/cohere-transcribe-03-2026 (2B BF16)": {
+      "n_clips": 300,
+      "n_entities": 1482,
+      "wer_pct": 7.12,
+      "wer_details": {
+        "ref_words": 42242,
+        "hyp_words": 36633,
+        "S": 1476,
+        "D": 733,
+        "I": 797
+      },
+      "ctem_pct": 79.22,
+      "ctem_hits": 1174,
+      "tsr_pct": 35.33,
+      "tsr_hits": 106,
+      "by_type": {
+        "account_or_record_number": {
+          "hits": 58,
+          "total": 65,
+          "pct": 89.23
+        },
+        "acronym_or_initialism": {
+          "hits": 81,
+          "total": 85,
+          "pct": 95.29
+        },
+        "cli_flag": {
+          "hits": 37,
+          "total": 44,
+          "pct": 84.09
+        },
+        "code_symbol": {
+          "hits": 31,
+          "total": 35,
+          "pct": 88.57
+        },
+        "command": {
+          "hits": 13,
+          "total": 50,
+          "pct": 26.0
+        },
+        "currency_amount": {
+          "hits": 71,
+          "total": 75,
+          "pct": 94.67
+        },
+        "date": {
+          "hits": 88,
+          "total": 89,
+          "pct": 98.88
+        },
+        "domain_term": {
+          "hits": 19,
+          "total": 20,
+          "pct": 95.0
+        },
+        "email_address": {
+          "hits": 17,
+          "total": 65,
+          "pct": 26.15
+        },
+        "environment_variable": {
+          "hits": 31,
+          "total": 35,
+          "pct": 88.57
+        },
+        "file_path": {
+          "hits": 11,
+          "total": 51,
+          "pct": 21.57
+        },
+        "ip_address": {
+          "hits": 20,
+          "total": 25,
+          "pct": 80.0
+        },
+        "measurement": {
+          "hits": 57,
+          "total": 61,
+          "pct": 93.44
+        },
+        "percentage": {
+          "hits": 49,
+          "total": 50,
+          "pct": 98.0
+        },
+        "person_or_team_name": {
+          "hits": 18,
+          "total": 18,
+          "pct": 100.0
+        },
+        "phone_extension": {
+          "hits": 30,
+          "total": 30,
+          "pct": 100.0
+        },
+        "phone_number": {
+          "hits": 56,
+          "total": 60,
+          "pct": 93.33
+        },
+        "plain_number": {
+          "hits": 64,
+          "total": 65,
+          "pct": 98.46
+        },
+        "port_number": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        },
+        "postal_address": {
+          "hits": 24,
+          "total": 40,
+          "pct": 60.0
+        },
+        "product_code": {
+          "hits": 72,
+          "total": 90,
+          "pct": 80.0
+        },
+        "reference_id": {
+          "hits": 137,
+          "total": 150,
+          "pct": 91.33
+        },
+        "spelled_sequence": {
+          "hits": 89,
+          "total": 97,
+          "pct": 91.75
+        },
+        "time": {
+          "hits": 35,
+          "total": 60,
+          "pct": 58.33
+        },
+        "url": {
+          "hits": 14,
+          "total": 62,
+          "pct": 22.58
+        },
+        "version": {
+          "hits": 26,
+          "total": 30,
+          "pct": 86.67
+        }
+      }
+    }
+  },
+  "timings_s": {
+    "micro_s": 120.3,
+    "mobile_s": 32.9,
+    "desktop_s": 44.0,
+    "ultra_greedy_s": 175.1,
+    "ultra_beam4_s": 569.7,
+    "ultra_ctc_rescore_s": 141.6,
+    "cohere_2b_s": 72.4
+  },
+  "gpu_before": {
+    "device_used_mib_before": 663,
+    "foreign_compute_mib": 0
+  },
+  "vram_cap_gib": 7.0,
+  "vram_window": {
+    "samples": 762,
+    "device_peak_mib": 11654,
+    "device_mean_mib": 6189.4,
+    "compute_procs_peak_mib": 10970,
+    "device_samples_over_10500MB": 36
+  },
+  "elapsed_s": 1188.0,
+  "renderer_grammar_bugfix_comparison": {
+    "bugs_fixed_in_itn_renderer_p10": [
+      "parse_spoken_int + CARDINAL: digit-by-digit spoken sequences (e.g. 'four eight two one') were summed (15) instead of concatenated ('4821'), and adjacent independent numbers ('1 2026', 'eight thirty') were summed.",
+      "DATE: format_itn_span checked year lengths (3, 2) only, omitting 1-token numeric years ('October 1 2026' summed 1+2026 -> 'October 2027')."
+    ],
+    "pre_fix": {
+      "sonojot-micro-en-v1 (+FormatHead Mode A)": {
+        "wer_pct": 14.64,
+        "ctem_pct": 34.41,
+        "tsr_pct": 0.67
+      },
+      "sonojot-micro-en-v1 (+FormatHead Mode B)": {
+        "wer_pct": 14.64,
+        "ctem_pct": 35.29,
+        "tsr_pct": 0.67
+      },
+      "sonojot-mobile-en-v1 (+FormatHead Mode A)": {
+        "wer_pct": 14.21,
+        "ctem_pct": 39.88,
+        "tsr_pct": 1.67
+      },
+      "sonojot-mobile-en-v1 (+FormatHead Mode B)": {
+        "wer_pct": 14.21,
+        "ctem_pct": 39.88,
+        "tsr_pct": 1.33
+      },
+      "sonojot-desktop-en-v1 (+FormatHead Mode A)": {
+        "wer_pct": 9.97,
+        "ctem_pct": 52.77,
+        "tsr_pct": 6.33
+      },
+      "sonojot-desktop-en-v1 (+FormatHead Mode B)": {
+        "wer_pct": 9.97,
+        "ctem_pct": 52.29,
+        "tsr_pct": 5.33
+      }
+    },
+    "post_fix": {
+      "sonojot-micro-en-v1 (+FormatHead Mode A)": {
+        "wer_pct": 13.95,
+        "ctem_pct": 50.74,
+        "tsr_pct": 5.67
+      },
+      "sonojot-micro-en-v1 (+FormatHead Mode B)": {
+        "wer_pct": 13.95,
+        "ctem_pct": 51.89,
+        "tsr_pct": 6.0
+      },
+      "sonojot-mobile-en-v1 (+FormatHead Mode A)": {
+        "wer_pct": 13.92,
+        "ctem_pct": 48.18,
+        "tsr_pct": 4.0
+      },
+      "sonojot-mobile-en-v1 (+FormatHead Mode B)": {
+        "wer_pct": 13.92,
+        "ctem_pct": 48.11,
+        "tsr_pct": 3.67
+      },
+      "sonojot-desktop-en-v1 (+FormatHead Mode A)": {
+        "wer_pct": 9.56,
+        "ctem_pct": 60.66,
+        "tsr_pct": 10.0
+      },
+      "sonojot-desktop-en-v1 (+FormatHead Mode B)": {
+        "wer_pct": 9.56,
+        "ctem_pct": 59.92,
+        "tsr_pct": 9.0
+      }
+    }
+  }
+}

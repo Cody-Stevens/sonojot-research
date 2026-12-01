@@ -1,0 +1,3469 @@
+{
+  "benchmark": "SonoJot-FormatBench-v1 (Phase 10 Clean-Room Multi-Tier Format Head v1)",
+  "strictly_public": true,
+  "datasets": [
+    "fleurs_en_us",
+    "earnings22",
+    "vp_test",
+    "clean_room_itn_763"
+  ],
+  "format_head_sizes_mb": {
+    "desktop": 6.251,
+    "mobile": 6.251,
+    "micro": 6.12
+  },
+  "ryzen_4t_cpu_bench": {
+    "loadavg_start": [
+      0.14,
+      0.13,
+      0.17
+    ],
+    "threads": 4,
+    "warmup": 8,
+    "runs": 40,
+    "tiers": {
+      "desktop": {
+        "tier": "desktop",
+        "onnx_mb": 6.251,
+        "ort_version": "1.32.0",
+        "load_ms": 31.1,
+        "latency_4t_cpu": {
+          "20w": {
+            "median_ms": 0.498,
+            "mean_ms": 0.506,
+            "p90_ms": 0.536,
+            "min_ms": 0.49
+          },
+          "60w": {
+            "median_ms": 0.972,
+            "mean_ms": 0.986,
+            "p90_ms": 1.037,
+            "min_ms": 0.963
+          },
+          "120w": {
+            "median_ms": 1.717,
+            "mean_ms": 1.734,
+            "p90_ms": 1.791,
+            "min_ms": 1.706
+          }
+        },
+        "under_1ms_20w": true,
+        "mem_before_load": {
+          "vm_rss_mb": 52.58,
+          "vm_hwm_mb": 52.58,
+          "ru_maxrss_mb": 51.88
+        },
+        "mem_after_load": {
+          "vm_rss_mb": 75.27,
+          "vm_hwm_mb": 75.27,
+          "ru_maxrss_mb": 74.45
+        },
+        "mem_after_runs": {
+          "vm_rss_mb": 82.65,
+          "vm_hwm_mb": 82.65,
+          "ru_maxrss_mb": 81.65
+        },
+        "load_rss_delta_mb": 22.69,
+        "peak_rss_delta_mb": 30.07
+      },
+      "mobile": {
+        "tier": "mobile",
+        "onnx_mb": 6.251,
+        "ort_version": "1.32.0",
+        "load_ms": 44.06,
+        "latency_4t_cpu": {
+          "20w": {
+            "median_ms": 0.499,
+            "mean_ms": 0.5,
+            "p90_ms": 0.505,
+            "min_ms": 0.491
+          },
+          "60w": {
+            "median_ms": 0.974,
+            "mean_ms": 0.982,
+            "p90_ms": 1.012,
+            "min_ms": 0.967
+          },
+          "120w": {
+            "median_ms": 1.72,
+            "mean_ms": 1.73,
+            "p90_ms": 1.765,
+            "min_ms": 1.702
+          }
+        },
+        "under_1ms_20w": true,
+        "mem_before_load": {
+          "vm_rss_mb": 52.86,
+          "vm_hwm_mb": 52.86,
+          "ru_maxrss_mb": 51.99
+        },
+        "mem_after_load": {
+          "vm_rss_mb": 75.91,
+          "vm_hwm_mb": 75.91,
+          "ru_maxrss_mb": 74.96
+        },
+        "mem_after_runs": {
+          "vm_rss_mb": 82.77,
+          "vm_hwm_mb": 82.77,
+          "ru_maxrss_mb": 81.04
+        },
+        "load_rss_delta_mb": 23.05,
+        "peak_rss_delta_mb": 29.91
+      },
+      "micro": {
+        "tier": "micro",
+        "onnx_mb": 6.12,
+        "ort_version": "1.32.0",
+        "load_ms": 45.7,
+        "latency_4t_cpu": {
+          "20w": {
+            "median_ms": 0.491,
+            "mean_ms": 0.496,
+            "p90_ms": 0.5,
+            "min_ms": 0.485
+          },
+          "60w": {
+            "median_ms": 0.972,
+            "mean_ms": 0.977,
+            "p90_ms": 0.996,
+            "min_ms": 0.959
+          },
+          "120w": {
+            "median_ms": 1.706,
+            "mean_ms": 1.713,
+            "p90_ms": 1.74,
+            "min_ms": 1.696
+          }
+        },
+        "under_1ms_20w": true,
+        "mem_before_load": {
+          "vm_rss_mb": 52.75,
+          "vm_hwm_mb": 52.75,
+          "ru_maxrss_mb": 52.11
+        },
+        "mem_after_load": {
+          "vm_rss_mb": 75.53,
+          "vm_hwm_mb": 75.53,
+          "ru_maxrss_mb": 74.61
+        },
+        "mem_after_runs": {
+          "vm_rss_mb": 81.89,
+          "vm_hwm_mb": 81.89,
+          "ru_maxrss_mb": 80.7
+        },
+        "load_rss_delta_mb": 22.78,
+        "peak_rss_delta_mb": 29.14
+      }
+    },
+    "all_under_1ms_20w": true
+  },
+  "itn_763_verification": {
+    "desktop_mode_a": {
+      "hits": 763,
+      "total": 763,
+      "pct": 100.0,
+      "by_type": {
+        "CARDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DECIMAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MONEY": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "PERCENT": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MAGNITUDE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "YEAR": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DATE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "TIME": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "ORDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MEASURE": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "VERSION": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "MODEL": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "AMP": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        }
+      }
+    },
+    "desktop_mode_b": {
+      "hits": 763,
+      "total": 763,
+      "pct": 100.0,
+      "by_type": {
+        "CARDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DECIMAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MONEY": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "PERCENT": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MAGNITUDE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "YEAR": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DATE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "TIME": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "ORDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MEASURE": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "VERSION": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "MODEL": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "AMP": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        }
+      }
+    },
+    "mobile_mode_a": {
+      "hits": 763,
+      "total": 763,
+      "pct": 100.0,
+      "by_type": {
+        "CARDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DECIMAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MONEY": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "PERCENT": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MAGNITUDE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "YEAR": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DATE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "TIME": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "ORDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MEASURE": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "VERSION": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "MODEL": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "AMP": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        }
+      }
+    },
+    "mobile_mode_b": {
+      "hits": 763,
+      "total": 763,
+      "pct": 100.0,
+      "by_type": {
+        "CARDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DECIMAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MONEY": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "PERCENT": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MAGNITUDE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "YEAR": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DATE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "TIME": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "ORDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MEASURE": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "VERSION": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "MODEL": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "AMP": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        }
+      }
+    },
+    "micro_mode_a": {
+      "hits": 763,
+      "total": 763,
+      "pct": 100.0,
+      "by_type": {
+        "CARDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DECIMAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MONEY": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "PERCENT": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MAGNITUDE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "YEAR": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DATE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "TIME": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "ORDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MEASURE": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "VERSION": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "MODEL": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "AMP": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        }
+      }
+    },
+    "micro_mode_b": {
+      "hits": 763,
+      "total": 763,
+      "pct": 100.0,
+      "by_type": {
+        "CARDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DECIMAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MONEY": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "PERCENT": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MAGNITUDE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "YEAR": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "DATE": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "TIME": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "ORDINAL": {
+          "hits": 59,
+          "total": 59,
+          "rate": 1.0
+        },
+        "MEASURE": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "VERSION": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "MODEL": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        },
+        "AMP": {
+          "hits": 58,
+          "total": 58,
+          "rate": 1.0
+        }
+      }
+    }
+  },
+  "formatbench_v1_zero_shot": {
+    "micro_raw": {
+      "summary": {
+        "pc_wer_fe_macro": 20.953,
+        "pc_wer_3set_macro": 21.032,
+        "openasr_wer_fe_macro": 9.7,
+        "openasr_wer_3set_macro": 8.728,
+        "sent_f1_fe": 0.9165,
+        "sent_f1_3set": 0.9228,
+        "comma_f1_fe": 0.5712,
+        "question_f1_fe": 0.7294,
+        "question_f1_3set": 0.7607,
+        "case_f1_fe": 0.8976,
+        "itn_real_fe_pct": 0.0,
+        "itn_real_fe_hits": 0,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.0,
+        "raw_ref_del_per_1k_fe": 22.5
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 15.594,
+          "openasr_wer": 7.837,
+          "format_penalty_pp": 7.757,
+          "sent_f1": {
+            "f1": 0.9599,
+            "p": 0.9769,
+            "r": 0.9435,
+            "tp": 635,
+            "fp": 15,
+            "fn": 38
+          },
+          "comma_f1": {
+            "f1": 0.7148,
+            "p": 0.6933,
+            "r": 0.7377,
+            "tp": 495,
+            "fp": 219,
+            "fn": 176
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8946,
+            "p": 0.9156,
+            "r": 0.8746,
+            "tp": 1346,
+            "fp": 124,
+            "fn": 193
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 163,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 8.1
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 26.313,
+          "openasr_wer": 11.563,
+          "format_penalty_pp": 14.75,
+          "sent_f1": {
+            "f1": 0.9029,
+            "p": 0.8963,
+            "r": 0.9096,
+            "tp": 1902,
+            "fp": 220,
+            "fn": 189
+          },
+          "comma_f1": {
+            "f1": 0.5374,
+            "p": 0.7613,
+            "r": 0.4152,
+            "tp": 1582,
+            "fp": 496,
+            "fn": 2228
+          },
+          "question_f1": {
+            "f1": 0.7251,
+            "p": 0.7913,
+            "r": 0.6691,
+            "tp": 91,
+            "fp": 24,
+            "fn": 45
+          },
+          "case_f1": {
+            "f1": 0.8988,
+            "p": 0.8669,
+            "r": 0.9332,
+            "tp": 3212,
+            "fp": 493,
+            "fn": 230
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 890,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 36.91
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 21.189,
+          "openasr_wer": 6.783,
+          "format_penalty_pp": 14.406,
+          "sent_f1": {
+            "f1": 0.932,
+            "p": 0.9188,
+            "r": 0.9457,
+            "tp": 1742,
+            "fp": 154,
+            "fn": 100
+          },
+          "comma_f1": {
+            "f1": 0.0023,
+            "p": 0.0012,
+            "r": 0.0357,
+            "tp": 2,
+            "fp": 1695,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8169,
+            "p": 0.8286,
+            "r": 0.8056,
+            "tp": 58,
+            "fp": 12,
+            "fn": 14
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4534,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 17.83
+        }
+      }
+    },
+    "micro_mode_a_audio": {
+      "summary": {
+        "pc_wer_fe_macro": 19.697,
+        "pc_wer_3set_macro": 21.067,
+        "openasr_wer_fe_macro": 9.813,
+        "openasr_wer_3set_macro": 8.827,
+        "sent_f1_fe": 0.9041,
+        "sent_f1_3set": 0.9122,
+        "comma_f1_fe": 0.6152,
+        "question_f1_fe": 0.6603,
+        "question_f1_3set": 0.7006,
+        "case_f1_fe": 0.8586,
+        "itn_real_fe_pct": 55.37,
+        "itn_real_fe_hits": 583,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.42,
+        "raw_ref_del_per_1k_fe": 22.77
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 14.319,
+          "openasr_wer": 7.985,
+          "format_penalty_pp": 6.334,
+          "sent_f1": {
+            "f1": 0.965,
+            "p": 0.9538,
+            "r": 0.9764,
+            "tp": 661,
+            "fp": 32,
+            "fn": 16
+          },
+          "comma_f1": {
+            "f1": 0.7195,
+            "p": 0.6495,
+            "r": 0.8064,
+            "tp": 554,
+            "fp": 299,
+            "fn": 133
+          },
+          "question_f1": {
+            "f1": 0.8,
+            "p": 0.6667,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.897,
+            "p": 0.893,
+            "r": 0.9011,
+            "tp": 1385,
+            "fp": 166,
+            "fn": 152
+          },
+          "itn_real": {
+            "hits": 100,
+            "total": 163,
+            "pct": 61.35
+          },
+          "wrong_del_fmt_per_1k": 0.41,
+          "wrong_del_fmt_count": 6,
+          "raw_ref_del_per_1k": 8.38
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 25.074,
+          "openasr_wer": 11.641,
+          "format_penalty_pp": 13.433,
+          "sent_f1": {
+            "f1": 0.8862,
+            "p": 0.8236,
+            "r": 0.9591,
+            "tp": 2063,
+            "fp": 442,
+            "fn": 88
+          },
+          "comma_f1": {
+            "f1": 0.5915,
+            "p": 0.671,
+            "r": 0.5289,
+            "tp": 2007,
+            "fp": 984,
+            "fn": 1788
+          },
+          "question_f1": {
+            "f1": 0.658,
+            "p": 0.6012,
+            "r": 0.7266,
+            "tp": 101,
+            "fp": 67,
+            "fn": 38
+          },
+          "case_f1": {
+            "f1": 0.8431,
+            "p": 0.7615,
+            "r": 0.9442,
+            "tp": 3231,
+            "fp": 1012,
+            "fn": 191
+          },
+          "itn_real": {
+            "hits": 483,
+            "total": 890,
+            "pct": 54.27
+          },
+          "wrong_del_fmt_per_1k": 0.43,
+          "wrong_del_fmt_count": 21,
+          "raw_ref_del_per_1k": 37.16
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 23.807,
+          "openasr_wer": 6.856,
+          "format_penalty_pp": 16.951,
+          "sent_f1": {
+            "f1": 0.9248,
+            "p": 0.8845,
+            "r": 0.969,
+            "tp": 1784,
+            "fp": 233,
+            "fn": 57
+          },
+          "comma_f1": {
+            "f1": 0.0017,
+            "p": 0.0009,
+            "r": 0.0357,
+            "tp": 2,
+            "fp": 2335,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.7799,
+            "p": 0.7126,
+            "r": 0.8611,
+            "tp": 62,
+            "fp": 25,
+            "fn": 10
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4738,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.05,
+          "wrong_del_fmt_count": 2,
+          "raw_ref_del_per_1k": 17.88
+        }
+      }
+    },
+    "micro_mode_b_audio": {
+      "summary": {
+        "pc_wer_fe_macro": 18.989,
+        "pc_wer_3set_macro": 20.031,
+        "openasr_wer_fe_macro": 9.813,
+        "openasr_wer_3set_macro": 8.827,
+        "sent_f1_fe": 0.9195,
+        "sent_f1_3set": 0.9257,
+        "comma_f1_fe": 0.5793,
+        "question_f1_fe": 0.7356,
+        "question_f1_3set": 0.7643,
+        "case_f1_fe": 0.9022,
+        "itn_real_fe_pct": 55.37,
+        "itn_real_fe_hits": 583,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.42,
+        "raw_ref_del_per_1k_fe": 22.77
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 14.005,
+          "openasr_wer": 7.985,
+          "format_penalty_pp": 6.02,
+          "sent_f1": {
+            "f1": 0.961,
+            "p": 0.9771,
+            "r": 0.9453,
+            "tp": 640,
+            "fp": 15,
+            "fn": 37
+          },
+          "comma_f1": {
+            "f1": 0.7129,
+            "p": 0.6933,
+            "r": 0.7336,
+            "tp": 504,
+            "fp": 223,
+            "fn": 183
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8982,
+            "p": 0.9161,
+            "r": 0.8809,
+            "tp": 1354,
+            "fp": 124,
+            "fn": 183
+          },
+          "itn_real": {
+            "hits": 100,
+            "total": 163,
+            "pct": 61.35
+          },
+          "wrong_del_fmt_per_1k": 0.41,
+          "wrong_del_fmt_count": 6,
+          "raw_ref_del_per_1k": 8.38
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 23.974,
+          "openasr_wer": 11.641,
+          "format_penalty_pp": 12.333,
+          "sent_f1": {
+            "f1": 0.9068,
+            "p": 0.8979,
+            "r": 0.9159,
+            "tp": 1970,
+            "fp": 224,
+            "fn": 181
+          },
+          "comma_f1": {
+            "f1": 0.5474,
+            "p": 0.7617,
+            "r": 0.4271,
+            "tp": 1621,
+            "fp": 507,
+            "fn": 2174
+          },
+          "question_f1": {
+            "f1": 0.7315,
+            "p": 0.7966,
+            "r": 0.6763,
+            "tp": 94,
+            "fp": 24,
+            "fn": 45
+          },
+          "case_f1": {
+            "f1": 0.9039,
+            "p": 0.8582,
+            "r": 0.9547,
+            "tp": 3267,
+            "fp": 540,
+            "fn": 155
+          },
+          "itn_real": {
+            "hits": 483,
+            "total": 890,
+            "pct": 54.27
+          },
+          "wrong_del_fmt_per_1k": 0.43,
+          "wrong_del_fmt_count": 21,
+          "raw_ref_del_per_1k": 37.16
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.114,
+          "openasr_wer": 6.856,
+          "format_penalty_pp": 15.258,
+          "sent_f1": {
+            "f1": 0.9351,
+            "p": 0.9241,
+            "r": 0.9462,
+            "tp": 1742,
+            "fp": 143,
+            "fn": 99
+          },
+          "comma_f1": {
+            "f1": 0.0023,
+            "p": 0.0012,
+            "r": 0.0357,
+            "tp": 2,
+            "fp": 1672,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8169,
+            "p": 0.8286,
+            "r": 0.8056,
+            "tp": 58,
+            "fp": 12,
+            "fn": 14
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4613,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.05,
+          "wrong_del_fmt_count": 2,
+          "raw_ref_del_per_1k": 17.88
+        }
+      }
+    },
+    "micro_mode_a_text_only": {
+      "summary": {
+        "pc_wer_fe_macro": 19.771,
+        "pc_wer_3set_macro": 20.847,
+        "openasr_wer_fe_macro": 9.815,
+        "openasr_wer_3set_macro": 8.832,
+        "sent_f1_fe": 0.9037,
+        "sent_f1_3set": 0.9144,
+        "comma_f1_fe": 0.6112,
+        "question_f1_fe": 0.6038,
+        "question_f1_3set": 0.6737,
+        "case_f1_fe": 0.852,
+        "itn_real_fe_pct": 54.32,
+        "itn_real_fe_hits": 572,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.39,
+        "raw_ref_del_per_1k_fe": 22.76
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 14.437,
+          "openasr_wer": 7.985,
+          "format_penalty_pp": 6.452,
+          "sent_f1": {
+            "f1": 0.9556,
+            "p": 0.9584,
+            "r": 0.9527,
+            "tp": 645,
+            "fp": 28,
+            "fn": 32
+          },
+          "comma_f1": {
+            "f1": 0.7135,
+            "p": 0.6658,
+            "r": 0.7686,
+            "tp": 528,
+            "fp": 265,
+            "fn": 159
+          },
+          "question_f1": {
+            "f1": 0.6667,
+            "p": 0.5,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8876,
+            "p": 0.8876,
+            "r": 0.8876,
+            "tp": 1366,
+            "fp": 173,
+            "fn": 173
+          },
+          "itn_real": {
+            "hits": 98,
+            "total": 163,
+            "pct": 60.12
+          },
+          "wrong_del_fmt_per_1k": 0.41,
+          "wrong_del_fmt_count": 6,
+          "raw_ref_del_per_1k": 8.38
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 25.106,
+          "openasr_wer": 11.645,
+          "format_penalty_pp": 13.461,
+          "sent_f1": {
+            "f1": 0.8884,
+            "p": 0.8382,
+            "r": 0.9451,
+            "tp": 2030,
+            "fp": 392,
+            "fn": 118
+          },
+          "comma_f1": {
+            "f1": 0.5885,
+            "p": 0.6996,
+            "r": 0.5079,
+            "tp": 1963,
+            "fp": 843,
+            "fn": 1902
+          },
+          "question_f1": {
+            "f1": 0.6026,
+            "p": 0.5434,
+            "r": 0.6763,
+            "tp": 94,
+            "fp": 79,
+            "fn": 45
+          },
+          "case_f1": {
+            "f1": 0.838,
+            "p": 0.7458,
+            "r": 0.9564,
+            "tp": 3291,
+            "fp": 1122,
+            "fn": 150
+          },
+          "itn_real": {
+            "hits": 474,
+            "total": 890,
+            "pct": 53.26
+          },
+          "wrong_del_fmt_per_1k": 0.37,
+          "wrong_del_fmt_count": 18,
+          "raw_ref_del_per_1k": 37.14
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.999,
+          "openasr_wer": 6.865,
+          "format_penalty_pp": 16.134,
+          "sent_f1": {
+            "f1": 0.9312,
+            "p": 0.9077,
+            "r": 0.956,
+            "tp": 1760,
+            "fp": 179,
+            "fn": 81
+          },
+          "comma_f1": {
+            "f1": 0.002,
+            "p": 0.001,
+            "r": 0.0357,
+            "tp": 2,
+            "fp": 1960,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8182,
+            "p": 0.7683,
+            "r": 0.875,
+            "tp": 63,
+            "fp": 19,
+            "fn": 9
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4742,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.05,
+          "wrong_del_fmt_count": 2,
+          "raw_ref_del_per_1k": 17.88
+        }
+      }
+    },
+    "micro_mode_b_text_only": {
+      "summary": {
+        "pc_wer_fe_macro": 19.02,
+        "pc_wer_3set_macro": 20.054,
+        "openasr_wer_fe_macro": 9.815,
+        "openasr_wer_3set_macro": 8.832,
+        "sent_f1_fe": 0.9192,
+        "sent_f1_3set": 0.9255,
+        "comma_f1_fe": 0.5732,
+        "question_f1_fe": 0.7308,
+        "question_f1_3set": 0.7612,
+        "case_f1_fe": 0.9024,
+        "itn_real_fe_pct": 54.32,
+        "itn_real_fe_hits": 572,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.39,
+        "raw_ref_del_per_1k_fe": 22.76
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 13.998,
+          "openasr_wer": 7.985,
+          "format_penalty_pp": 6.013,
+          "sent_f1": {
+            "f1": 0.961,
+            "p": 0.9771,
+            "r": 0.9453,
+            "tp": 640,
+            "fp": 15,
+            "fn": 37
+          },
+          "comma_f1": {
+            "f1": 0.7129,
+            "p": 0.6933,
+            "r": 0.7336,
+            "tp": 504,
+            "fp": 223,
+            "fn": 183
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8983,
+            "p": 0.9162,
+            "r": 0.8811,
+            "tp": 1356,
+            "fp": 124,
+            "fn": 183
+          },
+          "itn_real": {
+            "hits": 98,
+            "total": 163,
+            "pct": 60.12
+          },
+          "wrong_del_fmt_per_1k": 0.41,
+          "wrong_del_fmt_count": 6,
+          "raw_ref_del_per_1k": 8.38
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 24.042,
+          "openasr_wer": 11.645,
+          "format_penalty_pp": 12.397,
+          "sent_f1": {
+            "f1": 0.9064,
+            "p": 0.8977,
+            "r": 0.9153,
+            "tp": 1966,
+            "fp": 224,
+            "fn": 182
+          },
+          "comma_f1": {
+            "f1": 0.5402,
+            "p": 0.7614,
+            "r": 0.4186,
+            "tp": 1618,
+            "fp": 507,
+            "fn": 2247
+          },
+          "question_f1": {
+            "f1": 0.7266,
+            "p": 0.7949,
+            "r": 0.6691,
+            "tp": 93,
+            "fp": 24,
+            "fn": 46
+          },
+          "case_f1": {
+            "f1": 0.9041,
+            "p": 0.8586,
+            "r": 0.9547,
+            "tp": 3285,
+            "fp": 541,
+            "fn": 156
+          },
+          "itn_real": {
+            "hits": 474,
+            "total": 890,
+            "pct": 53.26
+          },
+          "wrong_del_fmt_per_1k": 0.37,
+          "wrong_del_fmt_count": 18,
+          "raw_ref_del_per_1k": 37.14
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.121,
+          "openasr_wer": 6.865,
+          "format_penalty_pp": 15.256,
+          "sent_f1": {
+            "f1": 0.9351,
+            "p": 0.9241,
+            "r": 0.9462,
+            "tp": 1742,
+            "fp": 143,
+            "fn": 99
+          },
+          "comma_f1": {
+            "f1": 0.0023,
+            "p": 0.0012,
+            "r": 0.0357,
+            "tp": 2,
+            "fp": 1671,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8169,
+            "p": 0.8286,
+            "r": 0.8056,
+            "tp": 58,
+            "fp": 12,
+            "fn": 14
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4613,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.05,
+          "wrong_del_fmt_count": 2,
+          "raw_ref_del_per_1k": 17.88
+        }
+      }
+    },
+    "mobile_greedy_raw": {
+      "summary": {
+        "pc_wer_fe_macro": 19.515,
+        "pc_wer_3set_macro": 20.547,
+        "openasr_wer_fe_macro": 10.601,
+        "openasr_wer_3set_macro": 9.685,
+        "sent_f1_fe": 0.9252,
+        "sent_f1_3set": 0.9281,
+        "comma_f1_fe": 0.6669,
+        "question_f1_fe": 0.6119,
+        "question_f1_3set": 0.6703,
+        "case_f1_fe": 0.8749,
+        "itn_real_fe_pct": 60.87,
+        "itn_real_fe_hits": 641,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.0,
+        "raw_ref_del_per_1k_fe": 19.71
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 16.283,
+          "openasr_wer": 10.027,
+          "format_penalty_pp": 6.256,
+          "sent_f1": {
+            "f1": 0.9568,
+            "p": 0.9648,
+            "r": 0.9489,
+            "tp": 631,
+            "fp": 23,
+            "fn": 34
+          },
+          "comma_f1": {
+            "f1": 0.7057,
+            "p": 0.6795,
+            "r": 0.734,
+            "tp": 494,
+            "fp": 233,
+            "fn": 179
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8615,
+            "p": 0.8939,
+            "r": 0.8313,
+            "tp": 1222,
+            "fp": 145,
+            "fn": 248
+          },
+          "itn_real": {
+            "hits": 44,
+            "total": 163,
+            "pct": 26.99
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 8.94
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 22.747,
+          "openasr_wer": 11.176,
+          "format_penalty_pp": 11.571,
+          "sent_f1": {
+            "f1": 0.9161,
+            "p": 0.8772,
+            "r": 0.9585,
+            "tp": 2101,
+            "fp": 294,
+            "fn": 91
+          },
+          "comma_f1": {
+            "f1": 0.6605,
+            "p": 0.775,
+            "r": 0.5755,
+            "tp": 2828,
+            "fp": 821,
+            "fn": 2086
+          },
+          "question_f1": {
+            "f1": 0.6047,
+            "p": 0.7927,
+            "r": 0.4887,
+            "tp": 65,
+            "fp": 17,
+            "fn": 68
+          },
+          "case_f1": {
+            "f1": 0.8802,
+            "p": 0.9215,
+            "r": 0.8424,
+            "tp": 3169,
+            "fp": 270,
+            "fn": 593
+          },
+          "itn_real": {
+            "hits": 597,
+            "total": 890,
+            "pct": 67.08
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 30.48
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.61,
+          "openasr_wer": 7.853,
+          "format_penalty_pp": 14.757,
+          "sent_f1": {
+            "f1": 0.9326,
+            "p": 0.8971,
+            "r": 0.9711,
+            "tp": 1778,
+            "fp": 204,
+            "fn": 53
+          },
+          "comma_f1": {
+            "f1": 0.0031,
+            "p": 0.0016,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 1900,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.7586,
+            "p": 0.7857,
+            "r": 0.7333,
+            "tp": 55,
+            "fp": 15,
+            "fn": 20
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4025,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 19.22
+        }
+      }
+    },
+    "mobile_kenlm_raw": {
+      "summary": {
+        "pc_wer_fe_macro": 19.277,
+        "pc_wer_3set_macro": 20.363,
+        "openasr_wer_fe_macro": 10.115,
+        "openasr_wer_3set_macro": 9.183,
+        "sent_f1_fe": 0.9225,
+        "sent_f1_3set": 0.9261,
+        "comma_f1_fe": 0.6899,
+        "question_f1_fe": 0.6036,
+        "question_f1_3set": 0.663,
+        "case_f1_fe": 0.8739,
+        "itn_real_fe_pct": 61.82,
+        "itn_real_fe_hits": 651,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.0,
+        "raw_ref_del_per_1k_fe": 18.02
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 16.13,
+          "openasr_wer": 9.506,
+          "format_penalty_pp": 6.624,
+          "sent_f1": {
+            "f1": 0.9569,
+            "p": 0.9635,
+            "r": 0.9505,
+            "tp": 633,
+            "fp": 24,
+            "fn": 33
+          },
+          "comma_f1": {
+            "f1": 0.7129,
+            "p": 0.6769,
+            "r": 0.753,
+            "tp": 509,
+            "fp": 243,
+            "fn": 167
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.861,
+            "p": 0.8958,
+            "r": 0.8288,
+            "tp": 1230,
+            "fp": 143,
+            "fn": 254
+          },
+          "itn_real": {
+            "hits": 50,
+            "total": 163,
+            "pct": 30.67
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 8.45
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 22.425,
+          "openasr_wer": 10.724,
+          "format_penalty_pp": 11.701,
+          "sent_f1": {
+            "f1": 0.9126,
+            "p": 0.8748,
+            "r": 0.9538,
+            "tp": 2104,
+            "fp": 301,
+            "fn": 102
+          },
+          "comma_f1": {
+            "f1": 0.6862,
+            "p": 0.7686,
+            "r": 0.6197,
+            "tp": 3050,
+            "fp": 918,
+            "fn": 1872
+          },
+          "question_f1": {
+            "f1": 0.5963,
+            "p": 0.7927,
+            "r": 0.4779,
+            "tp": 65,
+            "fp": 17,
+            "fn": 71
+          },
+          "case_f1": {
+            "f1": 0.879,
+            "p": 0.9203,
+            "r": 0.8412,
+            "tp": 3188,
+            "fp": 276,
+            "fn": 602
+          },
+          "itn_real": {
+            "hits": 601,
+            "total": 890,
+            "pct": 67.53
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 27.6
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.533,
+          "openasr_wer": 7.319,
+          "format_penalty_pp": 15.214,
+          "sent_f1": {
+            "f1": 0.9318,
+            "p": 0.8959,
+            "r": 0.9706,
+            "tp": 1782,
+            "fp": 207,
+            "fn": 54
+          },
+          "comma_f1": {
+            "f1": 0.0029,
+            "p": 0.0015,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2020,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.7534,
+            "p": 0.7857,
+            "r": 0.7237,
+            "tp": 55,
+            "fp": 15,
+            "fn": 21
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4066,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 15.8
+        }
+      }
+    },
+    "mobile_kenlm_mode_a_audio": {
+      "summary": {
+        "pc_wer_fe_macro": 20.429,
+        "pc_wer_3set_macro": 21.878,
+        "openasr_wer_fe_macro": 10.14,
+        "openasr_wer_3set_macro": 9.197,
+        "sent_f1_fe": 0.9047,
+        "sent_f1_3set": 0.9134,
+        "comma_f1_fe": 0.6792,
+        "question_f1_fe": 0.5824,
+        "question_f1_3set": 0.64,
+        "case_f1_fe": 0.7994,
+        "itn_real_fe_pct": 68.85,
+        "itn_real_fe_hits": 725,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.29,
+        "raw_ref_del_per_1k_fe": 18.23
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 16.29,
+          "openasr_wer": 9.618,
+          "format_penalty_pp": 6.672,
+          "sent_f1": {
+            "f1": 0.947,
+            "p": 0.9407,
+            "r": 0.9534,
+            "tp": 634,
+            "fp": 40,
+            "fn": 31
+          },
+          "comma_f1": {
+            "f1": 0.6988,
+            "p": 0.6129,
+            "r": 0.8127,
+            "tp": 551,
+            "fp": 348,
+            "fn": 127
+          },
+          "question_f1": {
+            "f1": 0.5714,
+            "p": 0.4,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 3,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.87,
+            "p": 0.8594,
+            "r": 0.8808,
+            "tp": 1308,
+            "fp": 214,
+            "fn": 177
+          },
+          "itn_real": {
+            "hits": 85,
+            "total": 163,
+            "pct": 52.15
+          },
+          "wrong_del_fmt_per_1k": 0.21,
+          "wrong_del_fmt_count": 3,
+          "raw_ref_del_per_1k": 8.59
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 24.569,
+          "openasr_wer": 10.662,
+          "format_penalty_pp": 13.907,
+          "sent_f1": {
+            "f1": 0.8929,
+            "p": 0.8271,
+            "r": 0.9701,
+            "tp": 2139,
+            "fp": 447,
+            "fn": 66
+          },
+          "comma_f1": {
+            "f1": 0.6758,
+            "p": 0.7299,
+            "r": 0.6293,
+            "tp": 3067,
+            "fp": 1135,
+            "fn": 1807
+          },
+          "question_f1": {
+            "f1": 0.5826,
+            "p": 0.4706,
+            "r": 0.7647,
+            "tp": 104,
+            "fp": 117,
+            "fn": 32
+          },
+          "case_f1": {
+            "f1": 0.7752,
+            "p": 0.681,
+            "r": 0.8997,
+            "tp": 3401,
+            "fp": 1593,
+            "fn": 379
+          },
+          "itn_real": {
+            "hits": 640,
+            "total": 890,
+            "pct": 71.91
+          },
+          "wrong_del_fmt_per_1k": 0.37,
+          "wrong_del_fmt_count": 18,
+          "raw_ref_del_per_1k": 27.88
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 24.775,
+          "openasr_wer": 7.31,
+          "format_penalty_pp": 17.465,
+          "sent_f1": {
+            "f1": 0.9274,
+            "p": 0.8935,
+            "r": 0.9641,
+            "tp": 1770,
+            "fp": 211,
+            "fn": 66
+          },
+          "comma_f1": {
+            "f1": 0.0041,
+            "p": 0.0021,
+            "r": 0.0877,
+            "tp": 5,
+            "fp": 2404,
+            "fn": 52
+          },
+          "question_f1": {
+            "f1": 0.7702,
+            "p": 0.7294,
+            "r": 0.8158,
+            "tp": 62,
+            "fp": 23,
+            "fn": 14
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4758,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 15.82
+        }
+      }
+    },
+    "mobile_kenlm_mode_b_audio": {
+      "summary": {
+        "pc_wer_fe_macro": 18.796,
+        "pc_wer_3set_macro": 20.307,
+        "openasr_wer_fe_macro": 10.14,
+        "openasr_wer_3set_macro": 9.197,
+        "sent_f1_fe": 0.9229,
+        "sent_f1_3set": 0.9264,
+        "comma_f1_fe": 0.6918,
+        "question_f1_fe": 0.6036,
+        "question_f1_3set": 0.663,
+        "case_f1_fe": 0.8838,
+        "itn_real_fe_pct": 68.85,
+        "itn_real_fe_hits": 725,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.29,
+        "raw_ref_del_per_1k_fe": 18.23
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 15.559,
+          "openasr_wer": 9.618,
+          "format_penalty_pp": 5.941,
+          "sent_f1": {
+            "f1": 0.9569,
+            "p": 0.9634,
+            "r": 0.9504,
+            "tp": 632,
+            "fp": 24,
+            "fn": 33
+          },
+          "comma_f1": {
+            "f1": 0.7132,
+            "p": 0.6768,
+            "r": 0.7537,
+            "tp": 511,
+            "fp": 244,
+            "fn": 167
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.874,
+            "p": 0.8943,
+            "r": 0.8545,
+            "tp": 1269,
+            "fp": 150,
+            "fn": 216
+          },
+          "itn_real": {
+            "hits": 85,
+            "total": 163,
+            "pct": 52.15
+          },
+          "wrong_del_fmt_per_1k": 0.21,
+          "wrong_del_fmt_count": 3,
+          "raw_ref_del_per_1k": 8.59
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 22.032,
+          "openasr_wer": 10.662,
+          "format_penalty_pp": 11.37,
+          "sent_f1": {
+            "f1": 0.9131,
+            "p": 0.8762,
+            "r": 0.9533,
+            "tp": 2102,
+            "fp": 297,
+            "fn": 103
+          },
+          "comma_f1": {
+            "f1": 0.6883,
+            "p": 0.7682,
+            "r": 0.6235,
+            "tp": 3039,
+            "fp": 917,
+            "fn": 1835
+          },
+          "question_f1": {
+            "f1": 0.5963,
+            "p": 0.7927,
+            "r": 0.4779,
+            "tp": 65,
+            "fp": 17,
+            "fn": 71
+          },
+          "case_f1": {
+            "f1": 0.8877,
+            "p": 0.8986,
+            "r": 0.877,
+            "tp": 3315,
+            "fp": 374,
+            "fn": 465
+          },
+          "itn_real": {
+            "hits": 640,
+            "total": 890,
+            "pct": 71.91
+          },
+          "wrong_del_fmt_per_1k": 0.37,
+          "wrong_del_fmt_count": 18,
+          "raw_ref_del_per_1k": 27.88
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 23.329,
+          "openasr_wer": 7.31,
+          "format_penalty_pp": 16.019,
+          "sent_f1": {
+            "f1": 0.9318,
+            "p": 0.8959,
+            "r": 0.9706,
+            "tp": 1782,
+            "fp": 207,
+            "fn": 54
+          },
+          "comma_f1": {
+            "f1": 0.0029,
+            "p": 0.0015,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2020,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.7534,
+            "p": 0.7857,
+            "r": 0.7237,
+            "tp": 55,
+            "fp": 15,
+            "fn": 21
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4424,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 15.82
+        }
+      }
+    },
+    "mobile_kenlm_mode_a_text_only": {
+      "summary": {
+        "pc_wer_fe_macro": 20.345,
+        "pc_wer_3set_macro": 21.622,
+        "openasr_wer_fe_macro": 10.149,
+        "openasr_wer_3set_macro": 9.207,
+        "sent_f1_fe": 0.8929,
+        "sent_f1_3set": 0.9051,
+        "comma_f1_fe": 0.6929,
+        "question_f1_fe": 0.515,
+        "question_f1_3set": 0.5976,
+        "case_f1_fe": 0.7798,
+        "itn_real_fe_pct": 69.04,
+        "itn_real_fe_hits": 727,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.25,
+        "raw_ref_del_per_1k_fe": 18.18
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 15.998,
+          "openasr_wer": 9.618,
+          "format_penalty_pp": 6.38,
+          "sent_f1": {
+            "f1": 0.9475,
+            "p": 0.9461,
+            "r": 0.9489,
+            "tp": 632,
+            "fp": 36,
+            "fn": 34
+          },
+          "comma_f1": {
+            "f1": 0.7128,
+            "p": 0.6547,
+            "r": 0.782,
+            "tp": 531,
+            "fp": 280,
+            "fn": 148
+          },
+          "question_f1": {
+            "f1": 0.5714,
+            "p": 0.4,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 3,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.861,
+            "p": 0.8648,
+            "r": 0.8572,
+            "tp": 1273,
+            "fp": 199,
+            "fn": 212
+          },
+          "itn_real": {
+            "hits": 87,
+            "total": 163,
+            "pct": 53.37
+          },
+          "wrong_del_fmt_per_1k": 0.21,
+          "wrong_del_fmt_count": 3,
+          "raw_ref_del_per_1k": 8.59
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 24.691,
+          "openasr_wer": 10.681,
+          "format_penalty_pp": 14.01,
+          "sent_f1": {
+            "f1": 0.8777,
+            "p": 0.8139,
+            "r": 0.9524,
+            "tp": 2103,
+            "fp": 481,
+            "fn": 105
+          },
+          "comma_f1": {
+            "f1": 0.6897,
+            "p": 0.746,
+            "r": 0.6413,
+            "tp": 3145,
+            "fp": 1071,
+            "fn": 1759
+          },
+          "question_f1": {
+            "f1": 0.5138,
+            "p": 0.4398,
+            "r": 0.6176,
+            "tp": 84,
+            "fp": 107,
+            "fn": 52
+          },
+          "case_f1": {
+            "f1": 0.7523,
+            "p": 0.6662,
+            "r": 0.864,
+            "tp": 3277,
+            "fp": 1642,
+            "fn": 516
+          },
+          "itn_real": {
+            "hits": 640,
+            "total": 890,
+            "pct": 71.91
+          },
+          "wrong_del_fmt_per_1k": 0.29,
+          "wrong_del_fmt_count": 14,
+          "raw_ref_del_per_1k": 27.76
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 24.178,
+          "openasr_wer": 7.321,
+          "format_penalty_pp": 16.857,
+          "sent_f1": {
+            "f1": 0.9246,
+            "p": 0.8869,
+            "r": 0.9657,
+            "tp": 1773,
+            "fp": 226,
+            "fn": 63
+          },
+          "comma_f1": {
+            "f1": 0.0027,
+            "p": 0.0014,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2160,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.7722,
+            "p": 0.7439,
+            "r": 0.8026,
+            "tp": 61,
+            "fp": 21,
+            "fn": 15
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4694,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 15.82
+        }
+      }
+    },
+    "mobile_kenlm_mode_b_text_only": {
+      "summary": {
+        "pc_wer_fe_macro": 18.899,
+        "pc_wer_3set_macro": 20.352,
+        "openasr_wer_fe_macro": 10.149,
+        "openasr_wer_3set_macro": 9.207,
+        "sent_f1_fe": 0.923,
+        "sent_f1_3set": 0.9264,
+        "comma_f1_fe": 0.69,
+        "question_f1_fe": 0.6036,
+        "question_f1_3set": 0.663,
+        "case_f1_fe": 0.8735,
+        "itn_real_fe_pct": 69.04,
+        "itn_real_fe_hits": 727,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.25,
+        "raw_ref_del_per_1k_fe": 18.18
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 15.587,
+          "openasr_wer": 9.618,
+          "format_penalty_pp": 5.969,
+          "sent_f1": {
+            "f1": 0.9569,
+            "p": 0.9635,
+            "r": 0.9505,
+            "tp": 633,
+            "fp": 24,
+            "fn": 33
+          },
+          "comma_f1": {
+            "f1": 0.7122,
+            "p": 0.6759,
+            "r": 0.7526,
+            "tp": 511,
+            "fp": 245,
+            "fn": 168
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8712,
+            "p": 0.8938,
+            "r": 0.8498,
+            "tp": 1262,
+            "fp": 150,
+            "fn": 223
+          },
+          "itn_real": {
+            "hits": 87,
+            "total": 163,
+            "pct": 53.37
+          },
+          "wrong_del_fmt_per_1k": 0.21,
+          "wrong_del_fmt_count": 3,
+          "raw_ref_del_per_1k": 8.59
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 22.212,
+          "openasr_wer": 10.681,
+          "format_penalty_pp": 11.531,
+          "sent_f1": {
+            "f1": 0.9132,
+            "p": 0.8764,
+            "r": 0.9534,
+            "tp": 2105,
+            "fp": 297,
+            "fn": 103
+          },
+          "comma_f1": {
+            "f1": 0.6864,
+            "p": 0.768,
+            "r": 0.6205,
+            "tp": 3043,
+            "fp": 919,
+            "fn": 1861
+          },
+          "question_f1": {
+            "f1": 0.5963,
+            "p": 0.7927,
+            "r": 0.4779,
+            "tp": 65,
+            "fp": 17,
+            "fn": 71
+          },
+          "case_f1": {
+            "f1": 0.8743,
+            "p": 0.8917,
+            "r": 0.8576,
+            "tp": 3253,
+            "fp": 395,
+            "fn": 540
+          },
+          "itn_real": {
+            "hits": 640,
+            "total": 890,
+            "pct": 71.91
+          },
+          "wrong_del_fmt_per_1k": 0.29,
+          "wrong_del_fmt_count": 14,
+          "raw_ref_del_per_1k": 27.76
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 23.257,
+          "openasr_wer": 7.321,
+          "format_penalty_pp": 15.936,
+          "sent_f1": {
+            "f1": 0.9318,
+            "p": 0.8959,
+            "r": 0.9706,
+            "tp": 1782,
+            "fp": 207,
+            "fn": 54
+          },
+          "comma_f1": {
+            "f1": 0.0029,
+            "p": 0.0015,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2020,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.7534,
+            "p": 0.7857,
+            "r": 0.7237,
+            "tp": 55,
+            "fp": 15,
+            "fn": 21
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4392,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 15.82
+        }
+      }
+    },
+    "desktop_greedy_raw": {
+      "summary": {
+        "pc_wer_fe_macro": 16.215,
+        "pc_wer_3set_macro": 18.068,
+        "openasr_wer_fe_macro": 7.715,
+        "openasr_wer_3set_macro": 7.082,
+        "sent_f1_fe": 0.9358,
+        "sent_f1_3set": 0.9338,
+        "comma_f1_fe": 0.7227,
+        "question_f1_fe": 0.8,
+        "question_f1_3set": 0.8264,
+        "case_f1_fe": 0.8769,
+        "itn_real_fe_pct": 72.08,
+        "itn_real_fe_hits": 759,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.0,
+        "raw_ref_del_per_1k_fe": 14.92
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 12.291,
+          "openasr_wer": 6.408,
+          "format_penalty_pp": 5.883,
+          "sent_f1": {
+            "f1": 0.9643,
+            "p": 0.949,
+            "r": 0.9801,
+            "tp": 689,
+            "fp": 37,
+            "fn": 14
+          },
+          "comma_f1": {
+            "f1": 0.7625,
+            "p": 0.7299,
+            "r": 0.7981,
+            "tp": 573,
+            "fp": 212,
+            "fn": 145
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8824,
+            "p": 0.9133,
+            "r": 0.8535,
+            "tp": 1369,
+            "fp": 130,
+            "fn": 235
+          },
+          "itn_real": {
+            "hits": 67,
+            "total": 163,
+            "pct": 41.1
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 5.56
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 20.138,
+          "openasr_wer": 9.022,
+          "format_penalty_pp": 11.116,
+          "sent_f1": {
+            "f1": 0.9273,
+            "p": 0.8843,
+            "r": 0.9747,
+            "tp": 2232,
+            "fp": 292,
+            "fn": 58
+          },
+          "comma_f1": {
+            "f1": 0.7163,
+            "p": 0.7624,
+            "r": 0.6755,
+            "tp": 3343,
+            "fp": 1042,
+            "fn": 1606
+          },
+          "question_f1": {
+            "f1": 0.7973,
+            "p": 0.7867,
+            "r": 0.8082,
+            "tp": 118,
+            "fp": 32,
+            "fn": 28
+          },
+          "case_f1": {
+            "f1": 0.8747,
+            "p": 0.8919,
+            "r": 0.8582,
+            "tp": 3366,
+            "fp": 408,
+            "fn": 556
+          },
+          "itn_real": {
+            "hits": 692,
+            "total": 890,
+            "pct": 77.75
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 24.28
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 21.775,
+          "openasr_wer": 5.817,
+          "format_penalty_pp": 15.958,
+          "sent_f1": {
+            "f1": 0.9306,
+            "p": 0.8911,
+            "r": 0.9737,
+            "tp": 1816,
+            "fp": 222,
+            "fn": 49
+          },
+          "comma_f1": {
+            "f1": 0.0028,
+            "p": 0.0014,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2110,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8774,
+            "p": 0.8718,
+            "r": 0.8831,
+            "tp": 68,
+            "fp": 10,
+            "fn": 9
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4355,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 14.63
+        }
+      }
+    },
+    "desktop_kenlm_raw": {
+      "summary": {
+        "pc_wer_fe_macro": 16.13,
+        "pc_wer_3set_macro": 18.053,
+        "openasr_wer_fe_macro": 7.574,
+        "openasr_wer_3set_macro": 6.954,
+        "sent_f1_fe": 0.9361,
+        "sent_f1_3set": 0.9334,
+        "comma_f1_fe": 0.7308,
+        "question_f1_fe": 0.7987,
+        "question_f1_3set": 0.8256,
+        "case_f1_fe": 0.8774,
+        "itn_real_fe_pct": 73.41,
+        "itn_real_fe_hits": 773,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.0,
+        "raw_ref_del_per_1k_fe": 14.68
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 12.235,
+          "openasr_wer": 6.281,
+          "format_penalty_pp": 5.954,
+          "sent_f1": {
+            "f1": 0.9643,
+            "p": 0.949,
+            "r": 0.9801,
+            "tp": 689,
+            "fp": 37,
+            "fn": 14
+          },
+          "comma_f1": {
+            "f1": 0.764,
+            "p": 0.7252,
+            "r": 0.8073,
+            "tp": 578,
+            "fp": 219,
+            "fn": 138
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8834,
+            "p": 0.9142,
+            "r": 0.8546,
+            "tp": 1375,
+            "fp": 129,
+            "fn": 234
+          },
+          "itn_real": {
+            "hits": 72,
+            "total": 163,
+            "pct": 44.17
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 5.56
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 20.024,
+          "openasr_wer": 8.867,
+          "format_penalty_pp": 11.157,
+          "sent_f1": {
+            "f1": 0.9277,
+            "p": 0.8843,
+            "r": 0.9756,
+            "tp": 2239,
+            "fp": 293,
+            "fn": 56
+          },
+          "comma_f1": {
+            "f1": 0.7255,
+            "p": 0.7543,
+            "r": 0.6989,
+            "tp": 3456,
+            "fp": 1126,
+            "fn": 1489
+          },
+          "question_f1": {
+            "f1": 0.7959,
+            "p": 0.7905,
+            "r": 0.8014,
+            "tp": 117,
+            "fp": 31,
+            "fn": 29
+          },
+          "case_f1": {
+            "f1": 0.875,
+            "p": 0.8923,
+            "r": 0.8583,
+            "tp": 3373,
+            "fp": 407,
+            "fn": 557
+          },
+          "itn_real": {
+            "hits": 701,
+            "total": 890,
+            "pct": 78.76
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 23.81
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 21.899,
+          "openasr_wer": 5.714,
+          "format_penalty_pp": 16.185,
+          "sent_f1": {
+            "f1": 0.929,
+            "p": 0.8882,
+            "r": 0.9738,
+            "tp": 1820,
+            "fp": 229,
+            "fn": 49
+          },
+          "comma_f1": {
+            "f1": 0.0027,
+            "p": 0.0014,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2173,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8774,
+            "p": 0.8718,
+            "r": 0.8831,
+            "tp": 68,
+            "fp": 10,
+            "fn": 9
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4362,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.0,
+          "wrong_del_fmt_count": 0,
+          "raw_ref_del_per_1k": 13.81
+        }
+      }
+    },
+    "desktop_kenlm_mode_a_audio": {
+      "summary": {
+        "pc_wer_fe_macro": 17.291,
+        "pc_wer_3set_macro": 19.297,
+        "openasr_wer_fe_macro": 7.725,
+        "openasr_wer_3set_macro": 7.052,
+        "sent_f1_fe": 0.917,
+        "sent_f1_3set": 0.9208,
+        "comma_f1_fe": 0.7058,
+        "question_f1_fe": 0.6954,
+        "question_f1_3set": 0.7495,
+        "case_f1_fe": 0.8208,
+        "itn_real_fe_pct": 75.97,
+        "itn_real_fe_hits": 800,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.24,
+        "raw_ref_del_per_1k_fe": 14.89
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 12.214,
+          "openasr_wer": 6.436,
+          "format_penalty_pp": 5.778,
+          "sent_f1": {
+            "f1": 0.9601,
+            "p": 0.9435,
+            "r": 0.9772,
+            "tp": 685,
+            "fp": 41,
+            "fn": 16
+          },
+          "comma_f1": {
+            "f1": 0.7542,
+            "p": 0.6804,
+            "r": 0.8458,
+            "tp": 609,
+            "fp": 286,
+            "fn": 111
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8977,
+            "p": 0.893,
+            "r": 0.9024,
+            "tp": 1452,
+            "fp": 174,
+            "fn": 157
+          },
+          "itn_real": {
+            "hits": 98,
+            "total": 163,
+            "pct": 60.12
+          },
+          "wrong_del_fmt_per_1k": 0.28,
+          "wrong_del_fmt_count": 4,
+          "raw_ref_del_per_1k": 5.84
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 22.369,
+          "openasr_wer": 9.014,
+          "format_penalty_pp": 13.355,
+          "sent_f1": {
+            "f1": 0.9046,
+            "p": 0.8417,
+            "r": 0.9777,
+            "tp": 2238,
+            "fp": 421,
+            "fn": 51
+          },
+          "comma_f1": {
+            "f1": 0.6973,
+            "p": 0.746,
+            "r": 0.6546,
+            "tp": 3222,
+            "fp": 1097,
+            "fn": 1700
+          },
+          "question_f1": {
+            "f1": 0.6919,
+            "p": 0.601,
+            "r": 0.8151,
+            "tp": 119,
+            "fp": 79,
+            "fn": 27
+          },
+          "case_f1": {
+            "f1": 0.7926,
+            "p": 0.7127,
+            "r": 0.8928,
+            "tp": 3505,
+            "fp": 1413,
+            "fn": 421
+          },
+          "itn_real": {
+            "hits": 702,
+            "total": 890,
+            "pct": 78.88
+          },
+          "wrong_del_fmt_per_1k": 0.21,
+          "wrong_del_fmt_count": 10,
+          "raw_ref_del_per_1k": 23.95
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 23.307,
+          "openasr_wer": 5.707,
+          "format_penalty_pp": 17.6,
+          "sent_f1": {
+            "f1": 0.927,
+            "p": 0.8863,
+            "r": 0.9716,
+            "tp": 1816,
+            "fp": 233,
+            "fn": 53
+          },
+          "comma_f1": {
+            "f1": 0.0025,
+            "p": 0.0013,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2328,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8679,
+            "p": 0.8415,
+            "r": 0.8961,
+            "tp": 69,
+            "fp": 13,
+            "fn": 8
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4909,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 13.83
+        }
+      }
+    },
+    "desktop_kenlm_mode_b_audio": {
+      "summary": {
+        "pc_wer_fe_macro": 15.881,
+        "pc_wer_3set_macro": 18.142,
+        "openasr_wer_fe_macro": 7.725,
+        "openasr_wer_3set_macro": 7.052,
+        "sent_f1_fe": 0.9361,
+        "sent_f1_3set": 0.9334,
+        "comma_f1_fe": 0.7336,
+        "question_f1_fe": 0.7947,
+        "question_f1_3set": 0.8228,
+        "case_f1_fe": 0.8905,
+        "itn_real_fe_pct": 75.97,
+        "itn_real_fe_hits": 800,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.24,
+        "raw_ref_del_per_1k_fe": 14.89
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 11.838,
+          "openasr_wer": 6.436,
+          "format_penalty_pp": 5.402,
+          "sent_f1": {
+            "f1": 0.9642,
+            "p": 0.9489,
+            "r": 0.98,
+            "tp": 687,
+            "fp": 37,
+            "fn": 14
+          },
+          "comma_f1": {
+            "f1": 0.7632,
+            "p": 0.725,
+            "r": 0.8056,
+            "tp": 580,
+            "fp": 220,
+            "fn": 140
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8989,
+            "p": 0.9145,
+            "r": 0.8838,
+            "tp": 1422,
+            "fp": 133,
+            "fn": 187
+          },
+          "itn_real": {
+            "hits": 98,
+            "total": 163,
+            "pct": 60.12
+          },
+          "wrong_del_fmt_per_1k": 0.28,
+          "wrong_del_fmt_count": 4,
+          "raw_ref_del_per_1k": 5.84
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 19.925,
+          "openasr_wer": 9.014,
+          "format_penalty_pp": 10.911,
+          "sent_f1": {
+            "f1": 0.9277,
+            "p": 0.8841,
+            "r": 0.976,
+            "tp": 2234,
+            "fp": 293,
+            "fn": 55
+          },
+          "comma_f1": {
+            "f1": 0.7288,
+            "p": 0.7559,
+            "r": 0.7036,
+            "tp": 3463,
+            "fp": 1118,
+            "fn": 1459
+          },
+          "question_f1": {
+            "f1": 0.7919,
+            "p": 0.7763,
+            "r": 0.8082,
+            "tp": 118,
+            "fp": 34,
+            "fn": 28
+          },
+          "case_f1": {
+            "f1": 0.8872,
+            "p": 0.886,
+            "r": 0.8884,
+            "tp": 3488,
+            "fp": 449,
+            "fn": 438
+          },
+          "itn_real": {
+            "hits": 702,
+            "total": 890,
+            "pct": 78.88
+          },
+          "wrong_del_fmt_per_1k": 0.21,
+          "wrong_del_fmt_count": 10,
+          "raw_ref_del_per_1k": 23.95
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.664,
+          "openasr_wer": 5.707,
+          "format_penalty_pp": 16.957,
+          "sent_f1": {
+            "f1": 0.9291,
+            "p": 0.8879,
+            "r": 0.9743,
+            "tp": 1821,
+            "fp": 230,
+            "fn": 48
+          },
+          "comma_f1": {
+            "f1": 0.0027,
+            "p": 0.0014,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2174,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8774,
+            "p": 0.8718,
+            "r": 0.8831,
+            "tp": 68,
+            "fp": 10,
+            "fn": 9
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4723,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 13.83
+        }
+      }
+    },
+    "desktop_kenlm_mode_a_text_only": {
+      "summary": {
+        "pc_wer_fe_macro": 17.808,
+        "pc_wer_3set_macro": 19.635,
+        "openasr_wer_fe_macro": 7.708,
+        "openasr_wer_3set_macro": 7.043,
+        "sent_f1_fe": 0.9045,
+        "sent_f1_3set": 0.9116,
+        "comma_f1_fe": 0.706,
+        "question_f1_fe": 0.599,
+        "question_f1_3set": 0.6703,
+        "case_f1_fe": 0.7839,
+        "itn_real_fe_pct": 76.54,
+        "itn_real_fe_hits": 806,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.22,
+        "raw_ref_del_per_1k_fe": 14.87
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 12.423,
+          "openasr_wer": 6.422,
+          "format_penalty_pp": 6.001,
+          "sent_f1": {
+            "f1": 0.9602,
+            "p": 0.9425,
+            "r": 0.9787,
+            "tp": 688,
+            "fp": 42,
+            "fn": 15
+          },
+          "comma_f1": {
+            "f1": 0.7565,
+            "p": 0.6975,
+            "r": 0.8264,
+            "tp": 595,
+            "fp": 258,
+            "fn": 125
+          },
+          "question_f1": {
+            "f1": 0.8,
+            "p": 0.6667,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 1,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8796,
+            "p": 0.8804,
+            "r": 0.8788,
+            "tp": 1414,
+            "fp": 192,
+            "fn": 195
+          },
+          "itn_real": {
+            "hits": 99,
+            "total": 163,
+            "pct": 60.74
+          },
+          "wrong_del_fmt_per_1k": 0.28,
+          "wrong_del_fmt_count": 4,
+          "raw_ref_del_per_1k": 5.84
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 23.192,
+          "openasr_wer": 8.994,
+          "format_penalty_pp": 14.198,
+          "sent_f1": {
+            "f1": 0.8885,
+            "p": 0.8182,
+            "r": 0.9721,
+            "tp": 2228,
+            "fp": 495,
+            "fn": 64
+          },
+          "comma_f1": {
+            "f1": 0.6976,
+            "p": 0.7358,
+            "r": 0.6631,
+            "tp": 3267,
+            "fp": 1173,
+            "fn": 1660
+          },
+          "question_f1": {
+            "f1": 0.5963,
+            "p": 0.485,
+            "r": 0.774,
+            "tp": 113,
+            "fp": 120,
+            "fn": 33
+          },
+          "case_f1": {
+            "f1": 0.7501,
+            "p": 0.6595,
+            "r": 0.8694,
+            "tp": 3415,
+            "fp": 1763,
+            "fn": 513
+          },
+          "itn_real": {
+            "hits": 707,
+            "total": 890,
+            "pct": 79.44
+          },
+          "wrong_del_fmt_per_1k": 0.16,
+          "wrong_del_fmt_count": 8,
+          "raw_ref_del_per_1k": 23.89
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 23.289,
+          "openasr_wer": 5.712,
+          "format_penalty_pp": 17.577,
+          "sent_f1": {
+            "f1": 0.9234,
+            "p": 0.8806,
+            "r": 0.9706,
+            "tp": 1814,
+            "fp": 246,
+            "fn": 55
+          },
+          "comma_f1": {
+            "f1": 0.0025,
+            "p": 0.0013,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2303,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8428,
+            "p": 0.8171,
+            "r": 0.8701,
+            "tp": 67,
+            "fp": 15,
+            "fn": 10
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4901,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 13.83
+        }
+      }
+    },
+    "desktop_kenlm_mode_b_text_only": {
+      "summary": {
+        "pc_wer_fe_macro": 15.993,
+        "pc_wer_3set_macro": 18.192,
+        "openasr_wer_fe_macro": 7.708,
+        "openasr_wer_3set_macro": 7.043,
+        "sent_f1_fe": 0.936,
+        "sent_f1_3set": 0.9335,
+        "comma_f1_fe": 0.734,
+        "question_f1_fe": 0.7907,
+        "question_f1_3set": 0.8228,
+        "case_f1_fe": 0.8765,
+        "itn_real_fe_pct": 76.54,
+        "itn_real_fe_hits": 806,
+        "itn_real_fe_total": 1053,
+        "wrong_del_fmt_per_1k_fe": 0.22,
+        "raw_ref_del_per_1k_fe": 14.87
+      },
+      "per_set": {
+        "fleurs_en_us": {
+          "n_utts": 647,
+          "pc_wer": 11.852,
+          "openasr_wer": 6.422,
+          "format_penalty_pp": 5.43,
+          "sent_f1": {
+            "f1": 0.9643,
+            "p": 0.949,
+            "r": 0.9801,
+            "tp": 689,
+            "fp": 37,
+            "fn": 14
+          },
+          "comma_f1": {
+            "f1": 0.7627,
+            "p": 0.7241,
+            "r": 0.8056,
+            "tp": 580,
+            "fp": 221,
+            "fn": 140
+          },
+          "question_f1": {
+            "f1": 1.0,
+            "p": 1.0,
+            "r": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "case_f1": {
+            "f1": 0.8945,
+            "p": 0.9121,
+            "r": 0.8776,
+            "tp": 1412,
+            "fp": 136,
+            "fn": 197
+          },
+          "itn_real": {
+            "hits": 99,
+            "total": 163,
+            "pct": 60.74
+          },
+          "wrong_del_fmt_per_1k": 0.28,
+          "wrong_del_fmt_count": 4,
+          "raw_ref_del_per_1k": 5.84
+        },
+        "earnings22": {
+          "n_utts": 2741,
+          "pc_wer": 20.134,
+          "openasr_wer": 8.994,
+          "format_penalty_pp": 11.14,
+          "sent_f1": {
+            "f1": 0.9276,
+            "p": 0.8841,
+            "r": 0.9756,
+            "tp": 2236,
+            "fp": 293,
+            "fn": 56
+          },
+          "comma_f1": {
+            "f1": 0.7294,
+            "p": 0.7559,
+            "r": 0.7047,
+            "tp": 3472,
+            "fp": 1121,
+            "fn": 1455
+          },
+          "question_f1": {
+            "f1": 0.7879,
+            "p": 0.7748,
+            "r": 0.8014,
+            "tp": 117,
+            "fp": 34,
+            "fn": 29
+          },
+          "case_f1": {
+            "f1": 0.8692,
+            "p": 0.8715,
+            "r": 0.8669,
+            "tp": 3405,
+            "fp": 502,
+            "fn": 523
+          },
+          "itn_real": {
+            "hits": 707,
+            "total": 890,
+            "pct": 79.44
+          },
+          "wrong_del_fmt_per_1k": 0.16,
+          "wrong_del_fmt_count": 8,
+          "raw_ref_del_per_1k": 23.89
+        },
+        "vp_test": {
+          "n_utts": 1841,
+          "pc_wer": 22.589,
+          "openasr_wer": 5.712,
+          "format_penalty_pp": 16.877,
+          "sent_f1": {
+            "f1": 0.9296,
+            "p": 0.888,
+            "r": 0.9754,
+            "tp": 1823,
+            "fp": 230,
+            "fn": 46
+          },
+          "comma_f1": {
+            "f1": 0.0027,
+            "p": 0.0014,
+            "r": 0.0526,
+            "tp": 3,
+            "fp": 2174,
+            "fn": 54
+          },
+          "question_f1": {
+            "f1": 0.8846,
+            "p": 0.8734,
+            "r": 0.8961,
+            "tp": 69,
+            "fp": 10,
+            "fn": 8
+          },
+          "case_f1": {
+            "f1": 0.0,
+            "p": 0.0,
+            "r": 0.0,
+            "tp": 0,
+            "fp": 4686,
+            "fn": 0
+          },
+          "itn_real": {
+            "hits": 0,
+            "total": 0,
+            "pct": 0.0
+          },
+          "wrong_del_fmt_per_1k": 0.02,
+          "wrong_del_fmt_count": 1,
+          "raw_ref_del_per_1k": 13.83
+        }
+      }
+    }
+  },
+  "inference_profiles": {
+    "schema_version": 1,
+    "calibration_provenance": {
+      "dataset": "train_mini/dev.jsonl (strictly clean-room permissive dev: AMI-IHM, AMI-SDM, LS-other, VoxPopuli)",
+      "n_formatted_utts": 2044,
+      "formatbench_v1_touched": false,
+      "private_data_touched": false
+    },
+    "global_thresholds": {
+      "tau_del_dict": 0.85,
+      "tau_del_meet": 0.8,
+      "mode_a_case_cap_bias": -0.3,
+      "mode_a_case_upper_bias": -0.3
+    },
+    "tiers": {
+      "desktop": {
+        "mode_a": {
+          "description": "Standalone full FormatHead (audio+prosody or text-only fallback)",
+          "tau_del_dict": 0.85,
+          "tau_del_meet": 0.8,
+          "case_cap_bias": -0.3,
+          "case_upper_bias": -0.3,
+          "p_override_punct": 0.0,
+          "p_override_case": 0.0
+        },
+        "mode_b": {
+          "description": "Residual surface-preserving FormatHead (always applies 13-type BIO ITN + disfluency del; overrides raw ASR punct/case only above dev-calibrated confidence)",
+          "tau_del_dict": 0.85,
+          "tau_del_meet": 0.8,
+          "case_cap_bias": -0.3,
+          "case_upper_bias": -0.3,
+          "p_override_punct": 0.95,
+          "p_override_case": 0.98
+        },
+        "dev_cal_metrics": {
+          "raw": {
+            "pc_wer": 9.431,
+            "openasr_wer": 3.154,
+            "sent_f1": 0.9143,
+            "comma_f1": 0.7653,
+            "question_f1": 0.8286,
+            "case_f1": 0.9324,
+            "itn_pct": 11.11
+          },
+          "mode_a": {
+            "pc_wer": 12.108,
+            "openasr_wer": 3.172,
+            "sent_f1": 0.8866,
+            "comma_f1": 0.7248,
+            "question_f1": 0.7378,
+            "case_f1": 0.892,
+            "itn_pct": 100.0,
+            "wdel_per_1k": 0.04
+          },
+          "mode_b": {
+            "pc_wer": 9.52,
+            "openasr_wer": 3.172,
+            "sent_f1": 0.9116,
+            "comma_f1": 0.7789,
+            "question_f1": 0.8333,
+            "case_f1": 0.9461,
+            "itn_pct": 100.0,
+            "wdel_per_1k": 0.04
+          }
+        }
+      },
+      "mobile": {
+        "mode_a": {
+          "description": "Standalone full FormatHead (audio+prosody or text-only fallback)",
+          "tau_del_dict": 0.85,
+          "tau_del_meet": 0.8,
+          "case_cap_bias": -0.3,
+          "case_upper_bias": -0.3,
+          "p_override_punct": 0.0,
+          "p_override_case": 0.0
+        },
+        "mode_b": {
+          "description": "Residual surface-preserving FormatHead (always applies 13-type BIO ITN + disfluency del; overrides raw ASR punct/case only above dev-calibrated confidence)",
+          "tau_del_dict": 0.85,
+          "tau_del_meet": 0.8,
+          "case_cap_bias": -0.3,
+          "case_upper_bias": -0.3,
+          "p_override_punct": 1.01,
+          "p_override_case": 0.98
+        },
+        "dev_cal_metrics": {
+          "raw": {
+            "pc_wer": 11.816,
+            "openasr_wer": 4.928,
+            "sent_f1": 0.9028,
+            "comma_f1": 0.7275,
+            "question_f1": 0.7398,
+            "case_f1": 0.9207,
+            "itn_pct": 11.11
+          },
+          "mode_a": {
+            "pc_wer": 14.534,
+            "openasr_wer": 4.954,
+            "sent_f1": 0.8823,
+            "comma_f1": 0.6964,
+            "question_f1": 0.6603,
+            "case_f1": 0.8791,
+            "itn_pct": 88.89,
+            "wdel_per_1k": 0.04
+          },
+          "mode_b": {
+            "pc_wer": 11.88,
+            "openasr_wer": 4.954,
+            "sent_f1": 0.9021,
+            "comma_f1": 0.7308,
+            "question_f1": 0.7398,
+            "case_f1": 0.9333,
+            "itn_pct": 88.89,
+            "wdel_per_1k": 0.04
+          }
+        }
+      },
+      "micro": {
+        "mode_a": {
+          "description": "Standalone full FormatHead (audio+prosody or text-only fallback)",
+          "tau_del_dict": 0.85,
+          "tau_del_meet": 0.8,
+          "case_cap_bias": -0.3,
+          "case_upper_bias": -0.3,
+          "p_override_punct": 0.0,
+          "p_override_case": 0.0
+        },
+        "mode_b": {
+          "description": "Residual surface-preserving FormatHead (always applies 13-type BIO ITN + disfluency del; overrides raw ASR punct/case only above dev-calibrated confidence)",
+          "tau_del_dict": 0.85,
+          "tau_del_meet": 0.8,
+          "case_cap_bias": 0.0,
+          "case_upper_bias": 0.0,
+          "p_override_punct": 1.01,
+          "p_override_case": 1.01
+        },
+        "dev_cal_metrics": {
+          "raw": {
+            "pc_wer": 10.103,
+            "openasr_wer": 5.825,
+            "sent_f1": 0.9338,
+            "comma_f1": 0.8142,
+            "question_f1": 0.8563,
+            "case_f1": 0.9551,
+            "itn_pct": 0.0
+          },
+          "mode_a": {
+            "pc_wer": 13.888,
+            "openasr_wer": 5.88,
+            "sent_f1": 0.9015,
+            "comma_f1": 0.7103,
+            "question_f1": 0.7232,
+            "case_f1": 0.9027,
+            "itn_pct": 100.0,
+            "wdel_per_1k": 0.04
+          },
+          "mode_b": {
+            "pc_wer": 10.663,
+            "openasr_wer": 5.88,
+            "sent_f1": 0.933,
+            "comma_f1": 0.8122,
+            "question_f1": 0.8563,
+            "case_f1": 0.9532,
+            "itn_pct": 100.0,
+            "wdel_per_1k": 0.04
+          }
+        }
+      }
+    }
+  }
+}

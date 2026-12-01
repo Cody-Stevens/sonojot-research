@@ -1,0 +1,174 @@
+# SonoJot Late-2025 / 2026 State-of-the-Art ASR Frontier Dossier
+
+> **Scope:** Independent literature, model, benchmark, and compute-grant synthesis targeting local-first ASR across edge (`50–300 MB`) and mid-size (`1–2 GB`) footprints. All metrics reflect creator-reported or Hugging Face Open ASR Leaderboard values verified against primary sources; unreported cells are explicitly marked `—`.
+
+---
+
+## Section 1 — Cutting-Edge 2025–2026 ASR Papers & Unplumbed Breakthrough Ideas
+
+Below are the **10 highest-leverage papers and architectural methods** from 2025–2026 that move beyond standard leaderboard scaling and map directly onto **SonoJot’s 4-Tier Ladder** (*Tier 1 Ultra-Light `<150 MB`*, *Tier 2 Fast Local `150–300 MB`*, *Tier 3 Pro Local `0.5–1.5 GB`*, *Tier 4 Studio/Cloud-Parity `1.5–2+ GB`*).
+
+### 1. TurboCTC — Pyramidal Encoder-Only Non-Autoregressive ASR (2026)
+* **Paper/Method:** IBM Granite Speech 5.0 TurboCTC — [arXiv:2609.20104](https://arxiv.org/abs/2609.20104) | [ibm-granite/granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)
+* **Core Mechanism:** Eliminates autoregressive decoders entirely by pairing pyramidal temporal subsampling in Conformer blocks with block-diagonal self-attention and intermediate prediction conditioning trained via CTC (using the Muon optimizer). This architecture achieves `~5.0–5.5%` OpenASR English WER with `>12,600 RTFx` batched GPU throughput from a 470M encoder-only footprint.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Directly unlocks **Tier 2 (`150–300 MB` quantized)** and **Tier 3** ultra-fast local dictation on CPUs/laptops with zero autoregressive KV-cache overhead or repetition loops.
+* **Testability (RTX 5070 12 GB / Colab A100):** **High.** Fine-tuning or distilling a 150M–470M pyramidal Inter-CTC encoder fits comfortably in 12 GB VRAM (BF16 + gradient checkpointing) and trains rapidly on a single Colab A100.
+
+### 2. NLE — Non-Autoregressive LLM-Based Transcript Editing (2026)
+* **Paper/Method:** *NLE: Non-autoregressive LLM-based ASR by Transcript Editing* (IBM Research, Mar 2026) — [arXiv:2603.08397](https://arxiv.org/abs/2603.08397) | [ibm-granite/granite-speech-4.1-2b-nar](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar)
+* **Core Mechanism:** Reformulates Speech-LLM decoding as parallel conditional transcript editing: a speech encoder emits acoustic embeddings plus a fast greedy CTC draft, and a bidirectional LLM refines the entire transcript in a single non-autoregressive forward pass trained via a latent alignment objective. It closes the gap to autoregressive Speech-LLMs (`5.44%` vs `5.33%` WER) while hitting `~1,820 RTFx` on H100.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Ideal blueprint for **Tier 3 / Tier 4**—a single-pass acoustic+text editor can jointly correct ASR errors, restore punctuation/casing, and apply ITN without paying token-by-token LLM latency.
+* **Testability (RTX 5070 12 GB / Colab A100):** **Medium–High.** Inference and LoRA-based NLE editor training on a 0.5B–1.5B bidirectional backbone over frozen CTC encoder drafts fit on Colab A100 (and 4-bit QLoRA on 12 GB RTX 5070).
+
+### 3. Self-Speculative Decoding for Speech-LLMs with CTC Encoder Drafts (2026)
+* **Paper/Method:** *Self-Speculative Decoding for LLM-based ASR with CTC Encoder Drafts* (Saon et al., Mar 2026) — [arXiv:2603.11243](https://arxiv.org/abs/2603.11243) *(companion: SpecASR, [arXiv:2507.18181](https://arxiv.org/abs/2507.18181))*
+* **Core Mechanism:** Reuses the speech encoder’s own auxiliary CTC head as a zero-extra-memory draft model for an autoregressive Speech-LLM decoder, gating verification via frame-entropy thresholds and token-likelihood acceptance criteria. Because ASR outputs align tightly with acoustic frames, it delivers substantial autoregressive speedups while actually *lowering* WER via joint CTC-LLM verification.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Directly accelerates **Tier 3 / Tier 4** Speech-LLMs (e.g., Qwen3-ASR / Canary-Qwen / Granite-Speech) on local consumer GPUs without needing a separate draft checkpoint in RAM.
+* **Testability (RTX 5070 12 GB / Colab A100):** **Very High.** Pure inference-time / lightweight CTC-head fine-tuning; trivially testable on a 12 GB RTX 5070 on top of any frozen encoder + Qwen/Llama decoder.
+
+### 4. Ultra-Low-Bit 2.1-Bit QAT & Stochastic 1–2 Bit Conformer Quantization (2025–2026)
+* **Paper/Method:** *Phonon-2* (Fermion Research, Sep 2026) — [fermionresearch.com/models/phonon-2](https://www.fermionresearch.com/models/phonon-2) | [FermionResearch/Phonon-2](https://huggingface.co/FermionResearch/Phonon-2) + *Towards One-bit ASR: Extremely Low-bit Conformer Quantization Using Co-training and Stochastic Precision* (Li et al., Interspeech 2025) — [arXiv:2505.21245](https://arxiv.org/abs/2505.21245)
+* **Core Mechanism:** Phonon-2 applies quantization-aware training (QAT) to constrain every FastConformer linear weight to 5 learned discrete levels (`~2.1 bits/weight`, 6-bit decoder tables), shrinking `parakeet-tdt-0.6b-v3` `15×` from `2.5 GB` to **`164 MB`** while preserving `5.21%` 7-set WER. Li et al. similarly combine multi-precision co-training and stochastic precision to reach lossless 1–2 bit Conformers (`16.2×–16.6×` compression).
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Game-changer for **Tier 1 & Tier 2 (`50–200 MB`)**—proves a 600M-class FastConformer-TDT can fit inside a ~165 MB download and beat 1.5B FP16 Whisper models on Apple Silicon ANE/MLX and desktop CPUs.
+* **Testability (RTX 5070 12 GB / Colab A100):** **High.** QAT distillation from a frozen FP16 0.6B teacher into a 2-bit/5-level student runs easily on a single Colab A100 (and small-batch experiments fit on 12 GB RTX 5070).
+
+### 5. DiffAQ — Frame-Difference-Aware Ultra-Low-Bit PTQ for ASR (2026)
+* **Paper/Method:** *Not All Frames Are Equal: Difference-Aware Quantization for Ultra-Low-Bit ASR* (Jeon & So, Interspeech 2026) — [arXiv:2510.14777](https://arxiv.org/abs/2510.14777) *(companion benchmark: Qualcomm Edge-ASR, [arXiv:2507.07877](https://arxiv.org/abs/2507.07877))*
+* **Core Mechanism:** Standard LLM PTQ methods (GPTQ/AWQ) collapse at 2–3 bits on ASR because audio frames are dominated by silence/padding and steady-state vowels. DiffAQ weights Hessian curvature by frame-to-frame activation differences, concentrating 2-bit/3-bit quantization budget on phonetically dense transitions.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Enables **zero-retraining 3-bit / 2-bit compression** across all 4 SonoJot tiers (especially Whisper/Moonshine/Qwen3-ASR checkpoints) without needing massive QAT compute.
+* **Testability (RTX 5070 12 GB / Colab A100):** **Very High.** Calibration-only PTQ requiring only a few hundred audio calibration clips; runs in minutes on a 12 GB RTX 5070.
+
+### 6. Dual-Mode Verbatim vs. Intended Transcription Policy (2026)
+* **Paper/Method:** *Transcription Policy as a Latent Variable* / **CrisperWhisper 2.0** (Wagner, Zusag & Thallinger, Nyra Labs, Interspeech 2026) — [arXiv:2607.18934](https://arxiv.org/abs/2607.18934) *(companion: Mind the Pause contrastive disfluency tuning, [arXiv:2605.12242](https://arxiv.org/abs/2605.12242))*
+* **Core Mechanism:** Treats transcription style (verbatim with fillers/stutters/pauses vs. clean "intended" prose) as an explicit conditioning variable via coverage-aware decoder task tokens trained on parallel verbatim/intended pairs, eliminating decoding instability from conflicting dataset conventions. Also introduces `verbatimize` to align clean text back onto raw disfluent speech with exact word timings.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Directly solves SonoJot’s **clean-read vs. verbatim dual-mode** product requirement across **Tiers 2–4** using a single model weight file instead of shipping separate models or brittle regex post-filters.
+* **Testability (RTX 5070 12 GB / Colab A100):** **High.** Parallel verbatim/clean pairs can be synthesized at low cost (teacher + LLM clean pass + alignment verification) and fine-tuned via LoRA on 12 GB RTX 5070 or full fine-tune on Colab A100.
+
+### 7. All-Neural Acoustic-Prosodic Text Formatting & Prosodic Probing (2025–2026)
+* **Paper/Method:** *Universal-2-TF: Robust All-Neural Text Formatting for ASR* (Jan 2025, [arXiv:2501.05948](https://arxiv.org/abs/2501.05948)) + *Represented but Ignored: A Causal Account of Prosodic Underuse in Audio-Language Models* (Jun 2026, [arXiv:2606.12151](https://arxiv.org/abs/2606.12151)) + *SimWhisper-Codec* ([arXiv:2510.20504](https://arxiv.org/abs/2510.20504))
+* **Core Mechanism:** `arXiv:2606.12151` proves that frozen ASR encoders (Whisper/Conformer) *already* encode rich pitch, pause, and intonational cues needed for question marks, sentence boundaries, and emphasis, yet downstream text-heavy decoders ignore them unless explicitly bridged. Pairing frozen encoder prosodic states with a lightweight multi-head neural formatter (`Universal-2-TF`) jointly solves punctuation, truecasing, and ITN far better than text-only post-processors.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** High-leverage differentiator for **Tiers 1–3**: attaching a tiny `<15 MB` acoustic-prosodic formatting head directly onto SonoJot’s frozen FastConformer/Moonshine encoder yields high punctuation/ITN F1 at near-zero latency.
+* **Testability (RTX 5070 12 GB / Colab A100):** **Very High.** Training a lightweight 10M–30M cross-attention/tagging head over cached frozen encoder states takes `<4 GB` VRAM and hours on an RTX 5070.
+
+### 8. On-Policy Distillation (GOLD / OPSD / LS-MOPD) for Compact Generalist ASR (2026)
+* **Paper/Method:** *Ark-ASR* ([arXiv:2605.28139](https://arxiv.org/abs/2605.28139)), *LS-MOPD* ([arXiv:2608.03610](https://arxiv.org/abs/2608.03610)), *OPSD* ([arXiv:2608.11898](https://arxiv.org/abs/2608.11898)), and Reson8’s GOLD-distilled [Rumble-2-Flash](https://huggingface.co/Reson8/Rumble-2-Flash) *(plus NVIDIA Granary pseudo-labeling curation, [arXiv:2505.13404](https://arxiv.org/abs/2505.13404))*
+* **Core Mechanism:** Instead of offline pseudo-label SFT (which suffers exposure bias), the student rolls out its own hypotheses on-policy while one or more frozen teachers (optionally language/domain-specialized) supply token-level KL/soft targets on the student’s own prefixes. `Rumble-2-Flash` (0.5B) uses this to match 7B–15B models across 40+ languages, while `LS-MOPD` avoids cross-lingual interference across multi-teacher ensembles.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** The cleanest recipe to train **SonoJot Tier 1/2/3 students** from a consensus ensemble of permissive frontier teachers (`Cohere Transcribe`, `Granite 5.0`, `Parakeet v3`, `Qwen3-ASR-1.7B`) without catastrophic forgetting.
+* **Testability (RTX 5070 12 GB / Colab A100):** **Medium–High.** Offline multi-teacher consensus + on-policy student rollouts on 0.1B–0.6B students with frozen 4-bit teachers fit on a single Colab A100 (40/80 GB).
+
+### 9. ASR-TRA & SUTA-LM — Collapse-Free Test-Time Adaptation for Noisy/Accented Audio (2025–2026)
+* **Paper/Method:** *ASR-TRA: Boosting ASR Robustness via Test-Time Reinforcement Learning with Audio-Text Semantic Rewards* (Fang et al., Mar 2026, [arXiv:2603.05231](https://arxiv.org/abs/2603.05231)) + *SUTA-LM* (Jun 2025, [arXiv:2506.11121](https://arxiv.org/abs/2506.11121)) + *LaDen* (Sep 2025, [arXiv:2509.04280](https://arxiv.org/abs/2509.04280))
+* **Core Mechanism:** Classic entropy-minimization TTA overfits and collapses under severe reverb, far-field noise, or heavy accents due to confirmation bias. `ASR-TRA` samples stochastic candidates and updates only lightweight prompts/LoRA norms via test-time RL guided by an audio-text semantic alignment reward, while `LaDen` applies a linear domain-invariant latent transformation to denoise encoder embeddings on the fly.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Enables **meeting-room / far-field / heavy-accent robustness** in **Tiers 2–4** (especially for long meetings where per-session adaptation amortizes over minutes of audio) without retraining the base model.
+* **Testability (RTX 5070 12 GB / Colab A100):** **High.** Test-time latent/prompt adaptation (`LaDen` / `SUTA-LM` / `ASR-TRA`) requires zero large-scale pretraining and can be benchmarked directly on AMI-SDM / EDACC / CHiME on a 12 GB RTX 5070.
+
+### 10. Ergodic Sliding-Window Streaming & Factorized Delayed Streams Modeling (2025–2026)
+* **Paper/Method:** *Moonshine v2: Ergodic Streaming Encoder ASR* (Useful Sensors, Feb 2026, [arXiv:2602.12241](https://arxiv.org/abs/2602.12241)) + *Delayed Streams Modeling (DSM)* (Kyutai, Sep 2025, [arXiv:2509.08753](https://arxiv.org/abs/2509.08753)) + *Factorized DSM (F-DSM)* (Oct 2026, [arXiv:2610.04333](https://arxiv.org/abs/2610.04333))
+* **Core Mechanism:** Moonshine v2 replaces fixed 30s padded encoders with an ergodic sliding-window self-attention encoder without absolute positional embeddings, decoupling TTFT (`~50 ms`) from utterance length. For Speech-LLMs, Kyutai’s DSM (also adopted by Voxtral Realtime) aligns audio and text via delay tokens, and `F-DSM` factorizes wait probabilities out of the vocabulary softmax to bypass expensive LM-head projections on silent/waiting frames.
+* **Why It Matters for SonoJot’s 4-Tier Ladder:** Solves **true live streaming dictation** across both **Tier 1 (`34M–123M` Moonshine-style sliding encoder)** and **Tier 3/4 (F-DSM Speech-LLM with configurable 240–480ms latency)**.
+* **Testability (RTX 5070 12 GB / Colab A100):** **Very High.** Both sliding-window encoder fine-tuning (`<250M`) and `F-DSM` wait-head factorization can be prototyped directly on a 12 GB RTX 5070.
+
+---
+
+## Section 2 — Newly Released & Pre-Released Open/Permissive ASR Models (2025–2026)
+
+### Important License & Normalizer Caveats
+* **⚠️ Non-Permissive / Commercial-Restriction Flags:**
+  * **`nyrahealth/CrisperWhisper` (v1 & 2.0):** Code is MIT, but **model weights are under the Nyra Health Non-Commercial Research License** (requires paid commercial license for production).
+  * **`ibm-granite/granite-speech-5.0-470m-turboctc-nc`:** Explicitly non-commercial (`-nc`); use the **Apache-2.0** `granite-speech-5.0-470m-turboctc` checkpoint for commercial products.
+  * **`FunAudioLLM/SenseVoiceSmall`:** Code is MIT; model weights use the **FunASR Model Open Source License Agreement** (permits commercial use with attribution/compliance, but not standard OSI Apache/MIT).
+  * **`UsefulSensors/moonshine`:** English v2 streaming models (`tiny`/`small`/`medium`) are **MIT**, whereas select legacy non-English checkpoints used the dual **Moonshine AI Community License**.
+* **Normalizer & Evaluation Caveats:**
+  * Standard **HF Open ASR Leaderboard** averages **8 English splits** (`LS-Clean`, `LS-Other`, `AMI`, `Earnings-22`, `GigaSpeech`, `SPGISpeech`, `TEDLIUM-v3`, `VoxPopuli`) using `whisper_normalizer` (`EnglishTextNormalizer`), which strips punctuation, capitalization, and disfluencies.
+  * **7-Set vs. 8-Set Averages:** `FermionResearch/Phonon-2` reports a **7-set average (5.21%)** excluding TEDLIUM and evaluating on cleaned/leaderboard splits (`VoxPopuli 2.46%`, `Earnings-22 6.96%`), making direct comparison to raw 8-set averages (`Parakeet-TDT-0.6B-v3` at `6.34%`) slightly skewed unless evaluated under the exact same harness.
+  * **Verbatim Penalty:** Verbatim models (`CrisperWhisper`) win massively on verbatim-annotated corpora (`AMI 8.72%` vs Whisper-v3 `16.01%`) but can be penalized on cleaned-reference corpora (`Earnings-22`) if fillers aren't normalized identically.
+  * **RTFx Hardware Variance:** `RTFx` (audio seconds processed per wall-clock second; higher = faster) depends heavily on batch size, precision (FP16 vs INT4), and GPU (A100 vs H100 vs Apple Silicon ANE).
+
+### Structured Benchmark Table (JSON-Ready Markdown)
+
+| Model | License | Params / Disk MB | OpenASR Avg | LS-Clean | LS-Other | AMI | Earnings-22 | GigaSpeech | SPGI | TEDLIUM | VoxPopuli | EDACC | FLEURS-EN | RTFx | Source |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`CohereLabs/cohere-transcribe-03-2026`** | Apache-2.0 | 2.0B / ~4,000 MB (BF16) | **5.42** | 1.25 | 2.37 | 8.15 | 10.84 | 9.33 | 3.08 | 2.49 | 5.87 | — | — | ~525 | [HF Card](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) |
+| **`ibm-granite/granite-speech-5.0-2b`** | Apache-2.0 | 2.0B / ~4,000 MB (BF16) | **5.06** | ~1.3* | ~2.5* | — | — | — | — | — | — | — | — | — | [HF Card](https://huggingface.co/ibm-granite/granite-speech-5.0-2b) |
+| **`ibm-granite/granite-speech-5.0-470m-turboctc`** | Apache-2.0 *(⚠️ `-nc` variant is Non-Commercial)* | 470M / ~940 MB (BF16) | **5.51** *(multiling)* / **5.00–5.78** *(EN)* *(4.85 `-nc`)* | ~1.3–1.4* | ~2.6–3.0* | — | — | — | — | — | — | — | — | **>12,600** | [HF Card](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) / [arXiv:2609.20104](https://arxiv.org/abs/2609.20104) |
+| **`ibm-granite/granite-speech-4.1-2b-nar`** | Apache-2.0 | 2.0B / ~4,000 MB (BF16) | **5.44** | 1.28 | 2.77 | 8.03 | 8.44 | 10.16 | 3.33 | 3.62 | 5.86 | — | — | ~1,820 (H100) | [HF Card](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar) / [arXiv:2603.08397](https://arxiv.org/abs/2603.08397) |
+| **`FermionResearch/Phonon-2`** | CC-BY-4.0 (weights) / Apache-2.0 (code) | 600M (2.1-bit QAT) / **164 MB** | **5.21** *(7-set avg†)* | 1.72 | 3.92 | 9.37 | 6.96 | 8.35 | 3.70 | — | 2.46 | — | — | ~180 (M5 ANE) / >1,000 (H100) | [HF Card](https://huggingface.co/FermionResearch/Phonon-2) / [Blog](https://www.fermionresearch.com/models/phonon-2) |
+| **`nvidia/canary-qwen-2.5b`** | CC-BY-4.0 | 2.5B / ~5,000 MB (BF16) | **5.63** | 1.60 | 3.10 | 10.18 | 10.42 | 9.41 | 1.90 | 2.72 | 5.66 | — | — | ~418 | [HF Card](https://huggingface.co/nvidia/canary-qwen-2.5b) |
+| **`nvidia/parakeet-tdt-0.6b-v2`** | CC-BY-4.0 | 600M / ~2,400 MB (FP32) / ~1,200 MB (FP16) | **6.05** | 1.69 | 3.19 | 11.16 | 11.15 | 9.74 | 2.17 | 3.38 | 5.95 | — | — | **2,940–3,380** | [HF Card](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) |
+| **`nvidia/parakeet-tdt-0.6b-v3`** | CC-BY-4.0 | 600M / ~2,500 MB (FP32) / ~1,200 MB (FP16) | **6.34** | 1.93 | 3.59 | 11.31 | 11.42 | 9.59 | 3.97 | 2.75 | 6.14 | — | — | ~2,500–3,000 | [HF Card](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) |
+| **`nvidia/parakeet-ctc-0.6b`** | CC-BY-4.0 | 600M / ~1,200 MB (FP16) | **~7.25** *(est. 8-set)* | 1.87 | 3.76 | 16.30 | 14.14 | 10.35 | 4.11 | 3.78 | 3.76 | — | — | >3,000 | [HF Card](https://huggingface.co/nvidia/parakeet-ctc-0.6b) |
+| **`nvidia/canary-1b-v2`** | CC-BY-4.0 | 1.0B / ~2,000 MB (FP16) | **7.15** | 2.18 | 3.56 | 16.01 | 11.79 | 10.82 | 2.28 | 4.29 | 6.25 | — | — | 749 | [HF Card](https://huggingface.co/nvidia/canary-1b-v2) |
+| **`Qwen/Qwen3-ASR-1.7B`** | Apache-2.0 | 1.7B / ~3,400 MB (BF16) | **~5.59–5.76** | 1.63 | 3.38 | ~7.81 | — | 8.45 | — | — | — | — | 3.35 | — | [HF Card](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) / [arXiv:2601.21337](https://arxiv.org/abs/2601.21337) |
+| **`Qwen/Qwen3-ASR-0.6B`** | Apache-2.0 | 0.6B / ~1,200 MB (BF16) | **~6.31** | 2.11 | 4.55 | — | — | 8.88 | — | — | — | — | 4.39 | up to 2,000 *(concurrent)* | [HF Card](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) / [arXiv:2601.21337](https://arxiv.org/abs/2601.21337) |
+| **`Reson8/Rumble-2-Flash`** *(2026)* | Apache-2.0 | 509M / ~1,000 MB (FP16) | **6.60** *(EN)* / **6.96** *(Multi)* | ~2.0 | — | 9.24 | 6.45 | 7.56 | 3.08 | — | 2.43 | — *(7.86 AppTek 14-accent)* | ~6.6 *(Multi-EU)* | **>7,000–8,000** | [HF Card](https://huggingface.co/Reson8/Rumble-2-Flash) |
+| **`UsefulSensors/moonshine-streaming-medium`** *(v2)* | MIT | 245M / ~490 MB (FP16) / ~245 MB (INT8) | **6.65** | 2.08 | 5.00 | 10.68 | 11.90 | 9.46 | 2.58 | 2.99 | 8.54 | — | — | Sub-100ms TTFT | [HF Collection](https://huggingface.co/UsefulSensors) / [arXiv:2602.12241](https://arxiv.org/abs/2602.12241) |
+| **`UsefulSensors/moonshine-streaming-small`** *(v2)* | MIT | 123M / ~246 MB (FP16) / ~123 MB (INT8) | **7.84** | 2.49 | 6.78 | 12.54 | 13.53 | 10.41 | 3.19 | 3.77 | 9.98 | — | — | Sub-100ms TTFT | [HF Card](https://huggingface.co/UsefulSensors/moonshine-streaming-small) / [arXiv:2602.12241](https://arxiv.org/abs/2602.12241) |
+| **`UsefulSensors/moonshine-streaming-tiny`** *(v2)* | MIT | 34M / ~68 MB (FP16) / ~34 MB (INT8) | **12.01** | 4.49 | 12.09 | 19.03 | 20.27 | 13.90 | 6.16 | 6.12 | 14.02 | — | — | ~50ms TTFT | [HF Card](https://huggingface.co/UsefulSensors/moonshine-streaming-tiny) / [arXiv:2602.12241](https://arxiv.org/abs/2602.12241) |
+| **`zai-org/GLM-ASR-Nano-2512`** | MIT | 1.5B active (~2B total) / ~3,000 MB (BF16) / ~1,300 MB (INT4) | — | 1.69–2.17 | 3.82–4.19 | 15.85 *(13.95 cln)* | 10.68 | 8.23 *(8.02 cln)* | — | — | — | — | 5.78–6.95 | — | [HF Card](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) |
+| **`mistralai/Voxtral-Mini-4B-Realtime-2602`** | Apache-2.0 | 4.0B (~0.97B enc + 3.4B LM) / ~8,000 MB (BF16) | — | 1.61 | 4.92 | 15.91 *(13.34 cln)* | 11.46 | 8.86 | 2.23 | — | 8.00 *(2.60 cln)* | — | ~4.9–5.9 *(Multi)* | 240–480ms streaming delay | [HF Card](https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602) |
+| **`kyutai/stt-2.6b-en`** *(also `stt-1b-en_fr`)* | CC-BY-4.0 | 2.6B / ~5,200 MB (BF16) | **6.40** *(~6.64)* | 1.70 | 4.32 | 12.17 | 10.99 | 9.81 | 2.03 | 3.35 | 6.79 | — | — | 88.37 | [HF Card](https://huggingface.co/kyutai/stt-2.6b-en) / [arXiv:2509.08753](https://arxiv.org/abs/2509.08753) |
+| **`openai/whisper-large-v3-turbo`** | MIT | 809M / ~1,600 MB (FP16) / ~800 MB (INT8) | **~7.75** *(est.)* | 2.10 | 4.24 | 16.13 | 11.63 | 10.14 | 2.79–2.97 | 3.57 | 7.02–11.87 | — | — | ~797 *(TRT/batched)* | [HF Card](https://huggingface.co/openai/whisper-large-v3-turbo) |
+| **`distil-whisper/distil-large-v3.5`** *(replaces `v3`)* | MIT | 756M / ~1,512 MB (FP16) | — | 2.37 | 5.04 | 14.63 | 11.29 | 9.84 | ~2.8–3.1 *(v3)* | 3.64 | ~6.8–7.2 *(v3)* | — | — | ~214–300 | [HF Card](https://huggingface.co/distil-whisper/distil-large-v3.5) |
+| **`nyrahealth/CrisperWhisper`** *(v1 / 2.0)* | **⚠️ NON-COMMERCIAL** *(Weights; Code MIT)* | 1.55B / ~3,100 MB (FP16) | **~6.47** *(v1 8-set)* | 1.74 | 3.97 | **8.72** | 12.37 | 10.27 | 2.71 | 3.35 | 8.61 | — | — | 3–5× faster in v2.0 | [HF Card](https://huggingface.co/nyrahealth/CrisperWhisper) / [arXiv:2607.18934](https://arxiv.org/abs/2607.18934) |
+| **`FunAudioLLM/SenseVoiceSmall`** | **⚠️ Custom OSS** *(FunASR Model License; Code MIT)* | 234M / ~470 MB (FP16) / ~230 MB (INT8) | — | 3.13–3.50 | 7.18–7.37 | — | — | — | — | — | — | — | — | Extremely fast (NAR CTC) | [HF Card](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) |
+| **`FireRedTeam/FireRedASR-AED`** *(+ `FireRedASR2S` 2026)* | Apache-2.0 | 1.1B (AED) / 8.3B (LLM) | — *(ZH SOTA: 3.05% CER)* | 1.93 *(AED)* / 1.73 *(LLM)* | 4.44 *(AED)* / 3.67 *(LLM)* | — | — | — | — | — | — | — | — | — | [GitHub](https://github.com/FireRedTeam/FireRedASR) |
+| **`microsoft/VibeVoice-ASR`** *(2026 newcomer)* | MIT | Long-form (60 min/pass, joint diarization) | **7.77** | 2.20 | — | — | 13.17 | — | — | 2.57 | — | — | — | — | [HF Hub](https://huggingface.co/microsoft) |
+| **`FunAudioLLM/Fun-ASR-Nano`** *(2026 newcomer)* | Apache-2.0 | 800M (SANM + Qwen) / ~1,600 MB | — *(ZH/EN/JA SOTA for 800M)* | — | — | — | — | — | — | — | — | — | — | — | [HF Hub](https://huggingface.co/FunAudioLLM) |
+| **`facebook/omniASR-LLM-7B`** *(2026 newcomer)* | Apache-2.0 | 7.0B / ~14,000 MB | — *(Multilingual track)* | — | — | — | — | — | — | — | — | — | — | — | [HF Hub](https://huggingface.co/facebook) |
+
+*\*Granite Speech 5.0 per-dataset numbers are published primarily as `.png` charts on the official Hugging Face cards; LibriSpeech ranges reflect reported family figures (`1.28–1.44%` clean, `2.50–3.06%` other).*
+*†Phonon-2's `5.21%` is a 7-set average excluding TEDLIUM and evaluated on cleaned VoxPopuli/Earnings-22 splits.*
+
+### Strategic Takeaways for SonoJot’s Model Ladder
+* **Tier 1 (`<150 MB`):** `moonshine-streaming-tiny` (34M, MIT) for true streaming `<50ms` TTFT; `moonshine-streaming-small` (123M INT8, MIT) for fast offline/streaming dictation.
+* **Tier 2 (`150–300 MB`):** **`FermionResearch/Phonon-2`** (`164 MB`, CC-BY-4.0, `5.21%` 7-set WER) is the undisputed 2026 accuracy/MB breakthrough—proving 2.1-bit QAT FastConformer-TDT destroys traditional `<500 MB` models. `moonshine-streaming-medium` INT8 (`~245 MB`, MIT) is the streaming counterpart.
+* **Tier 3 (`0.5–1.5 GB`):** **`granite-speech-5.0-470m-turboctc`** (Apache-2.0, `>12,600 RTFx`), **`parakeet-tdt-0.6b-v2/v3`** (CC-BY-4.0), **`Rumble-2-Flash`** (0.5B Apache-2.0, 40+ langs), and **`Qwen3-ASR-0.6B`** (Apache-2.0, 52 langs).
+* **Tier 4 (`1.5–2+ GB`):** **`CohereLabs/cohere-transcribe-03-2026`** (2B Apache-2.0, `5.42%` WER, `525 RTFx`), **`granite-speech-5.0-2b`** (`5.06%` WER, Apache-2.0), **`granite-speech-4.1-2b-nar`** (`5.44%` WER, `1,820 RTFx`), and **`Qwen3-ASR-1.7B`** (Apache-2.0) as offline/teacher baselines.
+
+---
+
+## Section 3 — Lagging Benchmarks vs. Real-World 2026 Evals
+
+Classic **OpenASR-7/8** is increasingly saturated (`~5.0–5.5%` WER) and systematically blind to the failure modes that break dictation, developer voice-coding, and meeting assistants. A modern 2026 SonoJot eval harness should pair OpenASR with **six next-generation evaluation dimensions**:
+
+1. **Structured Entity & Developer Dictation — VoiceCodeBench (`CTEM` & `TSR`)** ([arXiv:2608.28916](https://arxiv.org/abs/2608.28916) | Besimple AI & Vals AI, Aug 2026)
+   * **What it fixes:** Standard WER hides single-character corruptions in URLs, CLI flags, file paths, emails, account IDs, and snake_case variables (`300` workplace clips, `1,482` audited entities across 26 structured types, raw-audio-only with no prompt hints).
+   * **Metrics:** **CTEM** (Canonical Token/Entity Match) and **TSR** (Task Success Rate—strict 100% recovery of *all* entities in a clip). Even frontier 2026 models peak around **`~68–71%` TSR**, proving ~1/3 of real developer/workplace dictations still break downstream workflows despite ~5% OpenASR WER.
+2. **Global Accents & Dialect Fairness — EDACC & Long-Form CORAAL**
+   * **EDACC** (Edinburgh International Accents of English Corpus, ~40h dyadic calls across Nigerian, Jamaican, Indian, Kenyan, Southeast Asian, and L2 English): exposes massive gaps where models scoring `~2.7%` on clean US read speech degrade to **`~19%+` WER** on international spontaneous English.
+   * **CORAAL Long-Form & ICL-CORAAL** (Corpus of Regional African American Language): evaluates continuous unsegmented interviews (ATL, DCA/DCB, LES), where pre-trained Whisper models still hover around `~22%` WER—essential for catching demographic bias and long-form drift.
+3. **Real-Time Streaming Latency — Artificial Analysis `AA-WER v2.0` & `AA-WER Streaming`** ([artificialanalysis.ai/speech-to-text/streaming](https://artificialanalysis.ai/speech-to-text/streaming))
+   * **What it fixes:** Batch `RTFx` on H100s tells you nothing about live dictation responsiveness. `AA-WER v2.0` blends `AA-AgentTalk` (50%) + cleaned `VoxPopuli` (25%) + cleaned `Earnings22` (25%), while `AA-WER Streaming` triggers a Silero-VAD end-of-speech timer and measures **Time to First Partial Transcription** and **Time to Final Transcription** (seconds post-speech-end).
+4. **Local On-Device Efficiency — Apple Silicon (MLX / CoreML ANE) & Desktop CPU RTF**
+   * **What it fixes:** Datacenter batched RTFx (`batch=128` on H100) does not predict single-utterance (`batch=1`) local UX. SonoJot’s dashboard should report **`batch=1` RTF** (target `<0.10`, i.e., `>10×` real-time), **Cold-Start Load Time (ms)**, **Peak RSS/VRAM (MB)**, and **TTFT (ms)** across Apple Silicon (MLX/CoreML ANE, e.g., Phonon-2 doing 1h in ~20s on M5 ANE), x86 AVX2/AVX-512 CPU (`onnxruntime` / `whisper.cpp`), and consumer GPUs (RTX 5070).
+5. **Formatting, Punctuation, Truecasing & ITN — `PC-WER` & Punctuation/ITN F1**
+   * **What it fixes:** `whisper_normalizer` strips periods, commas, question marks, capitalization, and formatted numbers (`"February 4, 2026"`). Track **Punctuation Macro/Micro F1** (`.`, `,`, `?`, `!` — with `!` notoriously lagging), **ITN Exact-Match F1**, and **Punctuation-Case-aware WER (`PC-WER`)** ([arXiv:2311.17741](https://arxiv.org/abs/2311.17741)).
+6. **Disfluency, Entity Recall & Symmetric Normalization — `Beyond WER` & SpeechColab `mTER`**
+   * **Beyond WER** ([arXiv:2609.20828](https://arxiv.org/abs/2609.20828), Interspeech 2026) tracks **Named Entity Recall** and **Filled-Pause / Disfluency Recall** separately so clean-mode and verbatim-mode outputs can be scored without contradicting each other.
+   * **SpeechColab `mTER` & `GigaSpeechBench`** (~690h across 54 test subsets) uses Normalized Information Distance to eliminate asymmetric text-normalizer gaming across APIs and open checkpoints.
+
+---
+
+## Section 4 — Open-Source AI Research Sponsorship & Compute Grant Landscape (2026)
+
+| Program | Sponsor / Org | Award / Compute Tier | Primary Eligibility & Fit for SonoJot | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **Hugging Face ZeroGPU & Community GPU Grants** | Hugging Face | Free shared ZeroGPU (Blackwell/RTX Pro 6000) for up to 2 Spaces; discretionary dedicated GPU grants for public OSS demos | **Best immediate fit.** Open-source public Gradio Spaces (live SonoJot ASR benchmark/demo); requires public access & active maintenance; non-proprietary. | [huggingface.co/spaces](https://huggingface.co/spaces) |
+| **Mozilla Builders / Human-Scale AI Incubator** | Mozilla Foundation | Non-dilutive grants: up to **$100k** (Local AI cohorts) or **$300k+** (Human-Scale AI Incubator), equity-free | **Strongest cash fit.** Explicitly prioritizes *"small, intentional, tailored, privacy-first, local/on-device AI"* alternatives to centralized frontier models. | [builders.mozilla.org](https://builders.mozilla.org) |
+| **Google TPU Research Cloud (TRC)** | Google Research | Free temporary Cloud TPU slices (v4/newer; 30-day renewable cycles) | Open-source & non-commercial research with public code/model/paper release; requires **JAX or PyTorch/XLA** training pipeline. | [research.google/trc](https://sites.research.google/trc/) |
+| **NVIDIA Inception** | NVIDIA | Free (0% equity); partner cloud/DGX compute credits, hardware rebates, DLI training | Requires an **incorporated company** (`<10 yrs old`), ≥1 founder + ≥1 technical dev, working website, NVIDIA SDK/GPU use case (bootstrapped/pre-revenue eligible). | [nvidia.com/inception](https://www.nvidia.com/en-us/startups/) |
+| **NVIDIA Academic Grant Program** | NVIDIA | Up to **30,000 H100 GPU-hours**, DGX Cloud credits, or RTX/DGX Spark hardware | **University-only PI:** requires full-time faculty member at an accredited PhD-granting institution (possible via university lab collaboration). | [nvidia.com/academic-grants](https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/) |
+| **Microsoft for Startups Founders Hub** | Microsoft | Up to **$150,000** progressive Azure GPU/AI credits + GitHub tooling | **No VC backing required**; open to early-stage/bootstrapped incorporated software/AI ventures. | [startups.microsoft.com](https://www.microsoft.com/en-us/startups) |
+| **Google for Startups Cloud Program (AI Tier)** | Google Cloud | Up to **$350,000** GCP credits (AI startup tier) | Typically requires pre-seed to Series A VC/accelerator backing (check standard non-VC startup tier for smaller starter credits). | [cloud.google.com/startup](https://cloud.google.com/startup) |
+| **Modal for Startups / Academics** | Modal | Thousands in serverless H100/H200/B200 credits (up to **$10k** Academic; builder/startup tiers) | Ideal for bursty distillation, synthetic data curation, and evaluation sweeps without managing clusters. | [modal.com](https://modal.com) |
+| **NLnet Foundation (NGI / Open Internet Stack)** | NLnet (EU-backed) | **€5,000 – €50,000** equity-free grants (bi-monthly rolling deadlines: Jan/Mar/May/Jul/Sep/Nov) | Open-source privacy/local infrastructure & standards; open globally; enforces strict human-written proposal guidelines. | [nlnet.nl](https://nlnet.nl/propose/) |
+| **Sovereign Tech Fund (STF)** | Sovereign Tech Agency (Germany) | **€50,000+** equity-free maintenance & development contracts | Global eligibility, but strictly targets **foundational, widely adopted open-source infrastructure** (e.g., core OSS audio/inference libraries), not early prototypes. | [sovereign.tech](https://www.sovereign.tech) |
+| **GitHub Sponsors / Secure Open Source Fund** | GitHub / Microsoft FOSS Fund | Community/corporate recurring sponsorship + **$10,000** Secure OSS Fund grants | Transparent recurring community/corporate funding; Secure OSS Fund requires demonstrated public adoption. | [github.com/sponsors](https://github.com/sponsors) |
+| **GitHub Sponsors / Direct Compute Grants** | Direct sponsorship & hardware partnerships | Transparent open-research sponsorship & GPU credits | Enables community backers and hardware partners to fund reproducible public ASR milestones. | [Discussions](https://github.com/Cody-Stevens/sonojot/discussions) |
+| **Amazon Research Awards (ARA) & Cloud Credits for Research** | AWS | Up to **$80k cash + $40k AWS credits** (ARA); variable research credits | ARA requires academic PI; AWS Cloud Credits for Research supports publicly available open-data/science-as-a-service platforms. | [amazon.science/research-awards](https://www.amazon.science/research-awards) |
+| **AI Grant / Prime Intellect / Together AI Compute Grants** | Independent / Cloud | **$5k–$50k** (AI Grant) / **$500–$100k+** GPU credits for open-source AI training | Specifically built for indie OSS AI researchers releasing open weights and tooling (e.g., `llama-cpp` / GGUF / distributed training ecosystems). | [aigrant.com](https://aigrant.com) |
+
+### Practical Funding Sequence for SonoJot
+1. **Immediate (No Entity Required):** Launch an interactive public **SonoJot Benchmark & Demo Space** on Hugging Face (apply for **HF Community GPU Grant**), set up **Direct Compute Grants / GitHub Discussions + GitHub Sponsors**, and apply to **Google TRC** (if willing to run JAX/Torch-XLA teacher/QAT experiments) and **NLnet** (for open local privacy-first speech infrastructure).
+2. **Near-Term (High-Leverage Cash + Burst GPUs):** Pitch **Mozilla Builders / Human-Scale AI Incubator** (near-100% thesis match for small, local, privacy-preserving speech models) and **Modal** / **Prime Intellect** compute grants for A100/H100 distillation bursts.
+3. **Once Incorporated (Even Bootstrapped/Pre-Revenue):** Apply to **NVIDIA Inception** and **Microsoft for Startups Founders Hub** (`$150k` Azure credits without VC backing).

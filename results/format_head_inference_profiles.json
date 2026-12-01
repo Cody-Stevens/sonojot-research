@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "calibration_provenance": {
+    "dataset": "train_mini/dev.jsonl (strictly clean-room permissive dev: AMI-IHM, AMI-SDM, LS-other, VoxPopuli)",
+    "n_formatted_utts": 2044,
+    "formatbench_v1_touched": false,
+    "private_data_touched": false
+  },
+  "global_thresholds": {
+    "tau_del_dict": 0.85,
+    "tau_del_meet": 0.8,
+    "mode_a_case_cap_bias": -0.3,
+    "mode_a_case_upper_bias": -0.3
+  },
+  "tiers": {
+    "desktop": {
+      "mode_a": {
+        "description": "Standalone full FormatHead (audio+prosody or text-only fallback)",
+        "tau_del_dict": 0.85,
+        "tau_del_meet": 0.8,
+        "case_cap_bias": -0.3,
+        "case_upper_bias": -0.3,
+        "p_override_punct": 0.0,
+        "p_override_case": 0.0
+      },
+      "mode_b": {
+        "description": "Residual surface-preserving FormatHead (always applies 13-type BIO ITN + disfluency del; overrides raw ASR punct/case only above dev-calibrated confidence)",
+        "tau_del_dict": 0.85,
+        "tau_del_meet": 0.8,
+        "case_cap_bias": -0.3,
+        "case_upper_bias": -0.3,
+        "p_override_punct": 0.95,
+        "p_override_case": 0.98
+      },
+      "dev_cal_metrics": {
+        "raw": {
+          "pc_wer": 9.431,
+          "openasr_wer": 3.154,
+          "sent_f1": 0.9143,
+          "comma_f1": 0.7653,
+          "question_f1": 0.8286,
+          "case_f1": 0.9324,
+          "itn_pct": 11.11
+        },
+        "mode_a": {
+          "pc_wer": 12.108,
+          "openasr_wer": 3.172,
+          "sent_f1": 0.8866,
+          "comma_f1": 0.7248,
+          "question_f1": 0.7378,
+          "case_f1": 0.892,
+          "itn_pct": 100.0,
+          "wdel_per_1k": 0.04
+        },
+        "mode_b": {
+          "pc_wer": 9.52,
+          "openasr_wer": 3.172,
+          "sent_f1": 0.9116,
+          "comma_f1": 0.7789,
+          "question_f1": 0.8333,
+          "case_f1": 0.9461,
+          "itn_pct": 100.0,
+          "wdel_per_1k": 0.04
+        }
+      }
+    },
+    "mobile": {
+      "mode_a": {
+        "description": "Standalone full FormatHead (audio+prosody or text-only fallback)",
+        "tau_del_dict": 0.85,
+        "tau_del_meet": 0.8,
+        "case_cap_bias": -0.3,
+        "case_upper_bias": -0.3,
+        "p_override_punct": 0.0,
+        "p_override_case": 0.0
+      },
+      "mode_b": {
+        "description": "Residual surface-preserving FormatHead (always applies 13-type BIO ITN + disfluency del; overrides raw ASR punct/case only above dev-calibrated confidence)",
+        "tau_del_dict": 0.85,
+        "tau_del_meet": 0.8,
+        "case_cap_bias": -0.3,
+        "case_upper_bias": -0.3,
+        "p_override_punct": 1.01,
+        "p_override_case": 0.98
+      },
+      "dev_cal_metrics": {
+        "raw": {
+          "pc_wer": 11.816,
+          "openasr_wer": 4.928,
+          "sent_f1": 0.9028,
+          "comma_f1": 0.7275,
+          "question_f1": 0.7398,
+          "case_f1": 0.9207,
+          "itn_pct": 11.11
+        },
+        "mode_a": {
+          "pc_wer": 14.534,
+          "openasr_wer": 4.954,
+          "sent_f1": 0.8823,
+          "comma_f1": 0.6964,
+          "question_f1": 0.6603,
+          "case_f1": 0.8791,
+          "itn_pct": 88.89,
+          "wdel_per_1k": 0.04
+        },
+        "mode_b": {
+          "pc_wer": 11.88,
+          "openasr_wer": 4.954,
+          "sent_f1": 0.9021,
+          "comma_f1": 0.7308,
+          "question_f1": 0.7398,
+          "case_f1": 0.9333,
+          "itn_pct": 88.89,
+          "wdel_per_1k": 0.04
+        }
+      }
+    },
+    "micro": {
+      "mode_a": {
+        "description": "Standalone full FormatHead (audio+prosody or text-only fallback)",
+        "tau_del_dict": 0.85,
+        "tau_del_meet": 0.8,
+        "case_cap_bias": -0.3,
+        "case_upper_bias": -0.3,
+        "p_override_punct": 0.0,
+        "p_override_case": 0.0
+      },
+      "mode_b": {
+        "description": "Residual surface-preserving FormatHead (always applies 13-type BIO ITN + disfluency del; overrides raw ASR punct/case only above dev-calibrated confidence)",
+        "tau_del_dict": 0.85,
+        "tau_del_meet": 0.8,
+        "case_cap_bias": 0.0,
+        "case_upper_bias": 0.0,
+        "p_override_punct": 1.01,
+        "p_override_case": 1.01
+      },
+      "dev_cal_metrics": {
+        "raw": {
+          "pc_wer": 10.103,
+          "openasr_wer": 5.825,
+          "sent_f1": 0.9338,
+          "comma_f1": 0.8142,
+          "question_f1": 0.8563,
+          "case_f1": 0.9551,
+          "itn_pct": 0.0
+        },
+        "mode_a": {
+          "pc_wer": 13.888,
+          "openasr_wer": 5.88,
+          "sent_f1": 0.9015,
+          "comma_f1": 0.7103,
+          "question_f1": 0.7232,
+          "case_f1": 0.9027,
+          "itn_pct": 100.0,
+          "wdel_per_1k": 0.04
+        },
+        "mode_b": {
+          "pc_wer": 10.663,
+          "openasr_wer": 5.88,
+          "sent_f1": 0.933,
+          "comma_f1": 0.8122,
+          "question_f1": 0.8563,
+          "case_f1": 0.9532,
+          "itn_pct": 100.0,
+          "wdel_per_1k": 0.04
+        }
+      }
+    }
+  }
+}
