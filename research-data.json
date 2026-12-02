@@ -1,22 +1,25 @@
 {
   "meta": {
     "title": "SonoJot Open ASR Research",
-    "updatedAt": "2026-12-01T06:35:00Z",
-    "tagline": "Fast, private, ultra-low-latency local speech recognition \u2014 open weights, reproducible benchmarks, and transparent research.",
+    "updatedAt": "2026-12-02T14:55:00Z",
+    "tagline": "Fast, private, ultra-low-latency local speech recognition — open weights, reproducible benchmarks, and transparent research.",
     "repoUrl": "https://github.com/Cody-Stevens/sonojot-research",
     "sourceRepoUrl": "https://github.com/Cody-Stevens/sonojot",
     "hfOrgUrl": "https://huggingface.co/SonoJot",
+    "formatHeadUrl": "https://huggingface.co/SonoJot/sonojot-format-head-en-v1",
     "appUrl": "https://sonojot.com",
     "discussionsUrl": "https://github.com/Cody-Stevens/sonojot/discussions",
     "sponsorUrl": "mailto:support@sonojot.com?subject=SonoJot%20Research%20Sponsorship",
     "pagesUrl": "https://cody-stevens.github.io/sonojot-research/",
-    "provenanceNote": "Zero benchmark leakage and 0% private audio apply to all SonoJot fine-tuning, distillation, calibration, KenLM, and Format Head training. Upstream base checkpoints carry their own published training disclosures (e.g., IBM Granite-5.0-470M discloses 150h AMI and 105h Earnings-22 in upstream pretraining)."
+    "provenanceNote": "Zero benchmark leakage and 0% private audio apply to all SonoJot fine-tuning, distillation, calibration, KenLM, and Format Head training. Upstream base checkpoints carry their own published training disclosures (e.g., IBM Granite-5.0-470M discloses 150h AMI and 105h Earnings-22 in upstream pretraining).",
+    "schemaVersion": 2
   },
   "tiers": [
     {
       "id": "micro",
-      "tier": "Tier 1 \u00b7 Micro",
+      "tier": "Tier 1 · Micro",
       "name": "SonoJot Micro EN v1",
+      "hfUrl": "https://huggingface.co/SonoJot/sonojot-micro-en-v1",
       "sizeMb": 68.5,
       "altSize": "74.8 MB (b64)",
       "license": "CC-BY-4.0",
@@ -25,13 +28,14 @@
       "edacc": 16.63,
       "amiSdm": 35.26,
       "fleurs": 7.84,
-      "cpuRtfx": "79\u201386\u00d7 4T CPU",
+      "cpuRtfx": "79–86× 4T CPU",
       "summary": "Ultra-light 17L FastConformer 4-bit Gram-GPTQ built for phones, browsers, and instant CPU dictation."
     },
     {
       "id": "mobile",
-      "tier": "Tier 2 \u00b7 Mobile",
+      "tier": "Tier 2 · Mobile",
       "name": "SonoJot Mobile EN v1",
+      "hfUrl": "https://huggingface.co/SonoJot/sonojot-mobile-en-v1",
       "sizeMb": 136.3,
       "ramMb": 629,
       "license": "Apache-2.0",
@@ -40,13 +44,14 @@
       "edacc": 18.29,
       "amiSdm": 25.22,
       "fleurs": 9.5,
-      "cpuRtfx": "96\u2013138\u00d7 4T CPU",
+      "cpuRtfx": "96–138× 4T CPU",
       "summary": "8-layer EN-vocab Granite-CTC + 5.24 MB KenLM v2 + Blank-Skip (-15% CPU) at less than half the RAM of 164 MB competitors."
     },
     {
       "id": "desktop",
-      "tier": "Tier 3 \u00b7 Desktop Live",
+      "tier": "Tier 3 · Desktop Live",
       "name": "SonoJot Desktop Live EN v1",
+      "hfUrl": "https://huggingface.co/SonoJot/sonojot-desktop-en-v1",
       "sizeMb": 263.5,
       "ramMb": 1057,
       "license": "Apache-2.0",
@@ -55,13 +60,14 @@
       "edacc": 14.71,
       "amiSdm": 21.99,
       "fleurs": 6.34,
-      "cpuRtfx": "68\u201386\u00d7 4T CPU",
+      "cpuRtfx": "68–86× 4T CPU",
       "summary": "Flagship sub-300 MB CPU engine beating 4.13 GB 2B models on Fast-5, AMI-SDM, Earnings-22, and EDACC at 1/16th disk size."
     },
     {
       "id": "ultra",
-      "tier": "Tier 4 \u00b7 Ultra",
+      "tier": "Tier 4 · Ultra",
       "name": "SonoJot Ultra EN v1 (+ CTC-Rescore)",
+      "hfUrl": "https://huggingface.co/SonoJot/sonojot-ultra-en-v1",
       "sizeMb": 1370.6,
       "pairedSizeMb": 1630.0,
       "license": "Apache-2.0",
@@ -70,7 +76,7 @@
       "edacc": 12.14,
       "amiSdm": 26.65,
       "fleurs": 4.99,
-      "cpuRtfx": "40.3\u00d7 GPU (3.06\u00d7 spec)",
+      "cpuRtfx": "40.3× GPU (3.06× spec)",
       "summary": "4-bit Gram-GPTQ Speech-LLM (near-BF16 deltas: 12.66% vs 12.63% EDACC) paired with Desktop CTC rescoring (5.65% local OA-7, 12.14% EDACC, 4.99% FLEURS)."
     }
   ],
@@ -86,8 +92,15 @@
         "edacc": 16.63,
         "amiSdm": 35.26,
         "fleurs": 7.84,
-        "speed": "79\u00d7 4T CPU",
-        "src": "Same-Harness"
+        "speed": "79× 4T CPU",
+        "src": "Same-Harness",
+        "id": "sonojot-micro-en-v1",
+        "appIds": [
+          "sonojot-micro-en-v1"
+        ],
+        "shortName": "SonoJot Micro",
+        "version": "v1",
+        "device": "cpu"
       },
       {
         "name": "SonoJot Micro (74.8 MB)",
@@ -99,8 +112,14 @@
         "edacc": 16.47,
         "amiSdm": 35.11,
         "fleurs": 7.73,
-        "speed": "86\u00d7 4T CPU",
-        "src": "Same-Harness"
+        "speed": "86× 4T CPU",
+        "src": "Same-Harness",
+        "id": "sonojot-micro-en-v1-b64",
+        "appIds": [],
+        "shortName": "Micro 74.8 MB",
+        "version": "v1",
+        "device": "cpu",
+        "chartPrimary": false
       },
       {
         "name": "SonoJot Mobile EN v1",
@@ -112,8 +131,16 @@
         "edacc": 18.29,
         "amiSdm": 25.22,
         "fleurs": 9.5,
-        "speed": "96\u2013138\u00d7 CPU",
-        "src": "Same-Harness"
+        "speed": "96–138× CPU",
+        "src": "Same-Harness",
+        "id": "sonojot-mobile-en-v1",
+        "appIds": [
+          "sonojot-mobile-en-v1"
+        ],
+        "shortName": "SonoJot Mobile",
+        "version": "v1",
+        "device": "cpu",
+        "ramMb": 629
       },
       {
         "name": "SonoJot Desktop Live EN v1",
@@ -125,8 +152,16 @@
         "edacc": 14.71,
         "amiSdm": 21.99,
         "fleurs": 6.34,
-        "speed": "68\u201386\u00d7 CPU",
-        "src": "Same-Harness"
+        "speed": "68–86× CPU",
+        "src": "Same-Harness",
+        "id": "sonojot-desktop-en-v1",
+        "appIds": [
+          "sonojot-desktop-en-v1"
+        ],
+        "shortName": "Desktop Live",
+        "version": "v1",
+        "device": "cpu",
+        "ramMb": 1057
       },
       {
         "name": "SonoJot Ultra g2 (Standalone)",
@@ -138,8 +173,15 @@
         "edacc": 12.66,
         "amiSdm": 29.28,
         "fleurs": 4.73,
-        "speed": "40\u00d7 GPU",
-        "src": "Same-Harness"
+        "speed": "40× GPU",
+        "src": "Same-Harness",
+        "id": "sonojot-ultra-en-v1",
+        "appIds": [
+          "sonojot-ultra-en-v1"
+        ],
+        "shortName": "SonoJot Ultra",
+        "version": "v1",
+        "device": "gpu"
       },
       {
         "name": "SonoJot Ultra + CTC-Rescore",
@@ -151,8 +193,15 @@
         "edacc": 12.14,
         "amiSdm": 26.65,
         "fleurs": 4.99,
-        "speed": "25\u00d7 GPU",
-        "src": "Same-Harness"
+        "speed": "25× GPU",
+        "src": "Same-Harness",
+        "id": "sonojot-ultra-ctc-en-v1",
+        "appIds": [
+          "sonojot-ultra-ctc-en-v1"
+        ],
+        "shortName": "Ultra + CTC",
+        "version": "v1",
+        "device": "gpu"
       },
       {
         "name": "FermionResearch Phonon-2",
@@ -164,8 +213,13 @@
         "edacc": 15.24,
         "amiSdm": 29.87,
         "fleurs": 7.2,
-        "speed": "151\u00d7 CPU (1.4GB RAM)",
-        "src": "Same-Harness (OA-7 Creator)"
+        "speed": "151× CPU (1.4GB RAM)",
+        "src": "Same-Harness (OA-7 Creator)",
+        "id": "phonon-2",
+        "appIds": [],
+        "shortName": "Phonon-2",
+        "device": "cpu",
+        "ramMb": 1404
       },
       {
         "name": "Moonshine-v2 Medium",
@@ -177,8 +231,14 @@
         "edacc": null,
         "amiSdm": null,
         "fleurs": null,
-        "speed": "8.3\u00d7 4T CPU",
-        "src": "Same-Harness (OA-7 Paper)"
+        "speed": "8.3× 4T CPU",
+        "src": "Same-Harness (OA-7 Paper)",
+        "id": "moonshine-medium",
+        "appIds": [
+          "moonshine-medium"
+        ],
+        "shortName": "Moonshine Medium",
+        "device": "cpu"
       },
       {
         "name": "NVIDIA Parakeet-TDT-0.6B-v2",
@@ -191,7 +251,14 @@
         "amiSdm": 29.1,
         "fleurs": 5.91,
         "speed": "GPU",
-        "src": "Official HF / Measured"
+        "src": "Official HF / Measured",
+        "id": "parakeet-tdt-0.6b-v2",
+        "appIds": [
+          "parakeet-tdt-0.6b-v2",
+          "parakeet-tdt-0.6b-v2-fp16-cuda"
+        ],
+        "shortName": "Parakeet v2",
+        "device": "gpu"
       },
       {
         "name": "OpenAI Whisper-large-v3-turbo",
@@ -204,7 +271,15 @@
         "amiSdm": null,
         "fleurs": null,
         "speed": "GPU",
-        "src": "Official HF"
+        "src": "Official HF",
+        "id": "whisper-large-v3-turbo",
+        "appIds": [
+          "whisper-large-v3-turbo",
+          "whisper-turbo-metal",
+          "whisper-large-v3-turbo-fp32-cuda"
+        ],
+        "shortName": "Whisper Turbo",
+        "device": "gpu"
       },
       {
         "name": "IBM Granite-5.0-470M-TurboCTC",
@@ -217,7 +292,11 @@
         "amiSdm": 24.47,
         "fleurs": 6.53,
         "speed": "GPU BF16",
-        "src": "Same-Harness"
+        "src": "Same-Harness",
+        "id": "granite-5.0-470m-turboctc",
+        "appIds": [],
+        "shortName": "Granite 470M",
+        "device": "gpu"
       },
       {
         "name": "Cohere Transcribe 03-2026 (2B)",
@@ -229,8 +308,12 @@
         "edacc": 15.73,
         "amiSdm": 22.52,
         "fleurs": 6.27,
-        "speed": "478\u00d7 GPU / 9.9\u00d7 CPU",
-        "src": "Same-Harness (OA-7 HF)"
+        "speed": "478× GPU / 9.9× CPU",
+        "src": "Same-Harness (OA-7 HF)",
+        "id": "cohere-transcribe-03-2026",
+        "appIds": [],
+        "shortName": "Cohere 2B",
+        "device": "gpu"
       },
       {
         "name": "Qwen3-ASR-1.7B (Stock BF16)",
@@ -243,7 +326,18 @@
         "amiSdm": 29.4,
         "fleurs": 4.7,
         "speed": "GPU BF16",
-        "src": "Same-Harness (OA-7 Paper)"
+        "src": "Same-Harness (OA-7 Paper)",
+        "id": "qwen3-asr-1.7b",
+        "appIds": [
+          "qwen3-asr-1.7b-q8-cuda",
+          "qwen3-asr-1.7b-q4-cpu",
+          "qwen3-asr-1.7b-q8-metal",
+          "qwen3-asr-1.7b-q4-metal",
+          "qwen3-asr-1.7b",
+          "qwen3-asr-1.7b-fp16-cuda"
+        ],
+        "shortName": "Qwen3-ASR 1.7B",
+        "device": "gpu"
       },
       {
         "name": "NVIDIA Canary-Qwen-2.5B",
@@ -256,12 +350,16 @@
         "amiSdm": 32.16,
         "fleurs": 5.07,
         "speed": "GPU BF16",
-        "src": "Same-Harness (OA-7 HF)"
+        "src": "Same-Harness (OA-7 HF)",
+        "id": "canary-qwen-2.5b",
+        "appIds": [],
+        "shortName": "Canary-Qwen 2.5B",
+        "device": "gpu"
       }
     ],
     "multilingual": [
       {
-        "name": "SonoJot Ultra Multilingual Pack (Planned \u2014 0 CU)",
+        "name": "SonoJot Ultra Multilingual Pack (Planned — 0 CU)",
         "kind": "sonojot",
         "license": "Apache-2.0",
         "sizeMb": 1550.0,
@@ -486,7 +584,7 @@
     "worked": [
       {
         "title": "All-Layer 4-Bit Gram-GPTQ + EN-Vocab Surgery",
-        "impact": "945 MB \u2192 259 MB Desktop; 3.8 GB \u2192 1.37 GB Ultra with ~0.00 pp WER loss",
+        "impact": "945 MB → 259 MB Desktop; 3.8 GB → 1.37 GB Ultra with ~0.00 pp WER loss",
         "detail": "Calibrating inverse-Hessian quantization per block on 128 public clips + stripping non-English vocabulary rows preserves FP32 accuracy at 1/4th the footprint."
       },
       {
@@ -506,7 +604,7 @@
       },
       {
         "title": "DSP-Native + Blank-Margin Training & Lightweight ORT",
-        "impact": "-2.48 pp far-field AMI-SDM vs stock 945 MB BF16 Granite \u00b7 -81 MB Mobile peak RAM",
+        "impact": "-2.48 pp far-field AMI-SDM vs stock 945 MB BF16 Granite · -81 MB Mobile peak RAM",
         "detail": "Training natively with Soft-Knee DSP, room reverb, and +0.4 blank margin dramatically reduces quiet/far-field deletions."
       }
     ],
@@ -520,7 +618,7 @@
         "reason": "0 of 92 zero-backprop acoustic adaptation configurations passed across speakers; front-end calibration actively hurt clean speech up to +1.1 pp. Typed hotwords won 6/6."
       },
       {
-        "title": "Learned Confidence Routers (Desktop \u2194 Ultra)",
+        "title": "Learned Confidence Routers (Desktop ↔ Ultra)",
         "reason": "Acoustic/entropy routing overfit dev domain distributions and failed cross-family generalization on accented speech."
       },
       {
@@ -583,7 +681,7 @@
     },
     {
       "tier": "Research Sponsor",
-      "amount": "$2.5k\u2013$10k/yr or compute credits",
+      "amount": "$2.5k–$10k/yr or compute credits",
       "perks": "Logo & link on /research and release essays, priority hardware backend profiling (CoreML / TensorRT / DirectML / WebGPU)."
     },
     {
