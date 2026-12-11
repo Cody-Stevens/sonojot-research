@@ -1,17 +1,19 @@
 # SonoJot Open ASR Research
 
-Public research portal, reproducible benchmark ledgers, open lab notebook (including negative results), and funding/time-gated roadmap for [SonoJot](https://sonojot.com) — local-first, low-latency speech recognition.
+Public speech recognition results and lab notebook for [SonoJot](https://sonojot.com). The December 11 snapshot includes Micro, Mobile, Desktop, Pro and Ultra. Experimental configurations appear alongside released models.
 
 - **Live Research Page:** https://cody-stevens.github.io/sonojot-research/
 - **SonoJot App:** https://sonojot.com ([source](https://github.com/Cody-Stevens/sonojot))
 - **Hugging Face Organization:** https://huggingface.co/SonoJot
 - **Discussions & Feedback:** https://github.com/Cody-Stevens/sonojot/discussions
 
-## Provenance & Clean-Room Guarantee
+## Reading the current results
 
-Zero benchmark leakage and 0% private audio apply to all SonoJot fine-tuning, distillation, calibration, KenLM language models, and Format Head training. Upstream base checkpoints carry their own published training disclosures (for example, IBM `granite-speech-5.0-470m-turboctc` discloses 150h AMI and 105h Earnings-22 in upstream pretraining).
+The portal and desktop app read [research-data.json](./research-data.json). Current English rows carry `series: test10` and the run and decoder in `src`. OpenASR-7 is our mean of seven public sets. Upstream models may have seen parts of those datasets during pretraining. The Fast-5 archive keeps the earlier protocol and vendor figures separate.
 
-## Locked English v1 Lineup (Public Benchmarks)
+FieldBench v2 uses fixed subsets of [Google SVQ](https://huggingface.co/datasets/google/svq) and [Monsoon](https://huggingface.co/datasets/VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN). Each row specifies the preset used for all four measurements. The FLEURS language pack table compares beam-4 runs against the Wave 13 baseline. Thai and Hindi use character error rates.
+
+## English v1 archive
 
 | Tier | Model | License | Size | OpenASR-7 | Fast-5 | AMI-SDM | EDACC | FLEURS-EN | Speed |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |

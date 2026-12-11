@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "SonoJot Open ASR Research",
-    "updatedAt": "2026-12-02T14:55:00Z",
+    "updatedAt": "2026-12-11T22:42:34Z",
     "tagline": "Fast, private, ultra-low-latency local speech recognition — open weights, reproducible benchmarks, and transparent research.",
     "repoUrl": "https://github.com/Cody-Stevens/sonojot-research",
     "sourceRepoUrl": "https://github.com/Cody-Stevens/sonojot",
@@ -10,8 +10,8 @@
     "appUrl": "https://sonojot.com",
     "discussionsUrl": "https://github.com/Cody-Stevens/sonojot/discussions",
     "sponsorUrl": "mailto:support@sonojot.com?subject=SonoJot%20Research%20Sponsorship",
-    "pagesUrl": "https://cody-stevens.github.io/sonojot-research/",
-    "provenanceNote": "Zero benchmark leakage and 0% private audio apply to all SonoJot fine-tuning, distillation, calibration, KenLM, and Format Head training. Upstream base checkpoints carry their own published training disclosures (e.g., IBM Granite-5.0-470M discloses 150h AMI and 105h Earnings-22 in upstream pretraining).",
+    "pagesUrl": "https://sonojot.com/research",
+    "provenanceNote": "These v1 figures use the original evaluation protocol. Base models can include benchmark audio in pretraining. IBM discloses 150 hours of AMI and 105 hours of Earnings-22 for Granite Speech 5.0.",
     "schemaVersion": 2
   },
   "tiers": [
@@ -355,6 +355,166 @@
         "appIds": [],
         "shortName": "Canary-Qwen 2.5B",
         "device": "gpu"
+      },
+      {
+        "id": "sonojot-micro-en-v2",
+        "name": "SonoJot Micro v2",
+        "shortName": "Micro v2",
+        "kind": "sonojot",
+        "sizeMb": 68.5,
+        "oa7": 7.246,
+        "amiSdm": 33.936,
+        "edacc": 15.302,
+        "fleurs": 5.822,
+        "src": "Wave 25 · beam 4",
+        "series": "test10",
+        "appIds": [
+          "sonojot-micro-en-v2"
+        ]
+      },
+      {
+        "id": "sonojot-mobile-v33",
+        "name": "SonoJot Mobile v3.3",
+        "shortName": "Mobile v3.3",
+        "kind": "sonojot",
+        "sizeMb": 167.85,
+        "oa7": 6.229,
+        "amiSdm": 22.449,
+        "edacc": 15.491,
+        "fleurs": 5.898,
+        "src": "Wave 14 · KenLM",
+        "series": "test10",
+        "appIds": []
+      },
+      {
+        "id": "sonojot-desktop-v3",
+        "name": "SonoJot Desktop v3",
+        "shortName": "Desktop v3",
+        "kind": "sonojot",
+        "sizeMb": 250,
+        "oa7": 5.534,
+        "amiSdm": 19.851,
+        "edacc": 13.799,
+        "fleurs": 4.572,
+        "src": "Wave 25 · KenLM",
+        "series": "test10",
+        "appIds": []
+      },
+      {
+        "id": "cohere-2-nano-q4",
+        "name": "Cohere 2.0 Nano Q4",
+        "shortName": "Cohere 2.0 Nano Q4",
+        "kind": "permissive",
+        "sizeMb": 251,
+        "oa7": 6.015,
+        "amiSdm": 27.944,
+        "edacc": 12.012,
+        "fleurs": 4.061,
+        "src": "Wave 25 · beam 4, LP 0.8",
+        "series": "test10",
+        "appIds": [],
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "sonojot-pro-v55",
+        "name": "SonoJot Pro v5.5",
+        "shortName": "Pro v5.5",
+        "kind": "sonojot",
+        "sizeMb": 490.9,
+        "oa7": 5.32,
+        "amiSdm": 19.563,
+        "edacc": 13.302,
+        "fleurs": 3.909,
+        "src": "Wave 22 · K16u, full",
+        "series": "test10",
+        "appIds": []
+      },
+      {
+        "id": "sonojot-pro-v6",
+        "name": "SonoJot Pro v6",
+        "shortName": "Pro v6",
+        "kind": "sonojot",
+        "sizeMb": 926.9,
+        "oa7": 5.286,
+        "amiSdm": 19.425,
+        "edacc": 13.302,
+        "fleurs": 3.867,
+        "src": "Wave 23 · linear, K16u, full",
+        "series": "test10",
+        "appIds": []
+      },
+      {
+        "id": "cohere-2-2b-q4",
+        "name": "Cohere 2.0 2B Q4",
+        "shortName": "Cohere 2.0 2B Q4",
+        "kind": "permissive",
+        "sizeMb": 1150,
+        "oa7": 5.547,
+        "amiSdm": 25.48,
+        "edacc": 10.9,
+        "fleurs": 3.2,
+        "src": "Wave 25 · beam 4, LP 1.0",
+        "series": "test10",
+        "appIds": [],
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "sonojot-ultra-pro-v25",
+        "name": "SonoJot Ultra-Pro v2.5",
+        "shortName": "Ultra-Pro v2.5",
+        "kind": "sonojot",
+        "sizeMb": 1405.2,
+        "src": "Wave 19 · K16u, full",
+        "series": "test10",
+        "appIds": [],
+        "chartPrimary": false,
+        "amiSdm": 19.315,
+        "oa7": 5.2,
+        "edacc": 12.462,
+        "fleurs": 3.508
+      },
+      {
+        "id": "sonojot-ultra-pro-v35",
+        "name": "SonoJot Ultra-Pro v3.5",
+        "shortName": "Ultra-Pro v3.5",
+        "kind": "sonojot",
+        "sizeMb": 1405.2,
+        "oa7": 5.125,
+        "amiSdm": 19.254,
+        "edacc": 12.379,
+        "fleurs": 3.419,
+        "src": "Wave 25 · K16u, full",
+        "series": "test10",
+        "appIds": []
+      },
+      {
+        "id": "sonojot-ultra-pro-v5",
+        "name": "SonoJot Ultra-Pro v5",
+        "shortName": "Ultra-Pro v5",
+        "kind": "sonojot",
+        "sizeMb": 2769,
+        "oa7": 5.125,
+        "amiSdm": 19.149,
+        "edacc": 12.308,
+        "fleurs": 3.398,
+        "src": "Wave 25 · lin8, K16u, full",
+        "series": "test10",
+        "appIds": []
+      },
+      {
+        "id": "sonojot-ultra-pro-v51",
+        "name": "SonoJot Ultra-Pro v5.1",
+        "shortName": "Ultra-Pro v5.1",
+        "kind": "sonojot",
+        "sizeMb": 2778,
+        "oa7": 5.134,
+        "amiSdm": 19.16,
+        "edacc": 12.533,
+        "fleurs": 3.419,
+        "src": "Wave 26 · lin6, K16u, full",
+        "series": "test10",
+        "appIds": [],
+        "chartPrimary": false
       }
     ],
     "multilingual": [
@@ -578,10 +738,227 @@
         "caseF1": 0.919,
         "realItnPct": 0.8
       }
+    ],
+    "fieldBenchV2": {
+      "date": "2026-12-11",
+      "svq": "google/svq@352536cc2f32",
+      "monsoon": "VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN@bc1da7b42ef6",
+      "rows": [
+        {
+          "name": "Micro v2",
+          "kind": "sonojot",
+          "sizeMb": 68.6,
+          "noise": 17.57,
+          "entity": 60.17,
+          "phone": 15.71,
+          "monsoon": 6.41,
+          "source": "27B · TDT"
+        },
+        {
+          "name": "Mobile v3.3",
+          "kind": "sonojot",
+          "sizeMb": 167.8,
+          "noise": 14.82,
+          "entity": 62.24,
+          "phone": 14.37,
+          "monsoon": 5.92,
+          "source": "27D · Clean-Strict"
+        },
+        {
+          "name": "Desktop v3",
+          "kind": "sonojot",
+          "sizeMb": 250,
+          "noise": 11.47,
+          "entity": 70.95,
+          "phone": 9.99,
+          "monsoon": 4.77,
+          "source": "27D · W8R"
+        },
+        {
+          "name": "Desktop Global v2",
+          "kind": "sonojot",
+          "sizeMb": 251,
+          "noise": 11.04,
+          "entity": 76.14,
+          "phone": 7.07,
+          "monsoon": 3.55,
+          "source": "27D · Nano, beam 4, LP 0.8"
+        },
+        {
+          "name": "Qwen3-ASR 0.6B Q4",
+          "kind": "reference",
+          "sizeMb": 436,
+          "noise": 13.94,
+          "entity": 69.09,
+          "phone": 13.02,
+          "monsoon": 4.94,
+          "source": "27D · standalone"
+        },
+        {
+          "name": "Pro v5.5",
+          "kind": "sonojot",
+          "sizeMb": 490.9,
+          "noise": 10.47,
+          "entity": 73.65,
+          "phone": 8.53,
+          "monsoon": 4.15,
+          "source": "27D · 16U4, full"
+        },
+        {
+          "name": "Pro v6",
+          "kind": "sonojot",
+          "sizeMb": 926.9,
+          "noise": 10.16,
+          "entity": 74.69,
+          "phone": 8.08,
+          "monsoon": 4.1,
+          "source": "27D · linear, full"
+        },
+        {
+          "name": "Cohere 2.0 2B Q4",
+          "kind": "reference",
+          "sizeMb": 1154.5,
+          "noise": 8.03,
+          "entity": 80.08,
+          "phone": 5.28,
+          "monsoon": 3.24,
+          "source": "27D · beam 4, LP 0.6"
+        },
+        {
+          "name": "Ultra g2",
+          "kind": "sonojot",
+          "sizeMb": 1371,
+          "noise": 9.31,
+          "entity": 76.56,
+          "phone": 8.64,
+          "monsoon": 3.97,
+          "source": "27D · SpecDec K16"
+        },
+        {
+          "name": "Ultra-Pro v3.5",
+          "kind": "sonojot",
+          "sizeMb": 1405.2,
+          "noise": 9.05,
+          "entity": 76.56,
+          "phone": 7.18,
+          "monsoon": 3.84,
+          "source": "27D · 16U4, full"
+        },
+        {
+          "name": "Ultra-Pro v5 · K16",
+          "kind": "sonojot",
+          "sizeMb": 2769,
+          "noise": 9.11,
+          "entity": 76.56,
+          "phone": 6.96,
+          "monsoon": 3.62,
+          "source": "27D · lin8, K16u, full"
+        },
+        {
+          "name": "Ultra-Pro v5 · K8",
+          "kind": "sonojot",
+          "sizeMb": 2769,
+          "noise": 8.88,
+          "entity": 76.56,
+          "phone": 6.96,
+          "monsoon": 3.59,
+          "source": "27D · lin8, K8u, full"
+        }
+      ]
+    },
+    "languagePacks": [
+      {
+        "language": "Swedish",
+        "metric": "WER",
+        "baseline": 25.15,
+        "current": 21.9,
+        "wave": 27,
+        "delta": -3.25,
+        "ci95": [
+          -4.01,
+          -2.49
+        ]
+      },
+      {
+        "language": "Turkish",
+        "metric": "WER",
+        "baseline": 24.17,
+        "current": 20.09,
+        "wave": 28,
+        "delta": -4.08,
+        "ci95": [
+          -4.92,
+          -3.28
+        ]
+      },
+      {
+        "language": "Russian",
+        "metric": "WER",
+        "baseline": 24.53,
+        "current": 20.56,
+        "wave": 28,
+        "delta": -3.97,
+        "ci95": [
+          -4.99,
+          -3.04
+        ]
+      },
+      {
+        "language": "Ukrainian",
+        "metric": "WER",
+        "baseline": 25.57,
+        "current": 20.92,
+        "wave": 28,
+        "delta": -4.66,
+        "ci95": [
+          -5.57,
+          -3.74
+        ]
+      },
+      {
+        "language": "Indonesian",
+        "metric": "WER",
+        "baseline": 12.99,
+        "current": 13.38,
+        "wave": 28,
+        "delta": 0.39,
+        "ci95": [
+          -0.37,
+          1.16
+        ]
+      },
+      {
+        "language": "Thai",
+        "metric": "CER",
+        "baseline": 13.37,
+        "current": 11.06,
+        "wave": 28,
+        "delta": -2.31,
+        "ci95": [
+          -3.4,
+          -1.27
+        ]
+      },
+      {
+        "language": "Hindi",
+        "metric": "CER",
+        "baseline": 10.19,
+        "current": 10.04,
+        "wave": 28,
+        "delta": -0.14,
+        "ci95": [
+          -1.19,
+          1.07
+        ]
+      }
     ]
   },
   "labNotebook": {
     "worked": [
+      {
+        "title": "Three models under 1 GB",
+        "detail": "We added Qwen to Pro v5.5 to create Pro v6. Pro v6 has a slightly lower word error rate on OpenASR-7 (5.286% vs 5.320%) but the model is almost twice as large."
+      },
       {
         "title": "All-Layer 4-Bit Gram-GPTQ + EN-Vocab Surgery",
         "impact": "945 MB → 259 MB Desktop; 3.8 GB → 1.37 GB Ultra with ~0.00 pp WER loss",
@@ -610,6 +987,10 @@
     ],
     "deadEnds": [
       {
+        "title": "Extra training for Ultra-Pro",
+        "reason": "After extra training, Ultra-Pro v5.1 is a statistical tie on OpenASR-7 (5.134% vs 5.125% word error) with v5."
+      },
+      {
         "title": "CE-SFT & Verbatim-AMI GRPO RL on Speech-LLMs",
         "reason": "Forced-alignment forensics proved 73% of extra insertions were real spoken disfluencies present in verbatim AMI labels that stock Qwen3 naturally edits out."
       },
@@ -633,44 +1014,19 @@
   },
   "roadmap": [
     {
-      "phase": "Phase 1",
-      "title": "English v1 HF Launch & Official Leaderboards",
-      "status": "Launch-Ready",
-      "timeGate": "Self-funded now",
-      "fundingGate": "4-Tier vault + FormatBench-v1 + VoiceCodeBench verified",
-      "detail": "Wave 1 reproducible English weights (Desktop-led), Open ASR + VoiceCodeBench + FormatBench-v1, interactive CPU Space, @sonojot/transcribe@0.2.0-next NPM upgrade."
+      "title": "English recognition",
+      "status": "Measured",
+      "detail": "Micro, Mobile, Desktop, Pro and Ultra have results on the same seven public tests. Pro and Ultra research builds include experimental decoders."
     },
     {
-      "phase": "Phase 2",
-      "title": "Production Clean-Room 6.2 MB Format Head (All 3 Edge Tiers)",
-      "status": "Complete & Verified",
-      "timeGate": "Done (64.3 CU A100 + 0-CU verify)",
-      "fundingGate": "Vaulted with 5/5 SHA256SUMS (Wave 2 v1.1 release)",
-      "detail": "Apache-2.0 multi-tier INT8 ONNX (6.12–6.25 MB, 0.49–0.50 ms 4T CPU, 763/763 ITN) strictly beating raw across Micro (18.99%), Mobile (18.80%), and Desktop (15.88% #1 FormatBench-v1)."
+      "title": "Speech in noisy places",
+      "status": "Measured",
+      "detail": "FieldBench v2 covers noise, phone audio, Indian English and exact entity matching. Standalone Cohere 2.0 2B leads on this sample."
     },
     {
-      "phase": "Phase 3",
-      "title": "English v2 Clean-Sweep (2.5-3b Mobile QAT + Ultra Decoding)",
-      "status": "Evaluated (20A)",
-      "timeGate": "Q2–Q3 (selective A100)",
-      "fundingGate": "$5k–$10k / 1,000 GPU-hrs for 4-teacher consensus w/ Cohere-2B",
-      "detail": "FP32 QAT Mobile (<160 MB) with 4-teacher consensus (+Cohere-2B) and zero-training Word Micro-ROVER Ultra decoding (Qwen3 weight training closed after Clean-to-Noisy AuT negative result)."
-    },
-    {
-      "phase": "Phase 4",
-      "title": "Multilingual Wave 1 (Modular ~12 MB EU Language Packs)",
-      "status": "0-CU Gate PASSED (+0.52 pp)",
-      "timeGate": "Q3–Q4 (parallel track)",
-      "fundingGate": "$15k–$25k unlocks ES/DE/FR/IT/PT simultaneously",
-      "detail": "Experimental Ultra full-vocab repo (30 languages + 22 Chinese dialects, 0 CU) + swappable ~12 MB EU packs on locked P9 trunk keeping English downloads byte-identical."
-    },
-    {
-      "phase": "Phase 5",
-      "title": "Multilingual Wave 2 (Global Non-Latin CJK/AR/HI Trunk)",
-      "status": "Horizon",
-      "timeGate": "2027+",
-      "fundingGate": "$50k+ Compute Partnership",
-      "detail": "Dedicated non-Latin trunk, 25+ EU languages, zero-switch Layer-4 LID (<0.5 ms)."
+      "title": "Multilingual desktop",
+      "status": "Evaluated",
+      "detail": "We tested seven language packs on FLEURS. Switching each pack off restored the original English output. The Indonesian refresh had a higher word error rate than the baseline."
     }
   ],
   "sponsors": [

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SonoJot Open ASR Research</title>
-  <meta name="description" content="Open speech recognition models from SonoJot, scored on public benchmarks (Fast-5, OpenASR-7, EDACC, FormatBench-v1, VoiceCodeBench), with an open lab notebook that includes negative results." />
+  <meta name="description" content="Compare local speech recognition models on FieldBench v2, OpenASR-7, FLEURS, FormatBench and VoiceCodeBench." />
   <meta name="theme-color" content="#f9f7ef" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#151815" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="./favicon.ico" sizes="48x48" />
@@ -64,13 +64,13 @@
       --ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
 
       --measure: 34ch;
-      --column: 68rem;
+      --column: 72rem;
 
       font-family: Stationery, "Iowan Old Style", Georgia, serif;
       font-synthesis: none;
       font-optical-sizing: auto;
       text-rendering: optimizeLegibility;
-      font-size: clamp(17px, 0.72vw + 13.2px, 20px);
+      font-size: clamp(16.5px, 0.55vw + 13.8px, 19.5px);
     }
 
     @supports (background-image: image-set(url("x.webp") 1x)) {
@@ -86,10 +86,10 @@
     :root,
     [data-theme="fog"] {
       --ink: #28352c;
-      --soft-ink: #5b6052;
+      --soft-ink: #575d4f;
       --desk: #e7e0cd;
       --sheet: #f9f7ef;
-      --card: #fffdf7;
+      --card: #f5f1e4;
       --raised: #fffdf7;
       --dye: #34432e;
       --dye-ink: #f6efdc;
@@ -134,14 +134,14 @@
       /* Lifted a step from #c6cbbe so small ledger type holds 4.5:1 on the
          charcoal card once the soft-light grain has brightened it. */
       --soft-ink: #d3d7ca;
-      --desk: #0b0d0d;
-      --sheet: #141a18;
-      --card: #1a211e;
+      --desk: #0d100f;
+      --sheet: #161c19;
+      --card: #1d2521;
       --raised: #232c27;
       --dye: #c7d1b7;
-      --dye-ink: #253024;
+      --dye-ink: #222d21;
       --edge: #1d251d;
-      --well: #10161042;
+      --well: #0f151178;
       --light: rgba(243, 238, 223, 0.12);
       --surface-highlight-color: rgba(243, 238, 223, 0.07);
       --surface-highlight-blur: 1.5px;
@@ -684,7 +684,7 @@
     .masthead {
       display: grid;
       gap: 1.6rem 3rem;
-      align-items: end;
+      align-items: center;
       margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
     }
 
@@ -961,7 +961,7 @@
     }
 
     .seg button span {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       color: var(--soft-ink);
     }
 
@@ -1266,7 +1266,23 @@
       white-space: nowrap;
     }
 
-    .ledger .best { font-weight: 700; }
+    .ledger .best { font-weight: 700; color: #1a6136; background: #40965a1c; }
+    [data-theme="basalt"] .ledger .best { color: #c3ffce; background: #183c26a8; }
+    .lineup { margin-top: 1.5rem; }
+    #models .ledger-head { align-items: center; margin-bottom: 0.65rem; }
+    #models .swipe-note { margin: 0.4rem 0 0; }
+    #fieldTable { margin-block: 1rem 0.5rem; font-size: 0.86rem; }
+    #fieldTable .nm { min-width: 9em; }
+    #fieldTable .src { padding-left: 0.85em; white-space: nowrap; }
+    .field-method { font-size: 0.85rem; line-height: 1.5; }
+    .field-method summary { cursor: pointer; padding-block: 0.55rem; }
+    .field-method p { margin-top: 0.55rem; max-width: 80ch; }
+    @media (max-width: 45rem) {
+      #fieldTable { font-size: 0.8rem; }
+      #fieldTable th:first-child { position: sticky; left: -0.5rem; background: var(--card); }
+      #fieldTable .nm { min-width: 7.6em; }
+      #fieldSeg button { padding-inline: 0.65rem; }
+    }
     .ledger .nowrap { white-space: nowrap; }
 
     .ledger .src {
@@ -1480,7 +1496,7 @@
 
     .road-row {
       display: grid;
-      grid-template-columns: 4.6rem minmax(0, 1fr) minmax(0, 19rem);
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.8rem 1.75rem;
       padding: 1.35rem 0;
       border-top: 1px solid var(--line);
@@ -1489,14 +1505,7 @@
     .road-row:first-child { padding-top: 0.2rem; border-top: 0; }
     .road-row:last-child { padding-bottom: 0.2rem; }
 
-    .road-phase {
-      padding-top: 0.18rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--soft-ink);
-      white-space: nowrap;
-    }
-
+    .road-main { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
     .road-main h3 {
       text-wrap: pretty;
       font-size: 1.08rem;
@@ -1504,38 +1513,19 @@
       letter-spacing: -0.015em;
     }
 
-    .road-main .ticket { margin: 0.55rem 0 0.1rem; }
+    .road-main .ticket { align-self: start; }
 
     .road-detail {
+      grid-column: 1 / -1;
       margin-top: 0.5rem;
       font-size: 0.84rem;
       line-height: 1.52;
       color: var(--soft-ink);
     }
 
-    .road-gates {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 0.75rem 1.25rem;
-      margin: 0;
-      padding-top: 0.15rem;
-    }
-
-    .road-gates dt {
-      margin-bottom: 0.15rem;
-      font-size: 0.74rem;
-      color: var(--soft-ink);
-    }
-
-    .road-gates dd {
-      margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.42;
-    }
-
     @media (max-width: 54rem) {
-      .road-row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-      .road-gates { padding-top: 0.45rem; }
+      .road-main { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+
     }
 
     /* ---- Sponsorship --------------------------------------------------- */
@@ -1821,11 +1811,11 @@
       <a class="strip-section" href="#top">Research</a>
 
       <ul class="strip-links">
-        <li><a href="#models">Models</a></li>
-        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#models">FieldBench</a></li>
+        <li><a href="#benchmarks">Accuracy</a></li>
         <li><a href="#formatting">Formatting</a></li>
         <li><a href="#notebook">Notebook</a></li>
-        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#roadmap">Progress</a></li>
         <li><a href="#sponsor">Sponsor</a></li>
       </ul>
 
@@ -1842,34 +1832,47 @@
   </header>
 
   <main id="main">
-    <!-- Opening and the four English models -->
     <section id="top" class="band hero">
       <div class="column">
         <div class="masthead">
           <h1 class="display hero-title">
-            <span data-reveal="ink">Open weights</span>
-            <span data-reveal="ink" style="--delay:170ms">Public tests</span>
-            <span data-reveal="ink" style="--delay:340ms">Honest notes</span>
+            <span data-reveal="ink">Speech</span>
+            <span data-reveal="ink" style="--delay:150ms">recognition</span>
+            <span data-reveal="ink" style="--delay:300ms">research</span>
           </h1>
-
-          <div class="hero-side" data-reveal="rise" style="--delay:260ms">
-            <p class="lede">Four English speech models that run on your own hardware, from a phone to a desktop GPU. The weights, the scores and the dead ends are all published.</p>
+          <div class="hero-side" data-reveal="rise" style="--delay:180ms">
+            <p class="lede">Compare five sizes of local speech models, from Micro to Ultra, on the same recordings. The tables include experimental builds.</p>
             <div class="hero-actions">
-              <a class="action action--ink" href="https://huggingface.co/SonoJot" data-link="hfOrgUrl" rel="noreferrer noopener">Models on Hugging Face<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+              <a class="action action--ink" href="https://huggingface.co/SonoJot" data-link="hfOrgUrl" rel="noreferrer noopener">Published weights<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
               <a class="action action--stock" href="https://github.com/Cody-Stevens/sonojot-research" data-link="repoUrl" rel="noreferrer noopener">Research repository<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
             </div>
-            <p class="small quiet hero-foot">Every figure on this page is read from <a class="inline-link" href="./research-data.json">research-data.json</a><span id="updatedLine"></span>.</p>
+            <p class="small quiet hero-foot"><a class="inline-link" href="#benchmarks">OpenASR-7 and multilingual scores</a> · <a class="inline-link" href="./research-data.json">Data</a><span id="updatedLine"></span>.</p>
           </div>
         </div>
 
-        <div id="models" class="stock stock--card sheet lineup" data-reveal="lay" style="--delay:140ms;--grain-x:-260px;--grain-y:-180px">
-          <h2 class="sr-only">The four English models</h2>
-          <div class="ruler" id="ruler" aria-hidden="true"></div>
-          <ol class="tiers" id="tiers"></ol>
-          <p class="load-note" id="loadNote" hidden>The figures could not be loaded. They are published in <a class="inline-link" href="./research-data.json">research-data.json</a> and in the <a class="inline-link" href="https://github.com/Cody-Stevens/sonojot-research" rel="noreferrer noopener">research repository</a>.</p>
-          <noscript><p class="load-note">This page reads its figures from <a class="inline-link" href="./research-data.json">research-data.json</a>. Turn on JavaScript to see them here, or open the file directly.</p></noscript>
-          <p class="quiet provenance" id="provenance"></p>
-        </div>
+        <section id="models" class="stock stock--card sheet sheet-pad" data-reveal="lay" style="--grain-x:-260px;--grain-y:-180px" aria-labelledby="fieldHeading">
+          <div class="ledger-head">
+            <h2 class="sheet-title" id="fieldHeading">FieldBench v2</h2>
+            <div class="seg" id="fieldSeg" role="group" aria-label="FieldBench models">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" data-kind="all" aria-pressed="true">All models</button>
+              <button type="button" data-kind="sonojot" aria-pressed="false">SonoJot</button>
+            </div>
+          </div>
+          <p class="small quiet">Lower word error is better. For exact entity matches, higher is better. Green marks the best visible results.</p>
+          <p class="swipe-note">Swipe for more scores.</p>
+          <div class="ledger-wrap" tabindex="0" role="region" aria-label="FieldBench results">
+            <table class="ledger" id="fieldTable" aria-labelledby="fieldHeading"></table>
+          </div>
+          <details class="field-method">
+            <summary>Samples and scoring</summary>
+            <p>New FieldBench v2 tests include noisy speech, simulated phone audio, Indian English and exact entity match. Based on our (small) sample size, the Cohere 2.0 2B model leads on all 4 measures.</p>
+            <p><a class="inline-link" href="https://huggingface.co/datasets/google/svq">Google SVQ</a> covers 500 clips across five English locales, split evenly between clean audio, background speech, media and traffic. We score 482 entities exactly. The phone test applies 8 kHz G.711 μ-law to the 125 clean clips.</p>
+            <p><a class="inline-link" href="https://huggingface.co/datasets/VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN">Monsoon</a> covers 400 Indian English clips. Both datasets use CC BY 4.0. The final column identifies the run and decoder. K8 and K16 use different beam widths.</p>
+          </details>
+          <p class="load-note" id="loadNote" hidden>Couldn’t load the scores. <a class="inline-link" href="./research-data.json">Open the dataset</a></p>
+          <noscript><a class="inline-link" href="./research-data.json">Open the dataset</a></noscript>
+        </section>
       </div>
     </section>
 
@@ -1878,7 +1881,7 @@
       <div class="column">
         <header class="section-head">
           <h2 class="section-title" data-reveal="ink" style="--delay:80ms">Size against accuracy.</h2>
-          <p class="lede" data-reveal="rise" style="--delay:200ms">Every model is plotted by download size and word errors on public English tests. Choose a test to redraw the chart and reorder the ledger.</p>
+          <p class="lede" data-reveal="rise" style="--delay:200ms">Choose an English test to compare model size and word error rate, or see how the latest language packs scored on FLEURS.</p>
         </header>
 
         <div class="stack" data-reveal="lay" style="--delay:120ms">
@@ -1886,9 +1889,9 @@
             <div class="controls">
               <div class="seg metric-group" id="metricSeg" role="group" aria-label="Test">
                 <span class="seg-thumb" aria-hidden="true"></span>
-                <button type="button" data-metric="fast5" aria-pressed="true"><strong>Fast-5</strong><span>Same-Harness</span></button>
-                <button type="button" data-metric="oa7" aria-pressed="false"><strong>OpenASR-7</strong><span>Seven test sets</span></button>
-                <button type="button" data-metric="edacc" aria-pressed="false"><strong>EDACC</strong><span>Accented</span></button>
+                <button type="button" data-metric="oa7" aria-pressed="true"><strong>OpenASR-7</strong><span>Seven sets</span></button>
+                <button type="button" data-metric="edacc" aria-pressed="false"><strong>EDACC</strong><span>Accents</span></button>
+                <button type="button" data-metric="fast5" aria-pressed="false"><strong>Fast-5</strong><span>Archive</span></button>
               </div>
               <div class="seg" id="langSeg" role="group" aria-label="Language">
                 <span class="seg-thumb" aria-hidden="true"></span>
@@ -1911,7 +1914,7 @@
             </figure>
 
             <div class="ml-note" id="mlNote">
-              <p>The English models stay English-only, for the most accuracy per megabyte. Multilingual work is a separate track. A shared-trunk test across Spanish, German, French, Italian and Portuguese has passed its zero-compute gate, which clears the way for swappable language packs of about 12 MB beside a full-vocabulary Ultra pack. No multilingual scores are plotted until they are measured.</p>
+              <p>Desktop Global v2 with one language pack active. Both runs use the FLEURS test split, ONNX Runtime on CPU and beam width 4 with length penalty 0.8. WER counts word errors and CER counts character errors.</p>
             </div>
           </div>
 
@@ -1923,6 +1926,12 @@
             <p class="swipe-note">Swipe the ledger sideways for every column.</p>
             <div class="ledger-wrap"><table class="ledger ledger--bench" id="benchTable"></table></div>
           </div>
+        </div>
+        <div hidden id="archive" class="stock stock--card sheet lineup" data-reveal="lay" style="--delay:140ms;--grain-x:-260px;--grain-y:-180px">
+          <h3 class="sheet-title">English v1 archive</h3>
+          <div class="ruler" id="ruler" aria-hidden="true"></div>
+          <ol class="tiers" id="tiers"></ol>
+          <p class="quiet provenance" id="provenance"></p>
         </div>
       </div>
     </section>
@@ -1997,12 +2006,11 @@
       </div>
     </section>
 
-    <!-- Gated roadmap -->
+    <!-- Research progress -->
     <section id="roadmap" class="band">
       <div class="column">
         <header class="section-head">
-          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">What comes next.</h2>
-          <p class="lede" data-reveal="rise" style="--delay:200ms">Every phase moves forward on a self-funded schedule, its time gate. Compute grants and sponsorship meet its funding gate and bring it forward.</p>
+          <h2 class="section-title" data-reveal="ink" style="--delay:80ms">Research progress.</h2>
         </header>
 
         <div class="stock stock--card sheet sheet-pad" data-reveal="lay" style="--delay:120ms;--grain-x:-440px;--grain-y:-200px">
@@ -2022,7 +2030,7 @@
         <div class="split split--sponsor" data-reveal="lay" style="--delay:120ms">
           <div class="split-copy">
             <ul class="facts">
-              <li><span class="rule" aria-hidden="true"></span><span>Every model on this page is released under <span class="nowrap">Apache-2.0</span> or <span class="nowrap">CC-BY-4.0</span>.</span></li>
+              <li><span class="rule" aria-hidden="true"></span><span>Published weights and license terms are listed on <a class="inline-link" href="https://huggingface.co/SonoJot">Hugging Face</a>.</span></li>
               <li><span class="rule" aria-hidden="true"></span>Sponsorship pays for compute, not results. What gets tested, published and licensed stays independent.</li>
               <li><span class="rule" aria-hidden="true"></span>Compute grants and GPU credits are as welcome as funding.</li>
             </ul>
@@ -2089,30 +2097,23 @@
         });
       }
 
-      // The strip only casts a contact shadow once it is lifted off the page.
       var holder = $(".nav-holder");
-      function markLifted() { holder.toggleAttribute("data-lifted", window.scrollY > 18); }
-      markLifted();
-      window.addEventListener("scroll", markLifted, { passive: true });
-
-      // The section in view is marked in the strip.
       var navLinks = $$(".strip-links a");
-      if ("IntersectionObserver" in window) {
-        var spy = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            var id = entry.target.id;
-            navLinks.forEach(function (a) {
-              if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "location");
-              else a.removeAttribute("aria-current");
-            });
-          });
-        }, { rootMargin: "-35% 0px -60% 0px" });
-        ["models", "benchmarks", "formatting", "notebook", "roadmap", "sponsor"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) spy.observe(el);
+      var sections = navLinks.map(function (link) { return $(link.hash); });
+      function updateStrip() {
+        var current = -1;
+        sections.forEach(function (section, i) {
+          if (section.getBoundingClientRect().top <= window.innerHeight * 0.38) current = i;
+        });
+        holder.toggleAttribute("data-lifted", window.scrollY > 18);
+        navLinks.forEach(function (link, i) {
+          if (i === current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
         });
       }
+      updateStrip();
+      window.addEventListener("scroll", updateStrip, { passive: true });
+      window.addEventListener("resize", updateStrip);
 
       /* ---- Reveal: paper is laid down as it comes into view ------------ */
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2192,7 +2193,7 @@
       /* ---- Data --------------------------------------------------------- */
       var D = null;
       var lang = "english";
-      var metric = "fast5";
+      var metric = "oa7";
 
       var EXT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg>';
 
@@ -2234,12 +2235,12 @@
         fast5: {
           label: "Fast-5",
           axis: "Fast-5 word errors (%)",
-          note: "Fast-5 macro word error rate, with every model run through the same harness."
+          note: "Original English results, sorted by Fast-5. Sources include published figures. Compare these separately from the newer runs."
         },
         oa7: {
           label: "OpenASR-7",
           axis: "OpenASR-7 word errors (%)",
-          note: "Average word error rate on the seven English test sets of the Open ASR Leaderboard. Some scores are the model makers' own published figures; the ledger's Source column says which."
+          note: "Our seven-set mean word error rate covers LibriSpeech clean and other, AMI-IHM, VoxPopuli, Earnings-22, GigaSpeech and SPGISpeech. Official leaderboard scores may use different splits and decoding."
         },
         edacc: {
           label: "EDACC",
@@ -2267,7 +2268,12 @@
       };
       function shortName(name) { return SHORT[name] || plainName(name).replace(/^SonoJot\s+/, ""); }
 
-      function english() { return (D && D.benchmarks && D.benchmarks.english) || []; }
+      function english() {
+        var rows = (D && D.benchmarks && D.benchmarks.english) || [];
+        return rows.filter(function (r) {
+          return metric === "fast5" ? !r.series : r.series === "test10";
+        });
+      }
 
       /* ---- Text measurement for chart labels --------------------------- */
       var measureCtx = null;
@@ -2296,7 +2302,7 @@
         $("#provenance").textContent = m.provenanceNote || "";
       }
 
-      /* ---- The four models ---------------------------------------------- */
+      /* ---- English v1 archive ---------------------------------------------- */
       function tierName(t) {
         var short = String(t.tier || "").split("·").pop().trim() || plainName(t.name);
         return t.pairedSizeMb ? short + " + CTC-Rescore" : short;
@@ -2600,7 +2606,9 @@
         var pad = { l: narrow ? 34 : 42, r: 6, t: 34, b: 46 };
         var m = METRICS[metric];
 
-        var rows = english().filter(function (r) { return isNum(r.sizeMb) && isNum(r[metric]); });
+        var rows = english().filter(function (r) {
+          return r.chartPrimary !== false && isNum(r.sizeMb) && isNum(r[metric]);
+        });
         if (!rows.length) { host.innerHTML = ""; return; }
         var vals = rows.map(function (r) { return Number(r[metric]); });
         var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
@@ -2680,7 +2688,7 @@
         // Points: others first, SonoJot on top.
         pts.slice().sort(function (a, b) { return a.ours - b.ours; }).forEach(function (p) {
           var r = p.row;
-          var desc = r.name + ": " + sizeLabel(r.sizeMb) + ", " + METRICS[metric].label + " " + pct(r[metric]);
+          var desc = r.name + ": " + sizeLabel(r.sizeMb) + ", " + METRICS[metric].label + " " + pct(r[metric], metric === "fast5" ? 2 : 3);
           s += '<g class="pt' + (p.ours ? " ours" : "") + '" tabindex="0" role="img" data-name="' + esc(r.name) + '" aria-label="' + esc(desc) + '">' +
             '<circle class="hit" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="11"/>' +
             '<circle class="ring" cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="' + (p.r + 4) + '"/>' +
@@ -2719,7 +2727,7 @@
         if (!r) return;
         var parts = [sizeLabel(r.sizeMb)];
         [["fast5", "Fast-5"], ["oa7", "OpenASR-7"], ["edacc", "EDACC"], ["amiSdm", "AMI-SDM"], ["fleurs", "FLEURS"]].forEach(function (c) {
-          if (isNum(r[c[0]])) parts.push(c[1] + " " + pct(r[c[0]]));
+          if (isNum(r[c[0]])) parts.push(c[1] + " " + pct(r[c[0]], metric === "fast5" ? 2 : 3));
         });
         if (r.speed) parts.push(r.speed);
         $("#readout").innerHTML = "<strong>" + esc(r.name) + "</strong> · " + parts.map(esc).join(" · ") + (r.src ? ' · <span>' + esc(r.src) + "</span>" : "");
@@ -2759,46 +2767,83 @@
         return dir === "max" ? Math.max.apply(null, vals) : Math.min.apply(null, vals);
       }
 
+      function renderFieldBench() {
+        if (!D) return;
+        var kind = $("#fieldSeg [aria-pressed=true]").dataset.kind;
+        var rows = D.benchmarks.fieldBenchV2.rows.filter(function (row) {
+          return kind === "all" || row.kind === kind;
+        }).sort(function (a, b) { return a.noise - b.noise; });
+        var columns = [["noise", "SVQ ↓"], ["entity", "Entities ↑"], ["phone", "Phone ↓"], ["monsoon", "Indian English ↓"]];
+        var winners = columns.map(function (column) {
+          return bestOf(rows, column[0], column[0] === "entity" ? "max" : "min");
+        });
+        $("#fieldTable").innerHTML = '<thead><tr><th scope="col">Model</th><th scope="col" class="n">Size</th>' +
+          columns.map(function (column) { return '<th scope="col" class="n">' + column[1] + '</th>'; }).join("") +
+          '<th scope="col">Run and preset</th></tr></thead><tbody>' +
+          rows.map(function (row) {
+            var ours = row.kind === "sonojot";
+            var cells = columns.map(function (column, i) {
+              var value = row[column[0]];
+              var best = isNum(value) && value === winners[i];
+              return '<td class="n' + (best ? " best" : "") + '">' + pct(value) + '</td>';
+            });
+            return '<tr class="' + (ours ? "ours" : "") + '">' + nameCell(row.name, ours) +
+              '<td class="n">' + sizeLabel(row.sizeMb) + '</td>' + cells.join("") +
+              '<td class="src">' + esc(row.source) + '</td></tr>';
+          }).join("") + '</tbody>';
+      }
+
+      $("#fieldSeg").addEventListener("click", function (event) {
+        var button = event.target.closest("button");
+        if (!button) return;
+        press(this, button);
+        renderFieldBench();
+      });
+
       function renderBenchTable() {
         var t = benchTable;
         if (lang === "multilingual") {
-          var ml = (D.benchmarks && D.benchmarks.multilingual) || [];
           t.className = "ledger ledger--ml";
-          $("#ledgerTitle").textContent = "Multilingual packs and references";
-          $("#ledgerHint").textContent = "Planned packs and the reference models behind them.";
-          t.innerHTML = "<thead><tr>" +
-            '<th scope="col">Model or pack</th><th scope="col">License</th><th scope="col" class="n">Size</th><th scope="col">Languages</th><th scope="col">Status</th><th scope="col">Source</th>' +
-            "</tr></thead><tbody>" + ml.map(function (r) {
-              var ours = r.kind === "sonojot";
-              return '<tr class="' + (ours ? "ours" : "") + '">' + nameCell(r.name, ours) +
-                '<td class="nowrap">' + esc(r.license) + '</td><td class="n">' + sizeLabel(r.sizeMb) + "</td><td>" + esc(r.langs) + "</td><td>" + esc(r.status) + '</td><td class="src">' + esc(r.src) + "</td></tr>";
-            }).join("") + "</tbody>";
+          $("#ledgerTitle").textContent = "FLEURS language packs";
+          $("#ledgerHint").textContent = "Changes are in percentage points. A 95% interval spanning zero leaves the result uncertain.";
+          t.innerHTML = '<thead><tr><th scope="col">Language</th><th scope="col">Metric</th>' +
+            '<th class="n" scope="col">Baseline</th><th class="n" scope="col">Latest</th>' +
+            '<th class="n" scope="col">Change ↓</th><th class="n" scope="col">95% interval</th><th scope="col">Run</th></tr></thead><tbody>' +
+            D.benchmarks.languagePacks.map(function (row) {
+              return '<tr><th scope="row">' + esc(row.language) + '</th><td>' + esc(row.metric) + '</td>' +
+                '<td class="n">' + pct(row.baseline) + '</td><td class="n">' + pct(row.current) + '</td>' +
+                '<td class="n' + (row.ci95[1] < 0 ? ' best' : '') + '">' + signed(row.delta) + '</td>' +
+                '<td class="n">' + row.ci95.map(signed).join(' to ') + '</td>' +
+                '<td>Wave ' + esc(row.wave) + '</td></tr>';
+            }).join("") + '</tbody>';
           return;
         }
 
         var rows = english().slice().sort(function (a, b) { return cmpAsc(a[metric], b[metric]); });
         var cols = [["oa7", "OpenASR-7"], ["fast5", "Fast-5"], ["amiSdm", "AMI-SDM"], ["edacc", "EDACC"], ["fleurs", "FLEURS"]];
+        var archive = metric === "fast5";
+        if (!archive) cols = cols.filter(function (c) { return c[0] !== "fast5"; });
         var best = {};
         cols.forEach(function (c) { best[c[0]] = bestOf(rows, c[0], "min"); });
         t.className = "ledger ledger--bench";
-        $("#ledgerTitle").textContent = "Every score";
-        $("#ledgerHint").textContent = "Word error rates, sorted by " + METRICS[metric].label + ". The lowest in each column is in bold.";
+        $("#ledgerTitle").textContent = archive ? "Original English tests" : "English research builds and references";
+        $("#ledgerHint").textContent = "Word error rates, sorted by " + METRICS[metric].label + ". Green marks the lowest rate in each column.";
         t.innerHTML = "<thead><tr>" +
-          '<th scope="col">Model</th><th scope="col">License</th><th scope="col" class="n">Size</th>' +
+          '<th scope="col">Model</th>' + (archive ? '<th scope="col">License</th>' : '') + '<th scope="col" class="n">Size</th>' +
           cols.map(function (c) {
             return '<th scope="col" class="n"' + (c[0] === metric ? ' aria-sort="ascending"' : "") + ">" + c[1] + "</th>";
           }).join("") +
-          '<th scope="col">Speed</th><th scope="col">Source</th>' +
+          (archive ? '<th scope="col">Speed</th>' : '') + '<th scope="col">Source</th>' +
           "</tr></thead><tbody>" + rows.map(function (r) {
             var ours = r.kind === "sonojot";
             return '<tr class="' + (ours ? "ours" : "") + '" data-name="' + esc(r.name) + '">' + nameCell(r.name, ours) +
-              '<td class="nowrap">' + esc(r.license) + '</td><td class="n">' + sizeLabel(r.sizeMb) + "</td>" +
+              (archive ? '<td class="nowrap">' + esc(r.license) + '</td>' : '') + '<td class="n">' + sizeLabel(r.sizeMb) + "</td>" +
               cols.map(function (c) {
                 var v = r[c[0]];
                 var isBest = isNum(v) && best[c[0]] != null && Number(v) === best[c[0]];
-                return '<td class="n' + (isBest ? " best" : "") + (isNum(v) ? "" : " soft") + '">' + pct(v) + "</td>";
+                return '<td class="n' + (isBest ? " best" : "") + (isNum(v) ? "" : " soft") + '">' + pct(v, archive ? 2 : 3) + "</td>";
               }).join("") +
-              '<td class="speed">' + esc(r.speed) + '</td><td class="src">' + esc(r.src) + "</td></tr>";
+              (archive ? '<td class="speed">' + esc(r.speed) + '</td>' : '') + '<td class="src">' + esc(r.src) + "</td></tr>";
           }).join("") + "</tbody>";
       }
 
@@ -2808,6 +2853,8 @@
         $("#metricSeg").setAttribute("aria-disabled", lang === "multilingual" ? "true" : "false");
         $("#metricNote").textContent = METRICS[metric].note;
         renderBenchTable();
+        $("#archive").hidden = lang !== "english" || metric !== "fast5";
+        if (!$("#archive").hidden) renderRuler();
         if (lang === "english") {
           renderChart();
         } else {
@@ -2930,14 +2977,10 @@
       function renderRoadmap() {
         $("#road").innerHTML = (D.roadmap || []).map(function (r) {
           return '<li class="road-row">' +
-            '<p class="road-phase">' + esc(r.phase) + "</p>" +
             '<div class="road-main"><h3>' + esc(r.title) + "</h3>" +
               (r.status ? '<span class="ticket">' + esc(r.status) + "</span>" : "") +
               '<p class="road-detail">' + esc(r.detail) + "</p></div>" +
-            '<dl class="road-gates">' +
-              "<div><dt>Time gate</dt><dd>" + esc(r.timeGate) + "</dd></div>" +
-              "<div><dt>Funding gate</dt><dd>" + esc(r.fundingGate) + "</dd></div>" +
-            "</dl></li>";
+            "</li>";
         }).join("");
       }
 
@@ -2950,8 +2993,8 @@
 
       function renderAll() {
         renderMeta();
+        renderFieldBench();
         renderLineup();
-        renderRuler();
         renderBenchmarks();
         renderFormat();
         renderVcb();
@@ -2959,6 +3002,7 @@
         renderRoadmap();
         renderSponsors();
         placeThumbs(false);
+        updateStrip();
       }
 
       placeThumbs(false);
