@@ -17,7 +17,15 @@
     (function () {
       document.documentElement.classList.add("has-js");
       try {
+        var url = new URL(location.href);
+        var incoming = url.searchParams.get("theme");
         var saved = localStorage.getItem("sonojot-theme");
+        if (incoming === "fog" || incoming === "basalt") {
+          saved = incoming;
+          url.searchParams.delete("theme");
+          history.replaceState(history.state, "", url);
+          localStorage.setItem("sonojot-theme", saved);
+        }
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = saved || (prefersDark ? "basalt" : "fog");
       } catch (e) {
@@ -104,7 +112,9 @@
       --line: #9387693a;
       --rule: #8f846a80;
       --row-lit: #bcbba730;
-      --margin-rule: #a0583a45;
+      --ochre: #a2690f;
+      --raise-sm: inset 1px 1px 1px var(--surface-highlight-color),
+        0 1px 0 var(--edge), 1px 3px 5px -2px var(--contact);
       /* The card as it actually reads once the grain is blended in. */
       --halo: #f1e9d7;
       --focus: #386d99;
@@ -151,7 +161,9 @@
       --line: #e8eedc26;
       --rule: #e8eedc4d;
       --row-lit: #e8eedc0d;
-      --margin-rule: #d59a7a40;
+      --ochre: #e9b65a;
+      --raise-sm: inset 1px 1px 1.5px var(--surface-highlight-color),
+        0 1px 0 var(--edge), 1px 3px 6px -2px var(--contact);
       --halo: #4f584b;
       --focus: #b4d0ea;
       --relief-light: rgb(243 238 223 / 0.07);
@@ -503,40 +515,9 @@
     .skip-link:focus { left: 1rem; top: 1rem; }
 
     /* ---- Navigation strip ---------------------------------------------- */
-    .nav-holder {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 0.85rem 0 0;
-      width: min(100% - 2.5rem, var(--column));
-      margin-inline: auto;
-    }
-
-    .strip {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.45rem 0.5rem 0.45rem 1.05rem;
-      border-radius: 19px 17px 18px 20px;
-      box-shadow:
-        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
-        0 1px 0 var(--edge);
-      transition: box-shadow 260ms var(--ease-settle);
-    }
-
-    .nav-holder[data-lifted] .strip {
-      box-shadow:
-        inset 1px 1.2px calc(1px + var(--surface-highlight-blur)) var(--surface-highlight-spread) var(--surface-highlight-color),
-        0 2px 0 var(--edge),
-        0 6px 5px -4px var(--contact),
-        2px 14px 22px -12px #3e321f59;
-    }
-
-    .strip-brand { display: flex; align-items: center; flex: none; }
-
     .sono-mark {
       display: inline-grid;
-      width: 7.6rem;
+      width: 8.2rem;
       aspect-ratio: 2400 / 650;
       flex: none;
     }
@@ -552,40 +533,79 @@
     [data-theme="basalt"] .sono-mark .pine { visibility: hidden; }
     [data-theme="basalt"] .sono-mark .white { visibility: visible; }
 
-    .strip-section {
-      flex: none;
-      padding: 0.15rem 0 0.2rem 0.85rem;
-      border-left: 1px solid var(--rule);
-      color: var(--soft-ink);
-      font-size: 0.88rem;
-      line-height: 1.2;
-      text-decoration: none;
-      transition: color var(--motion-control) var(--ease-settle);
+    .nav-holder {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 0.75rem 0 0;
+      width: min(100% - 2.2rem, var(--column));
+      margin-inline: auto;
     }
 
-    .strip-section:hover { color: var(--ink); }
+    .strip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(0.6rem, 1.8vw, 1.5rem);
+      padding: 0.45rem 0.5rem 0.48rem 1rem;
+      border-radius: 19px 17px 18px 20px;
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur))
+          var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 1px 0 var(--edge);
+      transition: box-shadow 240ms var(--ease-settle);
+    }
+
+    .nav-holder[data-lifted] .strip {
+      box-shadow:
+        inset 1px 1.2px calc(1px + var(--surface-highlight-blur))
+          var(--surface-highlight-spread) var(--surface-highlight-color),
+        0 2px 0 var(--edge),
+        0 8px 8px -5px var(--contact),
+        2px 16px 26px -14px #3e321f66;
+    }
+
+    .strip-progress {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--dye) 0%, var(--ochre) 100%);
+      opacity: 0.72;
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    .strip-brand {
+      display: flex;
+      align-items: center;
+      flex: none;
+    }
 
     .strip-links {
       display: flex;
       align-items: center;
-      gap: 0.1rem;
-      margin: 0 auto 0 0.2rem;
+      gap: 0.15rem;
+      margin: 0 auto 0 0.25rem;
       padding: 0;
       list-style: none;
     }
 
     .strip-links a {
-      position: relative;
       display: block;
-      padding: 0.42rem 0.58rem 0.48rem;
-      border-radius: 11px 9px 10px 12px;
-      font-size: 0.84rem;
-      color: var(--soft-ink);
+      padding: 0.4rem 0.65rem 0.44rem;
+      border-radius: 10px 9px 10px 11px;
+      font-size: 0.88rem;
       text-decoration: none;
+      color: var(--soft-ink);
       white-space: nowrap;
       transition:
         background-color var(--motion-control) var(--ease-settle),
-        color var(--motion-control) var(--ease-settle);
+        color var(--motion-control) var(--ease-settle),
+        box-shadow var(--motion-control) var(--ease-settle);
     }
 
     .strip-links a:hover {
@@ -593,25 +613,25 @@
       color: var(--ink);
     }
 
-    .strip-links a[aria-current] { color: var(--ink); }
+    .strip-links a.is-active {
+      background-color: var(--card);
+      background-image: var(--paper-image);
+      background-size: var(--paper-tile);
+      background-blend-mode: multiply;
+      color: var(--ink);
+      box-shadow: var(--raise-sm);
+    }
 
-    .strip-links a[aria-current]::after {
-      content: "";
-      position: absolute;
-      left: 0.58rem;
-      right: 0.58rem;
-      bottom: 0.16rem;
-      height: 2px;
-      border-radius: 2px;
-      background-color: var(--dye);
-      opacity: 0.55;
+    [data-theme="basalt"] .strip-links a.is-active {
+      background-blend-mode: soft-light;
     }
 
     .strip-end {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
       flex: none;
+      margin-left: auto;
     }
 
     .strip-icon {
@@ -623,10 +643,11 @@
       border: 0;
       border-radius: 10px 9px 10px 9px;
       color: var(--soft-ink);
-      background-color: transparent;
+      background: transparent;
       transition:
         background-color var(--motion-control) var(--ease-settle),
-        color var(--motion-control) var(--ease-settle);
+        color var(--motion-control) var(--ease-settle),
+        transform var(--motion-control) var(--ease-settle);
     }
 
     .strip-icon:hover {
@@ -634,48 +655,161 @@
       color: var(--ink);
     }
 
-    .stock-switch > span { grid-area: 1 / 1; }
-    .swatch-moon { display: none; }
-    [data-theme="basalt"] .swatch-moon { display: block; }
-    [data-theme="basalt"] .swatch-sun { display: none; }
+    .strip-icon:active {
+      transform: scale(0.94);
+    }
 
-    @media (max-width: 64rem) {
-      html { scroll-padding-top: 7.5rem; }
+    .stock-switch > span {
+      grid-area: 1 / 1;
+    }
 
+    .swatch-moon {
+      display: none;
+    }
+
+    [data-theme="basalt"] .swatch-moon {
+      display: block;
+    }
+
+    [data-theme="basalt"] .swatch-sun {
+      display: none;
+    }
+
+    .strip-cta {
+      padding: calc(0.5em - 0.5px) calc(0.95em - 0.5px) calc(0.55em - 0.5px);
+      font-size: 0.88rem;
+      border-radius: 12px 10px 11px 13px;
+    }
+
+    @media (max-width: 72rem) {
       .strip {
         flex-wrap: wrap;
-        row-gap: 0.25rem;
-        padding-bottom: 0.3rem;
+        row-gap: 0.4rem;
+        padding: 0.45rem 0.5rem 0.45rem 0.9rem;
       }
-
-      .strip-end { order: 2; margin-left: auto; }
 
       .strip-links {
         order: 3;
         flex: 1 0 100%;
-        margin: 0 -0.2rem 0 -0.55rem;
-        padding: 0.25rem 2rem 0 0;
+        margin: 0;
+        padding: 0.35rem 0 0.08rem;
         border-top: 1px solid var(--line);
         overflow-x: auto;
         scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        /* The row continues past the strip's edge; the paper fades, it doesn't cut. */
-        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 2rem), transparent);
-        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 2rem), transparent);
+        gap: 0.2rem;
       }
 
-      .strip-links::-webkit-scrollbar { display: none; }
+      .strip-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .strip-links a {
+        padding: 0.3rem 0.6rem 0.34rem;
+        font-size: 0.82rem;
+      }
     }
 
     @media (max-width: 30rem) {
-      .strip { column-gap: 0.6rem; padding-left: 0.9rem; }
-      .strip .sono-mark { width: 6.7rem; }
-      .strip-section { padding-left: 0.6rem; font-size: 0.84rem; }
-      .strip-icon { width: 2rem; height: 2rem; }
+      .strip-links a {
+        padding-inline: 0.4rem;
+      }
+
+      .strip {
+        padding: 0.42rem 0.45rem 0.44rem 0.8rem;
+      }
+
+      .strip-brand .sono-mark {
+        width: 6.8rem !important;
+      }
+
+      .strip-icon[href*="github"] {
+        display: none;
+      }
+
+      .strip-cta {
+        padding: calc(0.45em - 0.5px) calc(0.8em - 0.5px) calc(0.48em - 0.5px);
+        font-size: 0.84rem;
+      }
     }
 
-    @media (max-width: 21rem) {
-      .strip-section { display: none; }
+    @media (max-width: 72rem) {
+      html { scroll-padding-top: 8rem; }
+    }
+
+    /* Section index, separate from the global navigation. */
+    .contents { font-size: 0.86rem; }
+    .contents summary { box-shadow: var(--raise-sm); }
+    .contents summary:hover, .contents[open] summary { background-color: var(--sheet); }
+    .contents summary:active { transform: translateY(1px); }
+
+    @media (max-width: 78rem) {
+      .contents summary span, .contents summary::after { display: none; }
+      .contents summary.stock { padding: 0; width: 2.15rem; justify-content: center; }
+    }
+
+    @media (max-width: 22rem) {
+      .strip .strip-brand .sono-mark { width: 5.4rem !important; }
+      .strip { column-gap: 0.2rem; padding-left: 0.5rem; }
+      .strip-end { gap: 0.1rem; }
+    }
+
+    .contents summary, .nb-list summary {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .contents summary::-webkit-details-marker,
+    .nb-list summary::-webkit-details-marker { display: none; }
+
+    .contents summary {
+      gap: 0.6rem;
+      min-height: 2.15rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 15px 13px 14px 16px;
+    }
+
+    .contents summary::after, .nb-list summary::after {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      flex: none;
+      border: solid currentColor;
+      border-width: 0 1.6px 1.6px 0;
+      transform: rotate(45deg) translate(-15%, -15%);
+      transition: transform var(--motion-control) var(--ease-settle);
+    }
+
+    .contents[open] summary::after, .nb-list [open] summary::after {
+      transform: rotate(225deg) translate(-15%, -15%);
+    }
+
+    .contents nav {
+      position: absolute;
+      top: calc(100% + 0.55rem);
+      right: 0;
+      width: min(15rem, 100vw - 2rem);
+      max-height: calc(100dvh - 9rem - env(safe-area-inset-bottom));
+      overflow: auto;
+      padding: 0.55rem;
+      border-radius: 18px 16px 17px 19px;
+    }
+
+    .contents a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 12px 10px 11px 13px;
+      text-decoration: none;
+    }
+
+    .contents a:hover, .nb-list summary:hover { background-color: var(--well); }
+    .contents a[aria-current] {
+      background-color: var(--card);
+      box-shadow: var(--raise-sm);
+      font-weight: 650;
     }
 
     /* ---- Opening ------------------------------------------------------- */
@@ -1414,77 +1548,56 @@
     /* ---- Lab notebook -------------------------------------------------- */
     .notebook {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 1.25rem;
     }
 
-    .nb-col { padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1.15rem, 3vw, 2.3rem); }
-    .nb-col + .nb-col { border-left: 1px solid var(--line); }
-    .nb-col h3 { font-size: 1.32rem; letter-spacing: -0.02em; }
-
-    .nb-col > p {
-      margin-top: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--soft-ink);
+    .nb-col { padding: clamp(1.1rem, 2.5vw, 2rem); }
+    .nb-col h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      font-size: 1.42rem;
     }
 
-    .nb-list {
-      position: relative;
-      list-style: none;
-      margin: 1.1rem 0 0;
-      padding: 0;
+    .nb-col h3 svg {
+      color: var(--dye);
+      width: 2rem;
+      height: 2rem;
+      padding: 0.42rem;
     }
 
-    /* The notebook's margin rule, warm oxide at low opacity. */
-    .nb-list::before {
-      content: "";
-      position: absolute;
-      left: 1.9rem;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background-color: var(--margin-rule);
-    }
-
-    .nb-list li {
-      display: grid;
-      grid-template-columns: 1.9rem minmax(0, 1fr);
-      column-gap: 1rem;
-      padding: 1rem 0 1.05rem;
-      border-top: 1px solid var(--line);
-    }
-
-    .nb-n {
-      padding: 0.12rem 0.55rem 0 0;
-      text-align: right;
-      font-size: 0.78rem;
-      color: var(--soft-ink);
-      font-variant-numeric: tabular-nums lining-nums;
-    }
-
-    .nb-entry h4 {
-      text-wrap: pretty;
-      margin-bottom: 0.4rem;
-      font-size: 0.98rem;
+    .nb-col:last-child h3 svg { color: var(--ochre); }
+    .nb-list details { border-top: 1px solid var(--line); }
+    .nb-list summary {
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0.24rem -0.55rem;
+      padding: 0.72rem 0.55rem;
+      border-radius: 12px 11px 13px 12px;
+      font-weight: 600;
       line-height: 1.28;
-      letter-spacing: -0.012em;
+      overflow-wrap: anywhere;
+    }
+
+    .nb-list summary::after { margin-right: 0.3rem; color: var(--soft-ink); }
+    .nb-entry {
+      color: var(--soft-ink);
+      font-size: 0.92rem;
+      padding-bottom: 1.2rem;
     }
 
     .nb-impact {
-      margin-bottom: 0.35rem;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      font-style: italic;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.7rem;
     }
 
-    .nb-detail {
-      font-size: 0.82rem;
-      line-height: 1.52;
-      color: var(--soft-ink);
-    }
-
-    @media (max-width: 54rem) {
+    @media (max-width: 50rem) {
       .notebook { grid-template-columns: minmax(0, 1fr); }
-      .nb-col + .nb-col { border-left: 0; border-top: 1px solid var(--line); }
     }
 
     /* ---- Roadmap ------------------------------------------------------- */
@@ -1672,7 +1785,6 @@
       height: 180px;
       isolation: isolate;
       overflow: hidden;
-      pointer-events: none;
     }
 
     [data-theme="basalt"] .paper-wave {
@@ -1704,6 +1816,10 @@
     }
 
     .wave-band--mobile { display: none; }
+
+    @media (min-width: 601px) and (prefers-reduced-motion: no-preference) and (pointer: fine) {
+      .paper-wave { cursor: ew-resize; }
+    }
 
     .wave-grain {
       background-image: var(--paper-image);
@@ -1808,26 +1924,45 @@
           <img class="white" src="./brand/sonojot-horizontal-white.svg" alt="" width="2400" height="650" draggable="false" />
         </span>
       </a>
-      <a class="strip-section" href="#top">Research</a>
 
       <ul class="strip-links">
-        <li><a href="#models">FieldBench</a></li>
-        <li><a href="#benchmarks">Accuracy</a></li>
-        <li><a href="#formatting">Formatting</a></li>
-        <li><a href="#notebook">Notebook</a></li>
-        <li><a href="#roadmap">Progress</a></li>
-        <li><a href="#sponsor">Sponsor</a></li>
+        <li><a href="https://sonojot.com/#dictation">Cleanup</a></li>
+        <li><a href="https://sonojot.com/#meetings">Meetings</a></li>
+        <li><a href="https://sonojot.com/#models">Benchmarks</a></li>
+        <li><a href="#top" class="is-active" aria-current="page">Research</a></li>
+        <li><a href="https://sonojot.com/#local">Offline</a></li>
+        <li><a href="https://sonojot.com/#install">Install</a></li>
       </ul>
 
       <div class="strip-end">
-        <a class="strip-icon" href="https://github.com/Cody-Stevens/sonojot-research" data-link="repoUrl" rel="noreferrer noopener" aria-label="Research repository on GitHub">
+        <details class="contents">
+          <summary class="stock stock--card" aria-label="Research contents" title="Research contents">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 5h1m4 0h11M2 10h1m4 0h11M2 15h1m4 0h8"/>
+            </svg>
+            <span>Contents</span>
+          </summary>
+          <nav class="stock sheet" aria-label="Research contents">
+            <a href="#top">Overview</a>
+            <a href="#models">FieldBench v2</a>
+            <a href="#benchmarks">Size and accuracy</a>
+            <a href="#scores">Score tables</a>
+            <a href="#formatting">Formatting</a>
+            <a href="#notebook">Lab notebook</a>
+            <a href="#roadmap">Research progress</a>
+            <a href="#sponsor">Sponsorship</a>
+          </nav>
+        </details>
+        <a class="strip-icon" href="https://github.com/Cody-Stevens/sonojot" data-link="sourceRepoUrl" rel="noreferrer noopener" aria-label="Source on GitHub">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19 5.3a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.8 0C5.8 1.4 4.7 1.7 4.7 1.7a4.9 4.9 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
         </a>
         <button class="strip-icon stock-switch" type="button" data-theme-toggle aria-label="Use the charcoal stock">
           <span class="swatch-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17m10-10 1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg></span>
           <span class="swatch-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></span>
         </button>
+        <a class="action action--ink strip-cta" href="https://sonojot.com/#install">Download</a>
       </div>
+      <span class="strip-progress" aria-hidden="true"></span>
     </nav>
   </header>
 
@@ -1866,7 +2001,7 @@
           </div>
           <details class="field-method">
             <summary>Samples and scoring</summary>
-            <p>New FieldBench v2 tests include noisy speech, simulated phone audio, Indian English and exact entity match. Based on our (small) sample size, the Cohere 2.0 2B model leads on all 4 measures.</p>
+            <p>New FieldBench v2 tests include noisy speech, simulated phone audio, Indian English and exact entity match.</p>
             <p><a class="inline-link" href="https://huggingface.co/datasets/google/svq">Google SVQ</a> covers 500 clips across five English locales, split evenly between clean audio, background speech, media and traffic. We score 482 entities exactly. The phone test applies 8 kHz G.711 μ-law to the 125 clean clips.</p>
             <p><a class="inline-link" href="https://huggingface.co/datasets/VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN">Monsoon</a> covers 400 Indian English clips. Both datasets use CC BY 4.0. The final column identifies the run and decoder. K8 and K16 use different beam widths.</p>
           </details>
@@ -1918,7 +2053,7 @@
             </div>
           </div>
 
-          <div class="stock stock--card sheet sheet-pad" style="--grain-x:-380px;--grain-y:-120px">
+          <div id="scores" class="stock stock--card sheet sheet-pad" style="--grain-x:-380px;--grain-y:-120px">
             <div class="ledger-head">
               <h3 class="sheet-title" id="ledgerTitle">Every score</h3>
               <p class="small quiet" id="ledgerHint"></p>
@@ -1993,14 +2128,20 @@
           <p class="lede" data-reveal="rise" style="--delay:200ms">What worked, and what didn't. The negative results are published so nobody spends GPU hours repeating them.</p>
         </header>
 
-        <div class="stock stock--card sheet notebook" data-reveal="lay" style="--delay:120ms;--grain-x:-210px;--grain-y:-340px">
-          <div class="nb-col">
-            <h3>What worked</h3>
-            <ol class="nb-list" id="worked"></ol>
+        <div class="notebook" data-reveal="lay" style="--delay:120ms">
+          <div class="stock stock--card sheet nb-col" style="--grain-x:-210px;--grain-y:-340px">
+            <h3>
+              <svg class="impression" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 5 5 9-10"/></svg>
+              What worked
+            </h3>
+            <div class="nb-list" id="worked"></div>
           </div>
-          <div class="nb-col">
-            <h3>What didn't</h3>
-            <ol class="nb-list" id="deadEnds"></ol>
+          <div class="stock stock--card sheet nb-col" style="--grain-x:-370px;--grain-y:-190px">
+            <h3>
+              <svg class="impression" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12"/></svg>
+              What didn't
+            </h3>
+            <div class="nb-list" id="deadEnds"></div>
           </div>
         </div>
       </div>
@@ -2057,10 +2198,13 @@
           <img class="white" src="./brand/sonojot-horizontal-white.svg" alt="" width="2400" height="650" draggable="false" />
         </span>
         <nav class="foot-links" aria-label="Footer">
-          <a href="https://sonojot.com" data-link="appUrl" rel="noreferrer noopener"><span>sonojot.com</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+          <a href="https://sonojot.com" data-link="appUrl" rel="noreferrer noopener"><span>Home</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
           <a href="https://github.com/Cody-Stevens/sonojot-research" data-link="repoUrl" rel="noreferrer noopener"><span>Research repository</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
           <a href="https://github.com/Cody-Stevens/sonojot" data-link="sourceRepoUrl" rel="noreferrer noopener"><span>App source</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
           <a href="https://huggingface.co/SonoJot" data-link="hfOrgUrl" rel="noreferrer noopener"><span>Hugging Face</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4l-8.5 8.5"/></svg></a>
+          <a href="https://sonojot.com/terms"><span>Terms</span></a>
+          <a href="https://sonojot.com/privacy"><span>Privacy</span></a>
+          <a href="https://sonojot.com/trademarks"><span>Trademarks</span></a>
         </nav>
       </div>
 
@@ -2079,6 +2223,14 @@
       var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
       /* ---- Stock switch: the same mechanism as sonojot.com ------------- */
+      function syncSiteLinks() {
+        $$('a[href^="https://sonojot.com"]').forEach(function (link) {
+          var url = new URL(link.href);
+          url.searchParams.set("theme", root.dataset.theme);
+          link.href = url.href;
+        });
+      }
+      syncSiteLinks();
       var themeButton = $("[data-theme-toggle]");
       function themeLabel(theme) {
         return theme === "basalt" ? "Use the cream stock" : "Use the charcoal stock";
@@ -2088,6 +2240,7 @@
         themeButton.addEventListener("click", function () {
           var next = root.dataset.theme === "basalt" ? "fog" : "basalt";
           root.dataset.theme = next;
+          syncSiteLinks();
           themeButton.setAttribute("aria-label", themeLabel(next));
           try {
             localStorage.setItem("sonojot-theme", next);
@@ -2098,14 +2251,31 @@
       }
 
       var holder = $(".nav-holder");
-      var navLinks = $$(".strip-links a");
+      var contents = $(".contents");
+      var progress = $(".strip-progress");
+      var navLinks = $$(".contents a");
+      contents.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && contents.open) {
+          contents.open = false;
+          $("summary", contents).focus({ preventScroll: true });
+        }
+      });
+      document.addEventListener("click", function (event) {
+        if (!contents.contains(event.target) || event.target.closest(".contents a")) contents.open = false;
+      });
+      document.addEventListener("focusin", function (event) {
+        if (!contents.contains(event.target)) contents.open = false;
+      });
       var sections = navLinks.map(function (link) { return $(link.hash); });
       function updateStrip() {
-        var current = -1;
+        var maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+        progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, window.scrollY / maxScroll)) + ")";
+        var current = 0;
         sections.forEach(function (section, i) {
           if (section.getBoundingClientRect().top <= window.innerHeight * 0.38) current = i;
         });
-        holder.toggleAttribute("data-lifted", window.scrollY > 18);
+        holder.toggleAttribute("data-lifted", window.scrollY > 16);
+        if (navLinks[current].hasAttribute("aria-current")) return;
         navLinks.forEach(function (link, i) {
           if (i === current) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
@@ -2114,6 +2284,7 @@
       updateStrip();
       window.addEventListener("scroll", updateStrip, { passive: true });
       window.addEventListener("resize", updateStrip);
+      new ResizeObserver(updateStrip).observe(document.body);
 
       /* ---- Reveal: paper is laid down as it comes into view ------------ */
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2169,7 +2340,7 @@
             if (!ridge) out += '<path d="M' + x + " " + (t + 2) + "V" + (f - 1) + '" class="valley-falloff" vector-effect="non-scaling-stroke"/>';
             out += '<path d="M' + (x + 0.6) + " " + (t + 1) + "V" + f + '" class="crease ' + (ridge ? "ridge" : "valley") + '" vector-effect="non-scaling-stroke"/>';
             if (ridge) out += '<path d="M' + (x - 0.5) + " " + (t + 0.5) + "V" + (f - 0.5) + '" class="ridge-light" vector-effect="non-scaling-stroke"/>';
-            return "<g>" + out + "</g>";
+            return '<g data-crease-idx="' + (index + 1) + '">' + out + "</g>";
           }).join("");
           html +=
             '<div class="wave-band wave-band--' + band.name + '">' +
@@ -2177,7 +2348,7 @@
                 '<filter id="' + prefix + '-cast" x="-15%" y="-100%" width="135%" height="350%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6 4"/></filter>' +
                 '<filter id="' + prefix + '-contact" x="-10%" y="-100%" width="125%" height="350%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5 1.2"/></filter>' +
               "</defs>" +
-              '<polygon points="' + shadow + '" fill="var(--wave-shadow)" opacity="0.3" filter="url(#' + prefix + '-cast)"/>' +
+              '<polygon data-wave-shadow points="' + shadow + '" fill="var(--wave-shadow)" opacity="0.3" filter="url(#' + prefix + '-cast)"/>' +
               '<polyline points="' + join(bottom) + '" transform="translate(1 1.5)" fill="none" stroke="var(--wave-shadow)" stroke-width="2.6" opacity="0.45" filter="url(#' + prefix + '-contact)"/>' +
               faces + "</svg>" +
               '<div class="wave-grain" style="clip-path:' + clip + ";-webkit-clip-path:" + clip + '"></div>' +
@@ -2188,6 +2359,100 @@
             "</div>";
         });
         host.innerHTML = html;
+
+        // Same crease springs, grain mask and projected shadow as the homepage.
+        if (reduced) return;
+        const band = host.querySelector(".wave-band--desktop");
+        const faces = Array.from(band.querySelectorAll(".wave-face"));
+        const shadowPoly = band.querySelector("[data-wave-shadow]");
+        const topLine = band.querySelector(".cut-edge");
+        const grainEl = band.querySelector(".wave-grain");
+        const creases = Array.from(band.querySelectorAll("[data-crease-idx]"));
+
+        const curr = desktop.map(([, top]) => top);
+        const vel = desktop.map(() => 0);
+        let targetX = -1000;
+        let hovering = false;
+        let raf = null;
+
+        function renderFold() {
+          let active = false;
+          const pts = desktop.map(([x, baseTop, foot], i) => {
+            let target = baseTop;
+            if (hovering && i > 0 && i < desktop.length - 1) {
+              const dist = Math.abs(x - targetX);
+              const lift = Math.exp(-Math.pow(dist / 135, 2)) * 22;
+              target = Math.max(14, baseTop - lift);
+            }
+            // Damped spring per crease station
+            const force = (target - curr[i]) * 0.14;
+            vel[i] = (vel[i] + force) * 0.78;
+            curr[i] += vel[i];
+            if (Math.abs(vel[i]) > 0.04 || Math.abs(target - curr[i]) > 0.08) active = true;
+            return [x, curr[i], foot];
+          });
+
+          for (let i = 0; i < faces.length; i++) {
+            const L = pts[i];
+            const R = pts[i + 1];
+            faces[i].setAttribute(
+              "points",
+              `${L[0]},${L[1].toFixed(1)} ${R[0]},${R[1].toFixed(1)} ${R[0]},${R[2]} ${L[0]},${L[2]}`,
+            );
+          }
+
+          const topStr = pts.map(([x, t]) => `${x},${t.toFixed(1)}`).join(" ");
+          topLine?.setAttribute("points", topStr);
+
+          const bottom = pts.map(([x, , f]) => [x, f]);
+          const proj = pts.map(([x, t, f]) => {
+            const h = f - t;
+            return [x + h * 0.2, f + h * 0.15 + 3];
+          });
+          shadowPoly?.setAttribute(
+            "points",
+            [...bottom, ...proj.reverse()].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
+          );
+
+          const sil = [...pts.map(([x, t]) => [x, t]), ...bottom.slice().reverse()];
+          if (grainEl) {
+            grainEl.style.clipPath = `polygon(${sil.map(([x, y]) => `${(x / 12).toFixed(2)}% ${(y / 2.1).toFixed(2)}%`).join(",")})`;
+          }
+
+          creases.forEach((g) => {
+            const idx = Number(g.dataset.creaseIdx);
+            const [x, t, f] = pts[idx];
+            const paths = g.querySelectorAll("path");
+            paths.forEach((p) => {
+              if (p.classList.contains("valley-falloff")) p.setAttribute("d", `M${x} ${(t + 2).toFixed(1)}V${f - 1}`);
+              else if (p.classList.contains("ridge-light")) p.setAttribute("d", `M${x - 0.5} ${(t + 0.5).toFixed(1)}V${f - 0.5}`);
+              else p.setAttribute("d", `M${x + 0.6} ${(t + 1).toFixed(1)}V${f}`);
+            });
+          });
+
+          if (active) {
+            raf = requestAnimationFrame(renderFold);
+          } else {
+            raf = null;
+          }
+        }
+
+        function kick() {
+          if (!raf) raf = requestAnimationFrame(renderFold);
+        }
+
+        host.addEventListener("pointermove", (e) => {
+          if (!band.offsetWidth || e.pointerType === "touch") return;
+          const rect = host.getBoundingClientRect();
+          targetX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 1200;
+          hovering = true;
+          kick();
+        });
+
+        host.addEventListener("pointerleave", () => {
+          hovering = false;
+          kick();
+        });
       })($("#paperWave"), "footer-paper-wave");
 
       /* ---- Data --------------------------------------------------------- */
@@ -2963,15 +3228,15 @@
       /* ---- Notebook, roadmap, sponsors --------------------------------- */
       function renderNotebook() {
         var nb = D.labNotebook || {};
-        $("#worked").innerHTML = (nb.worked || []).map(function (w, i) {
-          return '<li><span class="nb-n">' + (i + 1) + '</span><div class="nb-entry"><h4>' + esc(w.title) + "</h4>" +
-            (w.impact ? '<p class="nb-impact">' + esc(w.impact) + "</p>" : "") +
-            (w.detail ? '<p class="nb-detail">' + esc(w.detail) + "</p>" : "") + "</div></li>";
-        }).join("");
-        $("#deadEnds").innerHTML = (nb.deadEnds || []).map(function (x, i) {
-          return '<li><span class="nb-n">' + (i + 1) + '</span><div class="nb-entry"><h4>' + esc(x.title) + "</h4>" +
-            '<p class="nb-detail">' + esc(x.reason) + "</p></div></li>";
-        }).join("");
+        ["worked", "deadEnds"].forEach(function (group) {
+          $("#" + group).innerHTML = (nb[group] || []).map(function (entry, index) {
+            var detail = entry.detail || entry.reason;
+            return "<details" + (index === 0 ? " open" : "") + "><summary>" + esc(entry.title) +
+              '</summary><div class="nb-entry">' +
+              (entry.impact ? '<p class="nb-impact impression">' + esc(entry.impact) + "</p>" : "") +
+              (detail ? "<p>" + esc(detail) + "</p>" : "") + "</div></details>";
+          }).join("");
+        });
       }
 
       function renderRoadmap() {
@@ -2993,6 +3258,7 @@
 
       function renderAll() {
         renderMeta();
+        syncSiteLinks();
         renderFieldBench();
         renderLineup();
         renderBenchmarks();
@@ -3022,6 +3288,12 @@
               renderRuler();
               if (lang === "english") renderChart();
               placeThumbs(false);
+              // The tables change the position of anchors below them.
+              var target = sections.find(function (section) { return "#" + section.id === location.hash; });
+              if (target) {
+                target.scrollIntoView({ behavior: "instant" });
+                updateStrip();
+              }
             });
           }
         })
